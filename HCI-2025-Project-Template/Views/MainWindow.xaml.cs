@@ -9,7 +9,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace HCI_2025_Project_Template
+namespace HCI_2025_Project_Template.Views
 {
     /// <summary>
     /// Interaction logic for MainWindow.xaml
