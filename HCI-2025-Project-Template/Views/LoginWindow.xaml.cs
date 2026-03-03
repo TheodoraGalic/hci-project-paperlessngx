@@ -9,10 +9,10 @@ namespace HCI_2025_Project_Template.Views;
 /// </summary>
 public partial class LoginWindow : Window
 {
-    public LoginWindow()
+    public LoginWindow(LoginViewModel loginViewModel)
     {
         InitializeComponent();
-        DataContext = new LoginViewModel();
+        DataContext = loginViewModel;
     }
 
     private void PasswordBox_PasswordChanged(object sender, RoutedEventArgs e)
