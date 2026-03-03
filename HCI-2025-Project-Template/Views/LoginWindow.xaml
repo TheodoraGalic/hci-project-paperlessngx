@@ -1,0 +1,58 @@
+﻿<Window x:Class="HCI_2025_Project_Template.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes" 
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:HCI_2025_Project_Template.Views"
+        mc:Ignorable="d"
+        Title="Login" Height="450" Width="800"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource MaterialDesignPaper}">
+    <Grid>
+        <materialDesign:Card 
+            Width="320"
+            Padding="30"
+            VerticalAlignment="Center"
+            HorizontalAlignment="Center"
+            materialDesign:ElevationAssist.Elevation="Dp8">
+
+            <StackPanel>
+
+                <!-- Ikonica -->
+                <materialDesign:PackIcon 
+                    Kind="AccountCircle"
+                    Width="80"
+                    Height="80"
+                    HorizontalAlignment="Center"
+                    Margin="0 0 0 20"/>
+
+                <!-- Username -->
+                <TextBox
+                    Margin="0 10"
+                    materialDesign:HintAssist.Hint="Username"
+                    Text="{Binding Username}"
+                    Style="{StaticResource MaterialDesignOutlinedTextBox}" />
+
+                <!-- Password -->
+                <PasswordBox
+                    Margin="0 10"
+                    materialDesign:HintAssist.Hint="Password"
+                    x:Name="PasswordBox"
+                    PasswordChanged="PasswordBox_PasswordChanged"
+                    Style="{StaticResource MaterialDesignOutlinedPasswordBox}" />
+
+                <!-- Login Button -->
+                <Button
+                    Content="LOGIN"
+                     Command="{Binding LoginCommand}"
+                    Margin="0 20 0 0"
+                    Height="40"
+                    Style="{StaticResource MaterialDesignRaisedButton}"
+                    materialDesign:ButtonAssist.CornerRadius="20"
+                    materialDesign:RippleAssist.IsCentered="True"/>
+
+            </StackPanel>
+        </materialDesign:Card>
+    </Grid>
+</Window>
