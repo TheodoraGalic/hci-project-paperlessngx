@@ -1,13 +1,9 @@
 ﻿using HCI_2025_Project_Template.Themes;
-using MaterialDesignColors;
 using System.Collections.ObjectModel;
-using System.ComponentModel;
-using System.Runtime.CompilerServices;
-using System.Windows.Media;
 
-namespace HCI_2025_Project_Template.ViewModels
-{
-    public class SettingsViewModel : INotifyPropertyChanged
+namespace HCI_2025_Project_Template.ViewModels;
+
+    public class SettingsViewModel : BaseViewModel
     {
         private bool _isDarkTheme;
         private ThemeColor _selectedColor;
@@ -15,27 +11,8 @@ namespace HCI_2025_Project_Template.ViewModels
 
         public SettingsViewModel()
         {
-            AvailableColors = new ObservableCollection<ThemeColor>
-            {
-                new ThemeColor { Name="DeepPurple", Color=Colors.DarkViolet },
-                new ThemeColor { Name="Blue", Color=Colors.Blue },
-                new ThemeColor { Name="Teal", Color=Colors.Teal },
-                new ThemeColor { Name="Green", Color=Colors.Green },
-                new ThemeColor { Name="Orange", Color=Colors.Orange },
-                new ThemeColor { Name="Red", Color=Colors.Red }
-            };
-
-            _isDarkTheme = HCI_2025_Project_Template.Properties.Settings.Default.IsDarkTheme;
-            string savedColorName = HCI_2025_Project_Template.Properties.Settings.Default.Color;
-            //iz imena u tip Color
-            var swatches = new SwatchesProvider().Swatches;
-            var swatch = swatches.FirstOrDefault(s =>
-                s.Name.Equals(savedColorName, StringComparison.OrdinalIgnoreCase));
-            if (swatch != null)
-            {
-                var primaryColor = swatch.ExemplarHue.Color;
-                ThemeService.ApplyTheme(_isDarkTheme, primaryColor);
-            }
+            AvailableColors = ThemeService.GetAvailableColors();
+            ThemeService.InitializeTheme();
         }
 
         public bool IsDarkTheme
@@ -70,9 +47,9 @@ namespace HCI_2025_Project_Template.ViewModels
 
             ThemeService.ApplyTheme(IsDarkTheme, SelectedColor.Color);
         }
-
+        /*
         public event PropertyChangedEventHandler PropertyChanged;
         private void OnPropertyChanged([CallerMemberName] string name = null)
             => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+        */
     }
-}

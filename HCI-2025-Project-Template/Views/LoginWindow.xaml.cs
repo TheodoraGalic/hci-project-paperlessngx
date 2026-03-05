@@ -22,5 +22,4 @@ public partial class LoginWindow : Window
             vm.Password = PasswordBox.Password;
         }
     }
-
 }

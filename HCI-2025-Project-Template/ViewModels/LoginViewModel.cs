@@ -3,22 +3,28 @@ using System.Windows.Input;
 using System.Windows;
 using HCI_2025_Project_Template.Services;
 using HCI_2025_Project_Template.Commands;
+using HCI_2025_Project_Template.Models;
+using HCI_2025_Project_Template.Themes;
 
 namespace HCI_2025_Project_Template.ViewModels;
 
 public class LoginViewModel : BaseViewModel
 {
-    private readonly AuthService _authService;
-
     private string _username;
     private string _password;
-
+    private bool _rememberMe;
+    private readonly AuthService _authService;
+    private CredentialStorageService _credentialStorageService;
+    private ApiClient _apiClient;
     public ICommand LoginCommand { get; }
 
-    public LoginViewModel()
+    public LoginViewModel(AuthService authService, CredentialStorageService credentialStorageService, ApiClient apiClient)
     {
-        _authService = new AuthService(new ApiClient());
-        LoginCommand = new AsyncRelayCommand(async () => await Login(), CanLogin);
+        _authService = authService; 
+        _credentialStorageService = credentialStorageService;    
+        _apiClient = apiClient;     
+        LoginCommand = new AsyncRelayCommand( Login, CanLogin);
+        ThemeService.InitializeTheme();
     }
 
     private bool CanLogin()
@@ -30,21 +36,32 @@ public class LoginViewModel : BaseViewModel
     private async Task Login()
     {
         var result = await _authService.LoginAsync(Username, Password);
-
         if (result != null)
         {
             MessageBox.Show("Login uspješan!");
 
-            SessionManager.SetToken(result.Token); // Sačuvati token
+            SaveToken(result);
 
-            var main = new MainWindow();
+            var main = new SettingsView();
             main.Show();
-
             Application.Current.Windows[0].Close();
         }
         else
         {
             MessageBox.Show("Neispravni podaci.");
+        }
+    }
+
+    public void SaveToken(LoginResponse? response)
+    {
+        if (response?.Token != null)
+        {
+            SessionManager.SetToken(response.Token);
+            _apiClient.SetAuthToken(response.Token);    //da token doda u header svakog request-a
+
+            if (RememberMe)
+                _credentialStorageService.SetRememberMe(RememberMe);
+                _credentialStorageService.SaveToken(response.Token);    //cuva lokalno
         }
     }
 
@@ -68,8 +85,17 @@ public class LoginViewModel : BaseViewModel
             _password = value;
             OnPropertyChanged();
             //TODO
-            if (!string.IsNullOrWhiteSpace(_password) || !string.IsNullOrEmpty(_password))
                 ((AsyncRelayCommand)LoginCommand).RaiseCanExecuteChanged();
+        }
+    }
+
+    public bool RememberMe
+    {
+        get => _rememberMe;
+        set
+        {
+            _rememberMe = value;
+            _credentialStorageService.SetRememberMe(_rememberMe);
         }
     }
 }

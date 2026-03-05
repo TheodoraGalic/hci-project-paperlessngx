@@ -18,15 +18,19 @@
             materialDesign:ElevationAssist.Elevation="Dp8">
 
             <StackPanel>
+                <!-- Gore desno, mijenjanje jezika -->
 
                 <!-- Ikonica -->
-                <materialDesign:PackIcon 
-                    Kind="AccountCircle"
-                    Width="80"
-                    Height="80"
-                    HorizontalAlignment="Center"
-                    Margin="0 0 0 20"/>
+                <Image Source="/Resources/favicon.ico" Width="30" Height="30"/>
 
+                <!-- Veliki Log In naslov -->
+                <TextBlock Grid.Row="0"
+                   Text="Login"
+                   FontSize="32"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"
+                   Margin="0,0,0,20"/>
+                
                 <!-- Username -->
                 <TextBox
                     Margin="0 10"
@@ -42,6 +46,9 @@
                     PasswordChanged="PasswordBox_PasswordChanged"
                     Style="{StaticResource MaterialDesignOutlinedPasswordBox}" />
 
+                <CheckBox Content="Remember me"
+                IsChecked="{Binding RememberMe}" />
+
                 <!-- Login Button -->
                 <Button
                     Content="LOGIN"
@@ -50,7 +57,8 @@
                     Height="40"
                     Style="{StaticResource MaterialDesignRaisedButton}"
                     materialDesign:ButtonAssist.CornerRadius="20"
-                    materialDesign:RippleAssist.IsCentered="True"/>
+                    materialDesign:RippleAssist.IsCentered="True"
+                    IsDefault="True"/>
 
             </StackPanel>
         </materialDesign:Card>

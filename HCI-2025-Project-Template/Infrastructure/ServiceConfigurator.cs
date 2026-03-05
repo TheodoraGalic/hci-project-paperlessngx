@@ -14,7 +14,7 @@ public static class ServiceConfigurator
         // services
         services.AddSingleton<ApiClient>();
         services.AddSingleton<AuthService>();
-        //services.AddSingleton<CredentialStorageService>();
+        services.AddSingleton<CredentialStorageService>();
 
         // viewmodels
         services.AddTransient<LoginViewModel>();

@@ -3,25 +3,37 @@ using Microsoft.Extensions.DependencyInjection;
 using HCI_2025_Project_Template.Views;
 
 using System.Windows;
+using HCI_2025_Project_Template.Services;
 
-namespace HCI_2025_Project_Template
+namespace HCI_2025_Project_Template;
+
+/// <summary>
+/// Interaction logic for App.xaml
+/// </summary>
+public partial class App : Application
 {
-    /// <summary>
-    /// Interaction logic for App.xaml
-    /// </summary>
-    public partial class App : Application
+    public static ServiceProvider Services { get; private set; }
+
+    protected override void OnStartup(StartupEventArgs e)
     {
-        public static ServiceProvider Services { get; private set; }
+        base.OnStartup(e);
+        //servisi
+        Services = ServiceConfigurator.Configure();
 
-        protected override void OnStartup(StartupEventArgs e)
+        var apiClient = new ApiClient();
+        var storage = new CredentialStorageService();
+        var savedToken = storage.LoadToken();
+        if (!string.IsNullOrEmpty(savedToken))
         {
-            base.OnStartup(e);
+            SessionManager.SetToken(savedToken);
+            apiClient.SetAuthToken(savedToken);
 
-            Services = ServiceConfigurator.Configure();
-
+            new SettingsView().Show();
+        }
+        else
+        {
             var loginWindow = Services.GetRequiredService<LoginWindow>();
             loginWindow.Show();
         }
     }
-
 }
