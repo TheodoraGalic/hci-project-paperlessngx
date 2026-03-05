@@ -13,6 +13,7 @@ public class LoginViewModel : BaseViewModel
     private string _username;
     private string _password;
     private bool _rememberMe;
+    private bool _isLoading;
     private readonly AuthService _authService;
     private CredentialStorageService _credentialStorageService;
     private ApiClient _apiClient;
@@ -30,12 +31,16 @@ public class LoginViewModel : BaseViewModel
     private bool CanLogin()
     {
         return !string.IsNullOrWhiteSpace(Username)
-            && !string.IsNullOrWhiteSpace(Password);
+            && !string.IsNullOrWhiteSpace(Password)
+            && !IsLoading;  // dugme onemogućeno dok spinner radi
     }
 
     private async Task Login()
     {
-        var result = await _authService.LoginAsync(Username, Password);
+        try
+        {
+            IsLoading = true;  // PRIKAŽI spinner
+            var result = await _authService.LoginAsync(Username, Password);
         if (result != null)
         {
             MessageBox.Show("Login uspješan!");
@@ -50,6 +55,11 @@ public class LoginViewModel : BaseViewModel
         {
             MessageBox.Show("Neispravni podaci.");
         }
+        }
+        finally
+        {
+            IsLoading = false; // SKRIJ spinner
+        }
     }
 
     public void SaveToken(LoginResponse? response)
@@ -62,6 +72,17 @@ public class LoginViewModel : BaseViewModel
             if (RememberMe)
                 _credentialStorageService.SetRememberMe(RememberMe);
                 _credentialStorageService.SaveToken(response.Token);    //cuva lokalno
+        }
+    }
+
+    public bool IsLoading
+    {
+        get => _isLoading;
+        set
+        {
+            _isLoading = value;
+            OnPropertyChanged();
+            ((AsyncRelayCommand)LoginCommand).RaiseCanExecuteChanged(); // dugme Login zavisi od IsLoading
         }
     }
 
