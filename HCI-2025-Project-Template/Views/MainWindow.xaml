@@ -8,6 +8,43 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
     <Grid>
+        <!-- Definisanje redova i kolona -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <!-- Header -->
+            <RowDefinition Height="*"/>
+            <!-- Body -->
+        </Grid.RowDefinitions>
 
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <!-- Menu -->
+            <ColumnDefinition Width="*"/>
+            <!-- Content -->
+        </Grid.ColumnDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" 
+                Grid.ColumnSpan="2" 
+                Background="{DynamicResource MaterialDesignPaper}">
+            <TextBlock Text="Paperless" 
+                       Foreground="{DynamicResource MaterialDesignBody}"
+                       Style="{StaticResource MaterialDesignHeadline6TextBlock}"
+                        FontSize="24" 
+                       VerticalAlignment="Center" 
+                       HorizontalAlignment="Center"/>
+        </Border>
+
+        <!-- Menu -->
+        <StackPanel Grid.Row="1" 
+                    Grid.Column="0" 
+                    Background="{DynamicResource MaterialDesignPaper}">
+            <Button Content="Dokumenti" Name="BtnDokumenti" Margin="5" Style="{StaticResource MaterialDesignRaisedButton}" Click="Menu_Click"/>
+            <Button Content="Tagovi" Name="BtnTagovi" Margin="5" Style="{StaticResource MaterialDesignRaisedButton}" Click="Menu_Click"/>
+            <Button Content="Settings" Name="BtnSettings" Margin="5" Style="{StaticResource MaterialDesignRaisedButton}" Click="Menu_Click"/>
+        </StackPanel>
+
+        <!-- Content area -->
+        <ContentControl Grid.Row="1" Grid.Column="1" Name="MainContent" Background="{DynamicResource MaterialDesignBackground}"/>
     </Grid>
 </Window>
