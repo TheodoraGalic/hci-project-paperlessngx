@@ -23,27 +23,33 @@ public static class ThemeService
     {
         var isDarkTheme = HCI_2025_Project_Template.Properties.Settings.Default.IsDarkTheme;
         string savedColorName = HCI_2025_Project_Template.Properties.Settings.Default.Color;
-        //iz imena u tip Color
+
+        var primaryColor = FromColorNameToThemeColor(savedColorName);
+        ThemeService.ApplyTheme(isDarkTheme, primaryColor.Color);
+    }
+
+    public static ThemeColor FromColorNameToThemeColor(string colorName)
+    {
         var swatches = new SwatchesProvider().Swatches;
         var swatch = swatches.FirstOrDefault(s =>
-            s.Name.Equals(savedColorName, StringComparison.OrdinalIgnoreCase));
-        if (swatch != null)
-        {
-            var primaryColor = swatch.ExemplarHue.Color;
-            ThemeService.ApplyTheme(isDarkTheme, primaryColor);
-        }
+            s.Name.Equals(colorName, StringComparison.OrdinalIgnoreCase));
+        //if (swatch != null)
+        //{
+        return new ThemeColor(colorName, swatch.ExemplarHue.Color);
+        //}
+       // else return null;
     }
 
     public static ObservableCollection<ThemeColor> GetAvailableColors()
     {
         return new ObservableCollection<ThemeColor>
             {
-                new ThemeColor { Name="DeepPurple", Color=Colors.DarkViolet },
-                new ThemeColor { Name="Blue", Color=Colors.Blue },
-                new ThemeColor { Name="Teal", Color=Colors.Teal },
-                new ThemeColor { Name="Green", Color=Colors.Green },
-                new ThemeColor { Name="Orange", Color=Colors.Orange },
-                new ThemeColor { Name="Red", Color=Colors.Red }
+                new ThemeColor ("DeepPurple",Colors.DarkViolet),
+                new ThemeColor ("Blue", Colors.Blue),
+                new ThemeColor ("Teal", Colors.Teal),
+                new ThemeColor ("Green", Colors.Green),
+                new ThemeColor ("Orange", Colors.Orange ),
+                new ThemeColor ("Red", Colors.Red )
             };
     }
 }
