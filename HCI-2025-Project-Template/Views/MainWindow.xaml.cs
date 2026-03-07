@@ -1,14 +1,6 @@
-﻿using HCI_2025_Project_Template.Themes;
-using System.Text;
+﻿using HCI_2025_Project_Template.ViewModels;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace HCI_2025_Project_Template.Views;
 
@@ -20,24 +12,31 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        ThemeService.InitializeTheme();
+        DataContext = new MainWindowModel();
     }
-
-    public void Menu_Click(object sender, RoutedEventArgs e)
+    
+    private void MenuList_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (sender is Button btn)
+        if (MenuList.SelectedItem is ListBoxItem item)
         {
-            switch (btn.Name)
+            string page = item.Tag.ToString();
+
+            switch (page)
             {
-                //case "BtnDokumenti":
-                //    MainContent.Content = new DokumentiControl(); // UserControl za dokumente
-                //    break;
-                case "BtnSettings":
-                    MainContent.Content = new SettingsControl(); // UserControl za settings
+               /* case "Dokumenti":
+                    PageTitle.Text = "Dokumenti";
+                    MainContent.Content = new DokumentiControl();
                     break;
-               // case "BtnTagovi":
-               //     MainContent.Content = new TagoviControl(); // UserControl za tagove
-               //     break;
+
+                case "Tagovi":
+                    PageTitle.Text = "Tagovi";
+                    MainContent.Content = new TagoviControl();
+                    break;*/
+
+                case "Settings":
+                    PageTitle.Text = "Settings";
+                    MainContent.Content = new SettingsControl();
+                    break;
             }
         }
     }
