@@ -1,17 +1,16 @@
 ﻿using HCI_2025_Project_Template.ViewModels;
 using System.Windows.Controls;
 
-namespace HCI_2025_Project_Template.Views
+namespace HCI_2025_Project_Template.Views;
+
+/// <summary>
+/// Interaction logic for SettingsControl.xaml
+/// </summary>
+public partial class SettingsControl : UserControl
 {
-    /// <summary>
-    /// Interaction logic for SettingsControl.xaml
-    /// </summary>
-    public partial class SettingsControl : UserControl
+    public SettingsControl()
     {
-        public SettingsControl()
-        {
-            InitializeComponent();
-            DataContext = new SettingsViewModel();
-        }
+        InitializeComponent();
+        DataContext = new SettingsViewModel();
     }
 }

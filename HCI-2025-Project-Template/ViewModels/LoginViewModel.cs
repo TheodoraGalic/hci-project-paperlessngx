@@ -43,11 +43,9 @@ public class LoginViewModel : BaseViewModel
             var result = await _authService.LoginAsync(Username, Password);
         if (result != null)
         {
-            MessageBox.Show("Login uspješan!");
-
             SaveToken(result);
 
-            var main = new SettingsView();
+            var main = new MainWindow();
             main.Show();
             Application.Current.Windows[0].Close();
         }
