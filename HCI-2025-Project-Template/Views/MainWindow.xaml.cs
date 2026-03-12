@@ -23,15 +23,15 @@ public partial class MainWindow : Window
 
             switch (page)
             {
-               /* case "Dokumenti":
-                    PageTitle.Text = "Dokumenti";
-                    MainContent.Content = new DokumentiControl();
-                    break;
-
-                case "Tagovi":
-                    PageTitle.Text = "Tagovi";
-                    MainContent.Content = new TagoviControl();
-                    break;*/
+                 case "Documents":
+                     PageTitle.Text = "Dokumenti";
+                     MainContent.Content = new DocumentListControl();
+                     break;
+                /*
+               case "Tagovi":
+                   PageTitle.Text = "Tagovi";
+                   MainContent.Content = new TagoviControl();
+                   break;*/
 
                 case "Settings":
                     PageTitle.Text = "Settings";

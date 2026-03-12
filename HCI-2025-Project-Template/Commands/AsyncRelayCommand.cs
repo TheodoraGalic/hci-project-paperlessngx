@@ -5,8 +5,20 @@ namespace HCI_2025_Project_Template.Commands;
 public class AsyncRelayCommand : ICommand
 {
     private readonly Func<Task> _execute;
+    private readonly Action _executeAction;
     private readonly Func<bool> _canExecute;
     private bool _isExecuting;
+
+    public AsyncRelayCommand(Func<Task> execute)
+    {
+        _execute = execute;
+    }
+
+    public AsyncRelayCommand(Action executeAction, Func<bool> canExecute = null)
+    {
+        _executeAction = executeAction;
+        _canExecute = canExecute;
+    }
 
     public AsyncRelayCommand(Func<Task> execute, Func<bool> canExecute = null)
     {

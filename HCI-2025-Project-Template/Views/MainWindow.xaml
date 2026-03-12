@@ -60,10 +60,10 @@
                 <Grid Width="{Binding DrawerWidth}" Background="{DynamicResource MaterialDesignPaper}">
                     <StackPanel>
                         <ListBox x:Name="MenuList" SelectionChanged="MenuList_SelectionChanged">
-                            <ListBoxItem Tag="Dokumenti">
+                            <ListBoxItem Tag="Documents">
                                 <StackPanel Orientation="Horizontal">
                                     <materialDesign:PackIcon Kind="FileDocumentOutline" Width="24"/>
-                                    <TextBlock Text="Dokumenti"
+                                    <TextBlock Text="Documents"
                                    Margin="10,0,0,0"
                                    Visibility="{Binding IsMenuExpanded, Converter={StaticResource BoolToVisibilityConverter}}"/>
                                 </StackPanel>

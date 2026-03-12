@@ -1,12 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Text.Json.Serialization;
 
-namespace HCI_2025_Project_Template.Models
+namespace HCI_2025_Project_Template.Models;
+
+public class Document
 {
-    internal class Document
-    {
-    }
+    [JsonPropertyName("title")]
+    public string Name { get; set; }
+    [JsonPropertyName("created")]
+    public DateTime Date { get; set; }
+    //public List<Tag> Tags { get; set; } 
+    [JsonPropertyName("document_type")]
+    public int? Type { get; set; }
 }
