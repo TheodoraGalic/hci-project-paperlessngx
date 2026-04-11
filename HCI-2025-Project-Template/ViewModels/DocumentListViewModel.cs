@@ -1,6 +1,5 @@
 ﻿using System.Collections.ObjectModel;
 using System.Net.Http;
-using System.Text.Json;
 using System.Windows.Input;
 using HCI_2025_Project_Template.Commands;
 using HCI_2025_Project_Template.Models;
@@ -12,6 +11,7 @@ public class DocumentListViewModel : BaseViewModel
 {
     private readonly HttpClient _httpClient = new HttpClient();
     private readonly DocumentListService _documentListService;
+    private readonly DocumentTypesService _documentTypesService;
     public ObservableCollection<Document> Documents { get; set; } 
         = new ObservableCollection<Document>();
     public ObservableCollection<Document> PagedDocuments { get; }
@@ -26,9 +26,11 @@ public class DocumentListViewModel : BaseViewModel
     private bool _isCardView = true;
     private bool _isLoading;
 
-    public DocumentListViewModel(DocumentListService documentListService)
+    public DocumentListViewModel(DocumentListService documentListService, DocumentTypesService documentTypesService)
     {
         _documentListService = documentListService;
+        _documentTypesService = documentTypesService;
+
         NextPageCommand =
             new AsyncRelayCommand(NextPage, () => CanGoNext);
         PreviousPageCommand =
@@ -105,14 +107,37 @@ public class DocumentListViewModel : BaseViewModel
 
             PagedDocuments.Clear();
 
-            foreach (var doc in docs.Items)
-                PagedDocuments.Add(doc);
-
-            TotalPages = docs.TotalPages;
+            if (docs.Items != null && docs.Items.Count > 0)
+            {
+                foreach (var doc in docs.Items)
+                {
+                    PagedDocuments.Add(doc);
+                }
+                TotalPages = docs.TotalPages;
+            }
+            else
+            {
+                TotalPages = 1;
+                System.Windows.MessageBox.Show(
+                    "Nema dostupnih dokumenata ili greška pri učitavanju.",
+                    "Informacija",
+                    System.Windows.MessageBoxButton.OK,
+                    System.Windows.MessageBoxImage.Information);
+            }
 
             // refresh CanExecute dugmadi
             (NextPageCommand as AsyncRelayCommand)?.RaiseCanExecuteChanged();
             (PreviousPageCommand as AsyncRelayCommand)?.RaiseCanExecuteChanged();
+        }
+        catch (Exception ex)
+        {
+            System.Windows.MessageBox.Show(
+                $"Greška pri učitavanju dokumenata:\n{ex.Message}",
+                "Greška",
+                System.Windows.MessageBoxButton.OK,
+                System.Windows.MessageBoxImage.Error);
+
+            TotalPages = 1;
         }
         finally
         {

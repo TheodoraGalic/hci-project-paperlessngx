@@ -18,7 +18,7 @@ public class DocumentListService
         var savedToken = storage.LoadToken();
         _httpClient.DefaultRequestHeaders.Add(
             "Authorization",
-            "Token "+savedToken);
+            "Token " + savedToken);
     }
 
     public async Task<List<Document>> GetAllDocumentsAsync()
@@ -47,16 +47,30 @@ public class DocumentListService
             $"{BaseUrl}?page={page}&page_size={pageSize}";
 
             var response = await _httpClient.GetAsync(url);
-            response.EnsureSuccessStatusCode();
+
+            if (!response.IsSuccessStatusCode)
+            {
+                var errorContent = await response.Content.ReadAsStringAsync();
+                throw new HttpRequestException(
+                    $"API greška: {response.StatusCode}. Detalji: {errorContent}");
+            }
 
             var json = await response.Content.ReadAsStringAsync();
-        
+
+            // Debug: ispišimo JSON da vidimo šta dobijamo
+            Console.WriteLine($"API Response: {json.Substring(0, Math.Min(200, json.Length))}...");
+
             var apiResponse =
                 JsonSerializer.Deserialize<PagedResponse<Document>>(json,
                     new JsonSerializerOptions
                     {
                         PropertyNameCaseInsensitive = true
                     });
+
+            if (apiResponse == null || apiResponse.Results == null)
+            {
+                throw new Exception("API je vratio prazan odgovor");
+            }
 
             // ⭐ OVDJE računamo stranice
             int totalPages =
@@ -70,17 +84,20 @@ public class DocumentListService
                 CurrentPage = page
             };
         }
+        catch (HttpRequestException ex)
+        {
+            Console.WriteLine($"HTTP greška: {ex.Message}");
+            throw new Exception($"Greška pri komunikaciji sa serverom: {ex.Message}", ex);
+        }
+        catch (JsonException ex)
+        {
+            Console.WriteLine($"JSON greška: {ex.Message}");
+            throw new Exception($"Greška pri parsiranju odgovora: {ex.Message}", ex);
+        }
         catch (Exception ex)
         {
-            Console.WriteLine(ex.Message);
-
-            return new PageResult<Document>
-            {
-                Items = new List<Document>(),
-                TotalCount = 0,
-                TotalPages = 0,
-                CurrentPage = page
-            };
+            Console.WriteLine($"Opšta greška: {ex.Message}");
+            throw;
         }
     }
 

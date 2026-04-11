@@ -13,6 +13,9 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         DataContext = new MainWindowModel();
+
+        // Automatski selektuj Documents pri pokretanju
+        MenuList.SelectedIndex = 0;
     }
     
     private void MenuList_SelectionChanged(object sender, SelectionChangedEventArgs e)
