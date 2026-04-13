@@ -14,7 +14,7 @@
         <converter:HexToBrushConverter x:Key="HexToBrushConverter"/>
         <converter:PageNumberToBackgroundConverter x:Key="PageNumberToBackgroundConverter"/>
         <converter:PageNumberToForegroundConverter x:Key="PageNumberToForegroundConverter"/>
-        
+
         <!-- Obrnuti converter -->
         <Style x:Key="InverseVisibility" TargetType="UIElement">
             <Setter Property="Visibility" Value="Visible"/>
@@ -34,12 +34,21 @@
         <Grid DockPanel.Dock="Top"
               Margin="15">
 
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
             <Grid.ColumnDefinitions>
                 <ColumnDefinition/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
 
- 
+            <TextBlock Text="Documents"
+                       FontSize="26"
+                       FontWeight="Bold"
+                       VerticalAlignment="Center"/>
 
             <!-- LOADING OVERLAY -->
             <ProgressBar
@@ -57,14 +66,33 @@
                           Style="{StaticResource MaterialDesignSwitchToggleButton}"
                           VerticalAlignment="Center"/>
 
+            <!-- SEARCH BOX -->
+            <TextBox Grid.Row="1" 
+                     Grid.ColumnSpan="2"
+                     Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}"
+                     materialDesign:HintAssist.Hint="Pretraži dokumente..."
+                     materialDesign:TextFieldAssist.HasClearButton="True"
+                     Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                     Margin="0,15,0,0"
+                     Padding="12,14">
+                <TextBox.InputBindings>
+                    <KeyBinding Key="Escape" Command="{Binding ClearSearchCommand}"/>
+                </TextBox.InputBindings>
+            </TextBox>
+
             <!-- DEBUG INFO -->
-            <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Margin="0,10,0,0" Orientation="Horizontal">
-                <TextBlock Text="Učitano dokumenata: " FontSize="12" Opacity="0.7"/>
-                <TextBlock Text="{Binding PagedDocuments.Count}" FontSize="12" FontWeight="Bold" Opacity="0.7"/>
-                <TextBlock Text=" | Ukupno stranica: " FontSize="12" Opacity="0.7" Margin="10,0,0,0"/>
+            <StackPanel Grid.Row="2" 
+                        Grid.ColumnSpan="3" 
+                        Margin="0,10,0,0" 
+                        Orientation="Horizontal">
+                <TextBlock Text="Ukupno dokumenata: " FontSize="12" Opacity="0.7"/>
+                <TextBlock Text="{Binding TotalDocuments}" FontSize="12" FontWeight="Bold" Opacity="0.7"/>
+                <TextBlock Text=" | Stranica " FontSize="12" Opacity="0.7" Margin="10,0,0,0"/>
+                <TextBlock Text="{Binding CurrentPage}" FontSize="12" FontWeight="Bold" Opacity="0.7"/>
+                <TextBlock Text=" od " FontSize="12" Opacity="0.7"/>
                 <TextBlock Text="{Binding TotalPages}" FontSize="12" FontWeight="Bold" Opacity="0.7"/>
             </StackPanel>
-            
+
         </Grid>
 
         <!-- ===================== PAGINATION ===================== -->
@@ -72,7 +100,8 @@
         <StackPanel DockPanel.Dock="Bottom"
             Orientation="Horizontal"
             HorizontalAlignment="Center"
-            Margin="15">
+            Margin="15"
+            VerticalAlignment="Center">
 
             <!-- Previous Button -->
             <Button Content="«"
@@ -84,7 +113,7 @@
                     Padding="0"
                     Margin="2"/>
 
-            <!-- Page Numbers -->
+            <!-- Page Numbers - sa Selected property u modelu -->
             <ItemsControl ItemsSource="{Binding PageNumbersWithSelection}">
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
@@ -100,20 +129,6 @@
                                 Margin="2"
                                 Command="{Binding DataContext.GoToPageCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                 CommandParameter="{Binding Number}">
-                            
-                            <Button.Background>
-                                <MultiBinding Converter="{StaticResource PageNumberToBackgroundConverter}">
-                                    <Binding />
-                                    <Binding Path="DataContext.CurrentPage" RelativeSource="{RelativeSource AncestorType=UserControl}"/>
-                                </MultiBinding>
-                            </Button.Background>
-                            <Button.Foreground>
-                                <MultiBinding Converter="{StaticResource PageNumberToForegroundConverter}">
-                                    <Binding />
-                                    <Binding Path="DataContext.CurrentPage" RelativeSource="{RelativeSource AncestorType=UserControl}"/>
-                                </MultiBinding>
-                            </Button.Foreground>
-                            <!--
                             <Button.Style>
                                 <Style TargetType="Button" BasedOn="{StaticResource MaterialDesignOutlinedButton}">
                                     <Setter Property="Background" Value="Transparent"/>
@@ -126,7 +141,6 @@
                                     </Style.Triggers>
                                 </Style>
                             </Button.Style>
-                            -->
                         </Button>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
@@ -148,21 +162,6 @@
                     Command="{Binding GoToPageCommand}"
                     CommandParameter="{Binding TotalPages}"
                     Visibility="{Binding ShowLastPage, Converter={StaticResource BoolToVisibilityConverter}}">
-                
-                <Button.Background>
-                    <MultiBinding Converter="{StaticResource PageNumberToBackgroundConverter}">
-                        <Binding Path="TotalPages"/>
-                        <Binding Path="CurrentPage"/>
-                    </MultiBinding>
-                </Button.Background>
-                <Button.Foreground>
-                    <MultiBinding Converter="{StaticResource PageNumberToForegroundConverter}">
-                        <Binding Path="TotalPages"/>
-                        <Binding Path="CurrentPage"/>
-                    </MultiBinding>
-                </Button.Foreground>
-                
-                <!--
                 <Button.Style>
                     <Style TargetType="Button" BasedOn="{StaticResource MaterialDesignOutlinedButton}">
                         <Setter Property="Background" Value="Transparent"/>
@@ -175,31 +174,30 @@
                         </Style.Triggers>
                     </Style>
                 </Button.Style>
-                -->
             </Button>
 
             <!-- Next Button -->
             <Button Content="»"
                     Command="{Binding NextPageCommand}"
                     IsEnabled="{Binding CanGoNext}"
-                    Style="{StaticResource MaterialDesignOutlinedButton}"
+                    Style="{StaticResource MaterialDesignRaisedButton}"
                     Width="40"
                     Height="40"
                     Padding="0"
                     Margin="2"/>
 
-        <!-- Current Page Indicator -->
-        <Border Background="{DynamicResource MaterialDesignDivider}"
+            <!-- Current Page Indicator -->
+            <Border Background="{DynamicResource MaterialDesignDivider}"
                     CornerRadius="4"
                     Padding="12,8"
                     Margin="15,0,0,0">
-            <TextBlock VerticalAlignment="Center">
+                <TextBlock VerticalAlignment="Center">
                     <Run Text="Stranica "/>
                     <Run Text="{Binding CurrentPage}" FontWeight="Bold"/>
                     <Run Text=" od "/>
                     <Run Text="{Binding TotalPages}" FontWeight="Bold"/>
-            </TextBlock>
-        </Border>
+                </TextBlock>
+            </Border>
 
         </StackPanel>
 
@@ -338,7 +336,7 @@
 
 
         </Grid>
-        
+
     </DockPanel>
 
 </UserControl>

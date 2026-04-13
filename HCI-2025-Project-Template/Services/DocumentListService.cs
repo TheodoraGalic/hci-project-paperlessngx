@@ -39,12 +39,18 @@ public class DocumentListService
         return data?.Results ?? new List<Document>();
     }
 
-    public async Task<PageResult<Document>> GetPagedDocumentsAsync(int page, int pageSize)
+    public async Task<PageResult<Document>> GetPagedDocumentsAsync(int page, int pageSize, string searchQuery = null)
     {
         try
         {
-            string url =
-            $"{BaseUrl}?page={page}&page_size={pageSize}";
+            string url = $"{BaseUrl}?page={page}&page_size={pageSize}";
+
+            // Dodaj search parametar ako postoji
+            if (!string.IsNullOrWhiteSpace(searchQuery))
+            {
+                url += $"&title__icontains={Uri.EscapeDataString(searchQuery)}";
+                Console.WriteLine($"Search query: {searchQuery}");
+            }
 
             var response = await _httpClient.GetAsync(url);
 
@@ -60,12 +66,11 @@ public class DocumentListService
             // Debug: ispišimo JSON da vidimo šta dobijamo
             Console.WriteLine($"API Response: {json.Substring(0, Math.Min(200, json.Length))}...");
 
-            var apiResponse =
-                JsonSerializer.Deserialize<PagedResponse<Document>>(json,
-                    new JsonSerializerOptions
-                    {
-                        PropertyNameCaseInsensitive = true
-                    });
+            var apiResponse = JsonSerializer.Deserialize<PagedResponse<Document>>(json,
+                new JsonSerializerOptions
+                {
+                    PropertyNameCaseInsensitive = true
+                });
 
             if (apiResponse == null || apiResponse.Results == null)
             {
@@ -73,8 +78,7 @@ public class DocumentListService
             }
 
             // ⭐ OVDJE računamo stranice
-            int totalPages =
-                (int)Math.Ceiling((double)apiResponse.Count / pageSize);
+            int totalPages = (int)Math.Ceiling((double)apiResponse.Count / pageSize);
 
             return new PageResult<Document>
             {

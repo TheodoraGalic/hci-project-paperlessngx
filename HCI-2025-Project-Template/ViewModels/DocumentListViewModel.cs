@@ -14,7 +14,7 @@ public class DocumentListViewModel : BaseViewModel
     private readonly DocumentTypesService _documentTypesService;
     private readonly TagService _tagService;
 
-    public ObservableCollection<Document> Documents { get; set; } 
+    public ObservableCollection<Document> Documents { get; set; }
         = new ObservableCollection<Document>();
     public ObservableCollection<Document> PagedDocuments { get; }
         = new ObservableCollection<Document>();
@@ -24,11 +24,43 @@ public class DocumentListViewModel : BaseViewModel
     private int _currentPage = 1;
     private int _pageSize = 10;
     private int _totalPages;
+    private int _totalDocuments;
 
     private bool _isCardView = true;
     private bool _isLoading;
+    private string _searchQuery = string.Empty;
 
-    public DocumentListViewModel(DocumentListService documentListService, DocumentTypesService documentTypesService, TagService tagService)
+    public int TotalDocuments
+    {
+        get => _totalDocuments;
+        set
+        {
+            _totalDocuments = value;
+            OnPropertyChanged();
+        }
+    }
+
+    public string SearchQuery
+    {
+        get => _searchQuery;
+        set
+        {
+            if (_searchQuery != value)
+            {
+                _searchQuery = value;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(HasSearchResults));
+
+                // Reset na prvu stranicu i pretraži
+                CurrentPage = 1;
+                _ = LoadDocumentsAsync();
+            }
+        }
+    }
+
+    public DocumentListViewModel(DocumentListService documentListService,
+                                  DocumentTypesService documentTypesService,
+                                  TagService tagService)
     {
         _documentListService = documentListService;
         _documentTypesService = documentTypesService;
@@ -38,7 +70,6 @@ public class DocumentListViewModel : BaseViewModel
             new AsyncRelayCommand(NextPage, () => CanGoNext);
         PreviousPageCommand =
             new AsyncRelayCommand(PreviousPage, () => CanGoPrevious);
-
         GoToPageCommand =
             new AsyncRelayCommand<object>(async (param) =>
             {
@@ -47,17 +78,40 @@ public class DocumentListViewModel : BaseViewModel
                     await GoToPage(page);
                 }
             });
+        ClearSearchCommand = new AsyncRelayCommand<object>(_ =>
+        {
+            SearchQuery = string.Empty;
+            return Task.CompletedTask;
+        });
 
         _ = InitializeAsync();
     }
 
     private async Task InitializeAsync()
     {
-        // Prvo učitaj tagove
-        await _tagService.GetAllTagsAsync();
+        try
+        {
+            Console.WriteLine("=== INICIJALIZACIJA VIEWMODELA ===");
 
-        // Onda učitaj dokumente
-        await LoadDocumentsAsync();
+            // Prvo učitaj tagove
+            Console.WriteLine("Učitavam tagove...");
+            var tags = await _tagService.GetAllTagsAsync();
+            Console.WriteLine($"✓ Učitano {tags.Count} tagova");
+
+            // Onda učitaj dokumente
+            Console.WriteLine("Učitavam dokumente...");
+            await LoadDocumentsAsync();
+            Console.WriteLine("✓ Inicijalizacija završena");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"✗ Greška u inicijalizaciji: {ex.Message}");
+            System.Windows.MessageBox.Show(
+                $"Greška pri inicijalizaciji:\n{ex.Message}",
+                "Greška",
+                System.Windows.MessageBoxButton.OK,
+                System.Windows.MessageBoxImage.Error);
+        }
     }
 
     #region Properties
@@ -103,18 +157,20 @@ public class DocumentListViewModel : BaseViewModel
     public ICommand NextPageCommand { get; }
     public ICommand PreviousPageCommand { get; }
     public ICommand GoToPageCommand { get; }
+    public ICommand ClearSearchCommand { get; }
 
     #endregion
 
     public ObservableCollection<int> PageNumbers { get; } = new ObservableCollection<int>();
     public ObservableCollection<PageNumberItem> PageNumbersWithSelection { get; } = new ObservableCollection<PageNumberItem>();
 
-
     public bool ShowEndDots => TotalPages > 5 && CurrentPage < TotalPages - 2;
 
     public bool ShowLastPage => TotalPages > 5 && CurrentPage < TotalPages - 1;
 
     public bool IsLastPageSelected => CurrentPage == TotalPages;
+
+    public bool HasSearchResults => !string.IsNullOrWhiteSpace(SearchQuery);
 
     public bool IsCardView
     {
@@ -134,7 +190,7 @@ public class DocumentListViewModel : BaseViewModel
         {
             IsLoading = true;
 
-            var docs = await _documentListService.GetPagedDocumentsAsync(CurrentPage, _pageSize);
+            var docs = await _documentListService.GetPagedDocumentsAsync(CurrentPage, _pageSize, SearchQuery);
 
             PagedDocuments.Clear();
 
@@ -142,6 +198,10 @@ public class DocumentListViewModel : BaseViewModel
             {
                 foreach (var doc in docs.Items)
                 {
+                    Console.WriteLine($"\n=== DOKUMENT: {doc.Name} ===");
+                    Console.WriteLine($"ID tipa: {doc.IdDocumentType}");
+                    Console.WriteLine($"Broj tagova: {doc.TagIds?.Count ?? 0}");
+
                     // Učitaj ime tipa dokumenta
                     if (doc.IdDocumentType.HasValue)
                     {
@@ -151,23 +211,35 @@ public class DocumentListViewModel : BaseViewModel
                             if (docType != null)
                             {
                                 doc.DocumentTypeName = docType.Name;
+                                Console.WriteLine($"✓ Učitan tip: {docType.Name}");
+                            }
+                            else
+                            {
+                                Console.WriteLine($"✗ Tip sa ID {doc.IdDocumentType.Value} nije pronađen");
                             }
                         }
                         catch (Exception ex)
                         {
-                            Console.WriteLine($"Greška pri učitavanju tipa: {ex.Message}");
+                            Console.WriteLine($"✗ Greška pri učitavanju tipa: {ex.Message}");
                         }
                     }
 
                     // Učitaj tagove
                     if (doc.TagIds != null && doc.TagIds.Count > 0)
                     {
+                        Console.WriteLine($"Tag ID-jevi: {string.Join(", ", doc.TagIds)}");
+
                         foreach (var tagId in doc.TagIds)
                         {
                             var tag = _tagService.GetTagFromCache(tagId);
                             if (tag != null)
                             {
                                 doc.TagObjects.Add(tag);
+                                Console.WriteLine($"✓ Učitan tag: {tag.Name} ({tag.Color})");
+                            }
+                            else
+                            {
+                                Console.WriteLine($"✗ Tag sa ID {tagId} nije u kešu");
                             }
                         }
                     }
@@ -175,17 +247,24 @@ public class DocumentListViewModel : BaseViewModel
                     PagedDocuments.Add(doc);
                 }
                 TotalPages = docs.TotalPages;
+                TotalDocuments = docs.TotalCount; // ⭐ Postavi ukupan broj dokumenata
                 UpdatePageNumbers();
             }
             else
             {
                 TotalPages = 1;
+                TotalDocuments = 0; // ⭐ Nema dokumenata
                 UpdatePageNumbers();
-                System.Windows.MessageBox.Show(
-                    "Nema dostupnih dokumenata ili greška pri učitavanju.",
-                    "Informacija",
-                    System.Windows.MessageBoxButton.OK,
-                    System.Windows.MessageBoxImage.Information);
+
+                // Prikaži poruku samo ako nema pretraga
+                if (string.IsNullOrWhiteSpace(SearchQuery))
+                {
+                    System.Windows.MessageBox.Show(
+                        "Nema dostupnih dokumenata ili greška pri učitavanju.",
+                        "Informacija",
+                        System.Windows.MessageBoxButton.OK,
+                        System.Windows.MessageBoxImage.Information);
+                }
             }
 
             // refresh CanExecute dugmadi
@@ -285,11 +364,3 @@ public class DocumentListViewModel : BaseViewModel
     }
 
 }
-
-
-/*
- * <materialDesign:ProgressBar
-    IsIndeterminate="True"
-    Visibility="{Binding IsLoading,
-        Converter={StaticResource BoolToVisibility}}" />
-*/
