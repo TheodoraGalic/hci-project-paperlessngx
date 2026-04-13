@@ -12,7 +12,7 @@ namespace HCI_2025_Project_Template.Views
         public DocumentListControl()
         {
             InitializeComponent();
-            DataContext = new DocumentListViewModel(new Services.DocumentListService(), new Services.DocumentTypesService());
+            DataContext = new DocumentListViewModel(new Services.DocumentListService(), new Services.DocumentTypesService(), new Services.TagService());
         }
     }
 }

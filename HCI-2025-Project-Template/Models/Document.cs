@@ -36,18 +36,21 @@ public class Document
     public string DocumentTypeName { get; set; }
 
     [JsonIgnore]
-    public string Tags
+    public List<Tag> TagObjects { get; set; } = new List<Tag>();
+
+    [JsonIgnore]
+    public string TagsDisplay
     {
-        get => TagIds != null && TagIds.Count > 0
-            ? string.Join(", ", TagIds.Select(t => $"Tag {t}"))
+        get => TagObjects != null && TagObjects.Count > 0
+            ? string.Join(", ", TagObjects.Select(t => t.Name))
             : "Bez tagova";
     }
 
     [JsonIgnore]
-    public string Type
+    public string TypeDisplay
     {
-        get => IdDocumentType.HasValue
-            ? $"Tip {IdDocumentType.Value}"
-            : "Bez tipa";
+        get => !string.IsNullOrEmpty(DocumentTypeName)
+            ? DocumentTypeName
+            : (IdDocumentType.HasValue ? $"Tip {IdDocumentType.Value}" : "Bez tipa");
     }
 }

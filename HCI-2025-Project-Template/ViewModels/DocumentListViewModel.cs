@@ -12,6 +12,8 @@ public class DocumentListViewModel : BaseViewModel
     private readonly HttpClient _httpClient = new HttpClient();
     private readonly DocumentListService _documentListService;
     private readonly DocumentTypesService _documentTypesService;
+    private readonly TagService _tagService;
+
     public ObservableCollection<Document> Documents { get; set; } 
         = new ObservableCollection<Document>();
     public ObservableCollection<Document> PagedDocuments { get; }
@@ -26,18 +28,36 @@ public class DocumentListViewModel : BaseViewModel
     private bool _isCardView = true;
     private bool _isLoading;
 
-    public DocumentListViewModel(DocumentListService documentListService, DocumentTypesService documentTypesService)
+    public DocumentListViewModel(DocumentListService documentListService, DocumentTypesService documentTypesService, TagService tagService)
     {
         _documentListService = documentListService;
         _documentTypesService = documentTypesService;
+        _tagService = tagService;
 
         NextPageCommand =
             new AsyncRelayCommand(NextPage, () => CanGoNext);
         PreviousPageCommand =
             new AsyncRelayCommand(PreviousPage, () => CanGoPrevious);
 
-        _ = LoadDocumentsAsync();
-        //ToggleViewCommand = new AsyncRelayCommand(_ => IsCardView = !IsCardView);
+        GoToPageCommand =
+            new AsyncRelayCommand<object>(async (param) =>
+            {
+                if (param is int page)
+                {
+                    await GoToPage(page);
+                }
+            });
+
+        _ = InitializeAsync();
+    }
+
+    private async Task InitializeAsync()
+    {
+        // Prvo učitaj tagove
+        await _tagService.GetAllTagsAsync();
+
+        // Onda učitaj dokumente
+        await LoadDocumentsAsync();
     }
 
     #region Properties
@@ -82,8 +102,19 @@ public class DocumentListViewModel : BaseViewModel
 
     public ICommand NextPageCommand { get; }
     public ICommand PreviousPageCommand { get; }
+    public ICommand GoToPageCommand { get; }
 
     #endregion
+
+    public ObservableCollection<int> PageNumbers { get; } = new ObservableCollection<int>();
+    public ObservableCollection<PageNumberItem> PageNumbersWithSelection { get; } = new ObservableCollection<PageNumberItem>();
+
+
+    public bool ShowEndDots => TotalPages > 5 && CurrentPage < TotalPages - 2;
+
+    public bool ShowLastPage => TotalPages > 5 && CurrentPage < TotalPages - 1;
+
+    public bool IsLastPageSelected => CurrentPage == TotalPages;
 
     public bool IsCardView
     {
@@ -111,13 +142,45 @@ public class DocumentListViewModel : BaseViewModel
             {
                 foreach (var doc in docs.Items)
                 {
+                    // Učitaj ime tipa dokumenta
+                    if (doc.IdDocumentType.HasValue)
+                    {
+                        try
+                        {
+                            var docType = await _documentTypesService.GetDocumentTypeByIdAsync(doc.IdDocumentType.Value);
+                            if (docType != null)
+                            {
+                                doc.DocumentTypeName = docType.Name;
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            Console.WriteLine($"Greška pri učitavanju tipa: {ex.Message}");
+                        }
+                    }
+
+                    // Učitaj tagove
+                    if (doc.TagIds != null && doc.TagIds.Count > 0)
+                    {
+                        foreach (var tagId in doc.TagIds)
+                        {
+                            var tag = _tagService.GetTagFromCache(tagId);
+                            if (tag != null)
+                            {
+                                doc.TagObjects.Add(tag);
+                            }
+                        }
+                    }
+
                     PagedDocuments.Add(doc);
                 }
                 TotalPages = docs.TotalPages;
+                UpdatePageNumbers();
             }
             else
             {
                 TotalPages = 1;
+                UpdatePageNumbers();
                 System.Windows.MessageBox.Show(
                     "Nema dostupnih dokumenata ili greška pri učitavanju.",
                     "Informacija",
@@ -164,6 +227,61 @@ public class DocumentListViewModel : BaseViewModel
             CurrentPage--;
             await LoadDocumentsAsync();
         }
+    }
+
+    private async Task GoToPage(int page)
+    {
+        if (page > 0 && page <= TotalPages && page != CurrentPage)
+        {
+            CurrentPage = page;
+            await LoadDocumentsAsync();
+        }
+    }
+
+    private void UpdatePageNumbers()
+    {
+        PageNumbers.Clear();
+        PageNumbersWithSelection.Clear();
+
+        if (TotalPages <= 5)
+        {
+            // Prikaži sve stranice ako ih ima 5 ili manje
+            for (int i = 1; i <= TotalPages; i++)
+            {
+                PageNumbers.Add(i);
+                PageNumbersWithSelection.Add(new PageNumberItem
+                {
+                    Number = i,
+                    IsSelected = i == CurrentPage
+                });
+            }
+        }
+        else
+        {
+            // Prikaži prvih 5 stranica ili trenutnu + 2 sa svake strane
+            int start = Math.Max(1, CurrentPage - 2);
+            int end = Math.Min(start + 4, TotalPages - 1);
+
+            // Ako smo blizu kraja, prilagodi početak
+            if (end == TotalPages - 1)
+            {
+                start = Math.Max(1, end - 4);
+            }
+
+            for (int i = start; i <= end; i++)
+            {
+                PageNumbers.Add(i);
+                PageNumbersWithSelection.Add(new PageNumberItem
+                {
+                    Number = i,
+                    IsSelected = i == CurrentPage
+                });
+            }
+        }
+
+        OnPropertyChanged(nameof(ShowEndDots));
+        OnPropertyChanged(nameof(ShowLastPage));
+        OnPropertyChanged(nameof(IsLastPageSelected));
     }
 
 }
