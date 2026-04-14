@@ -33,9 +33,41 @@ public class DocumentListViewModel : BaseViewModel
     // Filter properties
     private Tag _selectedTag = null;
     private DocumentType _selectedDocumentType = null;
+    private string _tagFilterText = string.Empty;
+    private string _typeFilterText = string.Empty;
 
     public ObservableCollection<Tag> AvailableTags { get; } = new ObservableCollection<Tag>();
     public ObservableCollection<DocumentType> AvailableDocumentTypes { get; } = new ObservableCollection<DocumentType>();
+    public ObservableCollection<Tag> FilteredTags { get; } = new ObservableCollection<Tag>();
+    public ObservableCollection<DocumentType> FilteredDocumentTypes { get; } = new ObservableCollection<DocumentType>();
+
+    public string TagFilterText
+    {
+        get => _tagFilterText;
+        set
+        {
+            if (_tagFilterText != value)
+            {
+                _tagFilterText = value;
+                OnPropertyChanged();
+                FilterTags();
+            }
+        }
+    }
+
+    public string TypeFilterText
+    {
+        get => _typeFilterText;
+        set
+        {
+            if (_typeFilterText != value)
+            {
+                _typeFilterText = value;
+                OnPropertyChanged();
+                FilterDocumentTypes();
+            }
+        }
+    }
 
     public Tag SelectedTag
     {
@@ -148,6 +180,7 @@ public class DocumentListViewModel : BaseViewModel
             {
                 AvailableTags.Add(tag);
             }
+            FilterTags(); // Popuni filtrirane tagove
 
             // Učitaj tipove dokumenata
             Console.WriteLine("Učitavam tipove dokumenata...");
@@ -160,6 +193,7 @@ public class DocumentListViewModel : BaseViewModel
             {
                 AvailableDocumentTypes.Add(type);
             }
+            FilterDocumentTypes(); // Popuni filtrirane tipove
 
             // Onda učitaj dokumente
             Console.WriteLine("Učitavam dokumente...");
@@ -430,6 +464,58 @@ public class DocumentListViewModel : BaseViewModel
         OnPropertyChanged(nameof(ShowEndDots));
         OnPropertyChanged(nameof(ShowLastPage));
         OnPropertyChanged(nameof(IsLastPageSelected));
+    }
+
+    private void FilterTags()
+    {
+        FilteredTags.Clear();
+
+        if (string.IsNullOrWhiteSpace(TagFilterText))
+        {
+            // Prikaži sve tagove
+            foreach (var tag in AvailableTags)
+            {
+                FilteredTags.Add(tag);
+            }
+        }
+        else
+        {
+            // Filtriraj po tekstu
+            var filtered = AvailableTags
+                .Where(t => t.Name.Contains(TagFilterText, StringComparison.OrdinalIgnoreCase))
+                .ToList();
+
+            foreach (var tag in filtered)
+            {
+                FilteredTags.Add(tag);
+            }
+        }
+    }
+
+    private void FilterDocumentTypes()
+    {
+        FilteredDocumentTypes.Clear();
+
+        if (string.IsNullOrWhiteSpace(TypeFilterText))
+        {
+            // Prikaži sve tipove
+            foreach (var type in AvailableDocumentTypes)
+            {
+                FilteredDocumentTypes.Add(type);
+            }
+        }
+        else
+        {
+            // Filtriraj po tekstu
+            var filtered = AvailableDocumentTypes
+                .Where(t => t.Name.Contains(TypeFilterText, StringComparison.OrdinalIgnoreCase))
+                .ToList();
+
+            foreach (var type in filtered)
+            {
+                FilteredDocumentTypes.Add(type);
+            }
+        }
     }
 
 }
