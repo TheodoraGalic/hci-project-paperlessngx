@@ -30,6 +30,43 @@ public class DocumentListViewModel : BaseViewModel
     private bool _isLoading;
     private string _searchQuery = string.Empty;
 
+    // Filter properties
+    private Tag _selectedTag = null;
+    private DocumentType _selectedDocumentType = null;
+
+    public ObservableCollection<Tag> AvailableTags { get; } = new ObservableCollection<Tag>();
+    public ObservableCollection<DocumentType> AvailableDocumentTypes { get; } = new ObservableCollection<DocumentType>();
+
+    public Tag SelectedTag
+    {
+        get => _selectedTag;
+        set
+        {
+            if (_selectedTag != value)
+            {
+                _selectedTag = value;
+                OnPropertyChanged();
+                CurrentPage = 1;
+                _ = LoadDocumentsAsync();
+            }
+        }
+    }
+
+    public DocumentType SelectedDocumentType
+    {
+        get => _selectedDocumentType;
+        set
+        {
+            if (_selectedDocumentType != value)
+            {
+                _selectedDocumentType = value;
+                OnPropertyChanged();
+                CurrentPage = 1;
+                _ = LoadDocumentsAsync();
+            }
+        }
+    }
+
     public int TotalDocuments
     {
         get => _totalDocuments;
@@ -83,6 +120,13 @@ public class DocumentListViewModel : BaseViewModel
             SearchQuery = string.Empty;
             return Task.CompletedTask;
         });
+        ClearFiltersCommand = new AsyncRelayCommand<object>(_ =>
+        {
+            SelectedTag = null;
+            SelectedDocumentType = null;
+            SearchQuery = string.Empty;
+            return Task.CompletedTask;
+        });
 
         _ = InitializeAsync();
     }
@@ -97,6 +141,25 @@ public class DocumentListViewModel : BaseViewModel
             Console.WriteLine("Učitavam tagove...");
             var tags = await _tagService.GetAllTagsAsync();
             Console.WriteLine($"✓ Učitano {tags.Count} tagova");
+
+            // Popuni listu tagova za filter
+            AvailableTags.Clear();
+            foreach (var tag in tags)
+            {
+                AvailableTags.Add(tag);
+            }
+
+            // Učitaj tipove dokumenata
+            Console.WriteLine("Učitavam tipove dokumenata...");
+            var types = await _documentTypesService.GetAllDocumentTypesAsync();
+            Console.WriteLine($"✓ Učitano {types.Count} tipova");
+
+            // Popuni listu tipova za filter
+            AvailableDocumentTypes.Clear();
+            foreach (var type in types)
+            {
+                AvailableDocumentTypes.Add(type);
+            }
 
             // Onda učitaj dokumente
             Console.WriteLine("Učitavam dokumente...");
@@ -158,6 +221,7 @@ public class DocumentListViewModel : BaseViewModel
     public ICommand PreviousPageCommand { get; }
     public ICommand GoToPageCommand { get; }
     public ICommand ClearSearchCommand { get; }
+    public ICommand ClearFiltersCommand { get; }
 
     #endregion
 
@@ -190,7 +254,12 @@ public class DocumentListViewModel : BaseViewModel
         {
             IsLoading = true;
 
-            var docs = await _documentListService.GetPagedDocumentsAsync(CurrentPage, _pageSize, SearchQuery);
+            var docs = await _documentListService.GetPagedDocumentsAsync(
+                CurrentPage,
+                _pageSize,
+                SearchQuery,
+                SelectedTag?.Id,
+                SelectedDocumentType?.Id);
 
             PagedDocuments.Clear();
 

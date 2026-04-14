@@ -52,4 +52,39 @@ public class DocumentTypesService
             throw;
         }
     }
+
+    public async Task<List<DocumentType>> GetAllDocumentTypesAsync()
+    {
+        try
+        {
+            Console.WriteLine("DocumentTypesService: Učitavam sve tipove...");
+            var response = await _httpClient.GetAsync($"{BaseUrl}?page_size=1000");
+
+            if (!response.IsSuccessStatusCode)
+            {
+                Console.WriteLine($"DocumentTypesService: API greška - {response.StatusCode}");
+                return new List<DocumentType>();
+            }
+
+            var json = await response.Content.ReadAsStringAsync();
+            var data = JsonSerializer.Deserialize<PagedResponse<DocumentType>>(json,
+                new JsonSerializerOptions
+                {
+                    PropertyNameCaseInsensitive = true
+                });
+
+            if (data?.Results != null)
+            {
+                Console.WriteLine($"DocumentTypesService: Učitano {data.Results.Count} tipova");
+                return data.Results;
+            }
+
+            return new List<DocumentType>();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"DocumentTypesService greška: {ex.Message}");
+            return new List<DocumentType>();
+        }
+    }
 }

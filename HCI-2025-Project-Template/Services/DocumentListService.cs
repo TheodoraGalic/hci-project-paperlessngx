@@ -39,7 +39,12 @@ public class DocumentListService
         return data?.Results ?? new List<Document>();
     }
 
-    public async Task<PageResult<Document>> GetPagedDocumentsAsync(int page, int pageSize, string searchQuery = null)
+    public async Task<PageResult<Document>> GetPagedDocumentsAsync(
+        int page,
+        int pageSize,
+        string searchQuery = null,
+        int? tagId = null,
+        int? documentTypeId = null)
     {
         try
         {
@@ -51,6 +56,22 @@ public class DocumentListService
                 url += $"&title__icontains={Uri.EscapeDataString(searchQuery)}";
                 Console.WriteLine($"Search query: {searchQuery}");
             }
+
+            // Dodaj filter za tag
+            if (tagId.HasValue)
+            {
+                url += $"&tags__id__in={tagId.Value}";
+                Console.WriteLine($"Filter tag ID: {tagId.Value}");
+            }
+
+            // Dodaj filter za tip dokumenta
+            if (documentTypeId.HasValue)
+            {
+                url += $"&document_type__id={documentTypeId.Value}";
+                Console.WriteLine($"Filter document type ID: {documentTypeId.Value}");
+            }
+
+            Console.WriteLine($"Final URL: {url}");
 
             var response = await _httpClient.GetAsync(url);
 
