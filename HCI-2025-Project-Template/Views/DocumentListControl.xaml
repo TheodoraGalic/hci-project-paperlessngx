@@ -48,7 +48,8 @@
             <TextBlock Text="Documents"
                        FontSize="26"
                        FontWeight="Bold"
-                       VerticalAlignment="Center"/>
+                       VerticalAlignment="Center"
+                       Foreground="{DynamicResource MaterialDesignBody}"/>
 
             <!-- LOADING OVERLAY -->
             <ProgressBar
@@ -73,6 +74,8 @@
                      materialDesign:HintAssist.Hint="Pretraži dokumente..."
                      materialDesign:TextFieldAssist.HasClearButton="True"
                      Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                     Foreground="{DynamicResource MaterialDesignBody}"
+                     materialDesign:TextFieldAssist.TextBoxViewMargin="0"
                      Margin="0,15,0,0"
                      Padding="12,14">
                 <TextBox.InputBindings>
@@ -82,15 +85,38 @@
 
             <!-- DEBUG INFO -->
             <StackPanel Grid.Row="2" 
-                        Grid.ColumnSpan="3" 
+                        Grid.ColumnSpan="2" 
                         Margin="0,10,0,0" 
-                        Orientation="Horizontal">
-                <TextBlock Text="Ukupno dokumenata: " FontSize="12" Opacity="0.7"/>
-                <TextBlock Text="{Binding TotalDocuments}" FontSize="12" FontWeight="Bold" Opacity="0.7"/>
-                <TextBlock Text=" | Stranica " FontSize="12" Opacity="0.7" Margin="10,0,0,0"/>
-                <TextBlock Text="{Binding CurrentPage}" FontSize="12" FontWeight="Bold" Opacity="0.7"/>
-                <TextBlock Text=" od " FontSize="12" Opacity="0.7"/>
-                <TextBlock Text="{Binding TotalPages}" FontSize="12" FontWeight="Bold" Opacity="0.7"/>
+                        Orientation="Horizontal"
+                        Visibility="{Binding HasSearchResults, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=Inverse}">
+                <TextBlock Text="Ukupno dokumenata: " 
+                           FontSize="12" 
+                           Opacity="0.7"
+                           Foreground="{DynamicResource MaterialDesignBody}"/>
+                <TextBlock Text="{Binding TotalDocuments}" 
+                           FontSize="12" 
+                           FontWeight="Bold" 
+                           Opacity="0.7"
+                           Foreground="{DynamicResource MaterialDesignBody}"/>
+                <TextBlock Text=" | Stranica " 
+                           FontSize="12" 
+                           Opacity="0.7" 
+                           Margin="10,0,0,0"
+                           Foreground="{DynamicResource MaterialDesignBody}"/>
+                <TextBlock Text="{Binding CurrentPage}" 
+                           FontSize="12" 
+                           FontWeight="Bold" 
+                           Opacity="0.7"
+                           Foreground="{DynamicResource MaterialDesignBody}"/>
+                <TextBlock Text=" od " 
+                           FontSize="12" 
+                           Opacity="0.7"
+                           Foreground="{DynamicResource MaterialDesignBody}"/>
+                <TextBlock Text="{Binding TotalPages}" 
+                           FontSize="12" 
+                           FontWeight="Bold" 
+                           Opacity="0.7"
+                           Foreground="{DynamicResource MaterialDesignBody}"/>
             </StackPanel>
 
         </Grid>
@@ -159,7 +185,7 @@
                     Height="40"
                     Padding="0"
                     Margin="2"
-                    Command="{Binding GoToPageCommand}"
+                   Command="{Binding GoToPageCommand}"
                     CommandParameter="{Binding TotalPages}"
                     Visibility="{Binding ShowLastPage, Converter={StaticResource BoolToVisibilityConverter}}">
                 <Button.Style>
