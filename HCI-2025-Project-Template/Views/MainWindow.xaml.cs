@@ -30,11 +30,11 @@ public partial class MainWindow : Window
                      PageTitle.Text = "Dokumenti";
                      MainContent.Content = new DocumentListControl();
                      break;
-                /*
+                
                case "Tagovi":
                    PageTitle.Text = "Tagovi";
-                   MainContent.Content = new TagoviControl();
-                   break;*/
+                   MainContent.Content = new TagManagementControl();
+                   break;
 
                 case "Settings":
                     PageTitle.Text = "Settings";

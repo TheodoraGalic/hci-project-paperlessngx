@@ -1,0 +1,337 @@
+﻿<UserControl x:Class="HCI_2025_Project_Template.Views.TagManagementControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes" 
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:converter="clr-namespace:HCI_2025_Project_Template.Converters"
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="900">
+
+    <UserControl.Resources>
+        <converter:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+        <converter:HexToBrushConverter x:Key="HexToBrushConverter"/>
+    </UserControl.Resources>
+
+    <DockPanel Background="{DynamicResource MaterialDesignPaper}">
+
+        <!-- ===================== TOP BAR ===================== -->
+        <Grid DockPanel.Dock="Top" Margin="15">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="Upravljanje tagovima"
+                       FontSize="26"
+                       FontWeight="Bold"
+                       Foreground="{DynamicResource MaterialDesignBody}"
+                       VerticalAlignment="Center"/>
+
+            <!-- Loading Overlay -->
+            <ProgressBar Width="60"
+             Height="6"
+             IsIndeterminate="True"
+             VerticalAlignment="Center"
+             HorizontalAlignment="Center"
+             Visibility="{Binding IsLoading, Converter={StaticResource BoolToVisibilityConverter}}" />
+            
+            <!-- ADD NEW TAG SECTION -->
+            <materialDesign:Card Grid.Row="1" 
+                                 Padding="20" 
+                                 Margin="0,15,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Name -->
+                    <TextBox Grid.Column="0"
+                             Text="{Binding NewTagName, UpdateSourceTrigger=PropertyChanged}"
+                             materialDesign:HintAssist.Hint="Naziv taga"
+                             Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                             Foreground="{DynamicResource MaterialDesignBody}"
+                             Margin="0,0,10,0"
+                             Padding="12,14"/>
+
+                    <!-- Color Picker -->
+                    <ComboBox Grid.Column="1"
+                              ItemsSource="{Binding AvailableColors}"
+                              SelectedItem="{Binding NewTagColor}"
+                              materialDesign:HintAssist.Hint="Boja"
+                              Style="{StaticResource MaterialDesignOutlinedComboBox}"
+                              Foreground="{DynamicResource MaterialDesignBody}"
+                              Margin="0,0,10,0">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal">
+                                    <Border Width="30" 
+                                            Height="20" 
+                                            Background="{Binding ., Converter={StaticResource HexToBrushConverter}}"
+                                            CornerRadius="4"
+                                            Margin="0,0,8,0"/>
+                                    <TextBlock Text="{Binding}" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+
+                    <!-- Matching Algorithm -->
+                    <ComboBox Grid.Column="2"
+                              ItemsSource="{Binding MatchingAlgorithms}"
+                              SelectedItem="{Binding NewTagMatching}"
+                              DisplayMemberPath="Name"
+                              materialDesign:HintAssist.Hint="Matching"
+                              Style="{StaticResource MaterialDesignOutlinedComboBox}"
+                              Foreground="{DynamicResource MaterialDesignBody}"
+                              Margin="0,0,10,0"/>
+
+                    <!-- Add Button -->
+                    <Button Grid.Column="3"
+                            Content="Dodaj tag"
+                            Command="{Binding AddTagCommand}"
+                            Style="{StaticResource MaterialDesignRaisedButton}"
+                            Foreground="{DynamicResource MaterialDesignBody}"
+                            Height="56"
+                            Padding="24,0"/>
+                </Grid>
+            </materialDesign:Card>
+        </Grid>
+
+        <!-- ===================== TAGS TABLE ===================== -->
+        <DockPanel Margin="15">
+
+            <!-- PAGINATION -->
+            <StackPanel DockPanel.Dock="Bottom"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Center"
+                        Margin="15"
+                        VerticalAlignment="Center">
+
+                <!-- Previous Button -->
+                <Button Content="«"
+                        Command="{Binding PreviousPageCommand}"
+                        IsEnabled="{Binding CanGoPrevious}"
+                        Style="{StaticResource MaterialDesignOutlinedButton}"
+                        Width="40"
+                        Height="40"
+                        Padding="0"
+                        Margin="2"/>
+
+                <!-- Page Numbers -->
+                <ItemsControl ItemsSource="{Binding PageNumbersWithSelection}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Content="{Binding Number}"
+                                    Width="40"
+                                    Height="40"
+                                    Padding="0"
+                                    Margin="2"
+                                    Command="{Binding DataContext.GoToPageCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                    CommandParameter="{Binding Number}">
+                                <Button.Style>
+                                    <Style TargetType="Button" BasedOn="{StaticResource MaterialDesignOutlinedButton}">
+                                        <Setter Property="Background" Value="Transparent"/>
+                                        <Setter Property="Foreground" Value="{DynamicResource MaterialDesignBody}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                                <Setter Property="Background" Value="{DynamicResource PrimaryHueMidBrush}"/>
+                                                <Setter Property="Foreground" Value="{DynamicResource PrimaryHueMidForegroundBrush}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <!-- Dots if needed -->
+                <TextBlock Text="..."
+                           VerticalAlignment="Center"
+                           Margin="5,0"
+                           FontSize="16"
+                           Foreground="{DynamicResource MaterialDesignBody}"
+                           Visibility="{Binding ShowEndDots, Converter={StaticResource BoolToVisibilityConverter}}"/>
+
+                <!-- Last Page -->
+                <Button Content="{Binding TotalPages}"
+                        Width="40"
+                        Height="40"
+                        Padding="0"
+                        Margin="2"
+                        Command="{Binding GoToPageCommand}"
+                        CommandParameter="{Binding TotalPages}"
+                        Visibility="{Binding ShowLastPage, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource MaterialDesignOutlinedButton}">
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Setter Property="Foreground" Value="{DynamicResource MaterialDesignBody}"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsLastPageSelected}" Value="True">
+                                    <Setter Property="Background" Value="{DynamicResource PrimaryHueMidBrush}"/>
+                                    <Setter Property="Foreground" Value="{DynamicResource PrimaryHueMidForegroundBrush}"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+
+                <!-- Next Button -->
+                <Button Content="»"
+                        Command="{Binding NextPageCommand}"
+                        IsEnabled="{Binding CanGoNext}"
+                        Style="{StaticResource MaterialDesignRaisedButton}"
+                        Width="40"
+                        Height="40"
+                        Padding="0"
+                        Margin="2"/>
+
+            </StackPanel>
+
+            <!-- INFO -->
+            <StackPanel DockPanel.Dock="Bottom" 
+                        HorizontalAlignment="Right"
+                        Margin="15,0,15,5">
+                <TextBlock Foreground="{DynamicResource MaterialDesignBody}"
+                           FontSize="12"
+                           Opacity="0.7">
+                    <Run Text="Ukupno tagova: "/>
+                    <Run Text="{Binding TotalTags, Mode=OneWay}" FontWeight="Bold"/>
+                    <Run Text=" | Stranica "/>
+                    <Run Text="{Binding CurrentPage, Mode=OneWay}" FontWeight="Bold"/>
+                    <Run Text=" od "/>
+                    <Run Text="{Binding TotalPages, Mode=OneWay}" FontWeight="Bold"/>
+                </TextBlock>
+            </StackPanel>
+
+            <!-- DataGrid -->
+            <DataGrid ItemsSource="{Binding Tags}"
+                      AutoGenerateColumns="False"
+                      CanUserAddRows="False"
+                      IsReadOnly="False"
+                      SelectionMode="Single"
+                      GridLinesVisibility="None"
+                      RowHeaderWidth="0"
+                      Style="{StaticResource MaterialDesignDataGrid}">
+
+                <DataGrid.Columns>
+
+                    <!-- NAME -->
+                    <DataGridTemplateColumn Header="Naziv" Width="2*">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Name}" 
+                                           VerticalAlignment="Center"
+                                           Foreground="{DynamicResource MaterialDesignBody}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellEditingTemplate>
+                            <DataTemplate>
+                                <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"
+                                         Style="{StaticResource MaterialDesignTextBox}"
+                                         Foreground="{DynamicResource MaterialDesignBody}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>
+                    </DataGridTemplateColumn>
+
+                    <!-- MATCHING -->
+                    <DataGridTextColumn Header="Matching" 
+                                        Binding="{Binding MatchingAlgorithm}"
+                                        Width="*"/>
+
+                    <!-- DOCUMENT COUNT -->
+                    <DataGridTextColumn Header="Broj dokumenata" 
+                                        Binding="{Binding DocumentCount}"
+                                        IsReadOnly="True"
+                                        Width="150"/>
+
+                    <!-- COLOR -->
+                    <DataGridTemplateColumn Header="Boja" Width="*">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal">
+                                    <Border Width="60" 
+                                            Height="30" 
+                                            Background="{Binding Color, Converter={StaticResource HexToBrushConverter}}"
+                                            CornerRadius="8"
+                                            Margin="0,0,8,0">
+                                        <TextBlock Text="{Binding Name}"
+                                                   Foreground="{Binding TextColor, Converter={StaticResource HexToBrushConverter}}"
+                                                   VerticalAlignment="Center"
+                                                   HorizontalAlignment="Center"
+                                                   FontSize="10"
+                                                   FontWeight="Medium"/>
+                                    </Border>
+                                    <TextBlock Text="{Binding Color}" 
+                                               VerticalAlignment="Center"
+                                               Foreground="{DynamicResource MaterialDesignBody}"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellEditingTemplate>
+                            <DataTemplate>
+                                <ComboBox ItemsSource="{Binding DataContext.AvailableColors, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                          SelectedItem="{Binding Color, UpdateSourceTrigger=PropertyChanged}"
+                                          Style="{StaticResource MaterialDesignComboBox}">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal">
+                                                <Border Width="30" 
+                                                        Height="20" 
+                                                        Background="{Binding ., Converter={StaticResource HexToBrushConverter}}"
+                                                        CornerRadius="4"
+                                                        Margin="0,0,8,0"/>
+                                                <TextBlock Text="{Binding}" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>
+                    </DataGridTemplateColumn>
+
+                    <!-- ACTIONS -->
+                    <DataGridTemplateColumn Header="Akcije" Width="200">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                    <!-- Save Button (visible when editing) -->
+                                    <Button Content="Sačuvaj"
+                                            Command="{Binding DataContext.SaveTagCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            CommandParameter="{Binding}"
+                                            Style="{StaticResource MaterialDesignFlatButton}"
+                                            Foreground="{DynamicResource PrimaryHueMidBrush}"
+                                            Margin="4,0"/>
+
+                                    <!-- Delete Button -->
+                                    <Button Command="{Binding DataContext.DeleteTagCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            CommandParameter="{Binding}"
+                                            Style="{StaticResource MaterialDesignIconButton}"
+                                            ToolTip="Obriši tag"
+                                            Margin="4,0">
+                                        <materialDesign:PackIcon Kind="Delete" 
+                                                                 Foreground="#F44336"/>
+                                    </Button>
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                </DataGrid.Columns>
+
+            </DataGrid>
+
+        </DockPanel>
+
+    </DockPanel>
+
+</UserControl>

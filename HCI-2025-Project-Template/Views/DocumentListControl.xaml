@@ -155,8 +155,7 @@
             <StackPanel Grid.Row="3" 
                         Grid.ColumnSpan="2" 
                         Margin="0,10,0,0" 
-                        Orientation="Horizontal"
-                        Visibility="{Binding HasSearchResults, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=Inverse}">
+                        Orientation="Horizontal">
                 <TextBlock Text="Ukupno dokumenata: " 
                            FontSize="12" 
                            Opacity="0.7"

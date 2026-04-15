@@ -171,7 +171,7 @@ public class DocumentListViewModel : BaseViewModel
 
             // Prvo učitaj tagove
             Console.WriteLine("Učitavam tagove...");
-            var tags = await _tagService.GetAllTagsAsync();
+            var tags = await _tagService.GetAllTagsListAsync();
             Console.WriteLine($"✓ Učitano {tags.Count} tagova");
 
             // Popuni listu tagova za filter

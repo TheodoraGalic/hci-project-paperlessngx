@@ -1,5 +1,4 @@
-﻿using Newtonsoft.Json;
-using System.Text.Json.Serialization;
+﻿using System.Text.Json.Serialization;
 
 namespace HCI_2025_Project_Template.Models;
 
@@ -16,6 +15,42 @@ public class Tag
 
     [JsonPropertyName("text_color")]
     public string TextColor { get; set; }
+
+    [JsonPropertyName("matching_algorithm")]
+    public int MatchingAlgorithmId { get; set; }
+
+    [JsonIgnore]
+    public string MatchingAlgorithm
+    {
+        get
+        {
+            return MatchingAlgorithmId switch
+            {
+                0 => "None",
+                1 => "Any word",
+                2 => "All words",
+                3 => "Exact match",
+                4 => "Regular expression",
+                5 => "Fuzzy word",
+                6 => "Automatic",
+                _ => "Automatic"
+            };
+        }
+        set
+        {
+            MatchingAlgorithmId = value?.ToLower() switch
+            {
+                "none" => 0,
+                "any word" => 1,
+                "all words" => 2,
+                "exact match" => 3,
+                "regular expression" => 4,
+                "fuzzy word" => 5,
+                "automatic" => 6,
+                _ => 6
+            };
+        }
+    }
 
     [JsonPropertyName("is_inbox_tag")]
     public bool IsInboxTag { get; set; }
