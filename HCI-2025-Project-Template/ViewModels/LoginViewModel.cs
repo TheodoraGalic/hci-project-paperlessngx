@@ -54,6 +54,11 @@ public class LoginViewModel : BaseViewModel
             MessageBox.Show("Neispravni podaci.");
         }
         }
+        catch (Exception ex)
+        {
+            MessageBox.Show(ex.Message, "Greška pri prijavi",
+                MessageBoxButton.OK, MessageBoxImage.Error);
+        }
         finally
         {
             IsLoading = false; // SKRIJ spinner
