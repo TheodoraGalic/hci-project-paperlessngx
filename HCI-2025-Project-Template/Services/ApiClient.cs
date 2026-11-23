@@ -21,7 +21,7 @@ public class ApiClient
 
         Client = new HttpClient(handler)
         {
-            BaseAddress = new Uri("http://paperless-etfbl.duckdns.org:8000/")
+            BaseAddress = new Uri(ApiConfig.BaseUrl)
         };
     }
 

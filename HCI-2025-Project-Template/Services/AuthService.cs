@@ -58,9 +58,10 @@ public class AuthService
 
             return result;
         }
-        catch (HttpRequestException)
+        catch (HttpRequestException ex)
         {
-            throw new Exception("Server nije dostupan.");
+            //throw new Exception("Server nije dostupan.");
+            throw new Exception($"Server nije dostupan. ({ex.Message} / {ex.InnerException?.Message})", ex);
         }
     }
 }

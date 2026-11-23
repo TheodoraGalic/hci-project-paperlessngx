@@ -8,7 +8,7 @@ public class DocumentTypesService
 {
     private readonly HttpClient _httpClient;
     private const string BaseUrl =
-        "http://paperless-etfbl.duckdns.org:8000/api/document_types/";
+        ApiConfig.BaseUrl + "api/document_types/";
 
     public DocumentTypesService()
     {

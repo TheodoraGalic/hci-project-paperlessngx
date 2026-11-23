@@ -7,7 +7,7 @@ namespace HCI_2025_Project_Template.Services;
 public class TagService
 {
     private readonly HttpClient _httpClient;
-    private const string BaseUrl = "http://paperless-etfbl.duckdns.org:8000/api/tags/";
+    private const string BaseUrl = ApiConfig.BaseUrl + "api/tags/";
     private static Dictionary<int, Tag> _tagCache = new Dictionary<int, Tag>();
 
     public TagService()
