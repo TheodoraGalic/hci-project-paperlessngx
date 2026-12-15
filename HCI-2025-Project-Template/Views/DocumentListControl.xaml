@@ -33,6 +33,11 @@
 
         <!-- ===================== TOP BAR ===================== -->
 
+        <ProgressBar DockPanel.Dock="Top"
+             Height="20"
+             IsIndeterminate="True"
+             Visibility="{Binding IsLoading, Converter={StaticResource BoolToVisibilityConverter}}"/>
+
         <Grid DockPanel.Dock="Top"
               Margin="15">
 
@@ -48,21 +53,7 @@
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
 
-            <TextBlock Text="Documents"
-                       FontSize="26"
-                       FontWeight="Bold"
-                       VerticalAlignment="Center"
-                       Foreground="{DynamicResource MaterialDesignBody}"/>
-
-            <!-- LOADING OVERLAY -->
-            <ProgressBar
-                Width="60"
-                Height="6"
-                IsIndeterminate="True"
-                VerticalAlignment="Center"
-                HorizontalAlignment="Center"
-                Visibility="{Binding IsLoading, Converter={StaticResource BoolToVisibilityConverter}}" />
-
+          
             <!-- Toggle prikaza -->
             <ToggleButton Grid.Column="1"
                           Content="Card View"
@@ -171,40 +162,13 @@
             </Grid>
 
             <!-- DEBUG INFO -->
-            <StackPanel Grid.Row="3" 
-                        Grid.ColumnSpan="2" 
-                        Margin="0,10,0,0" 
-                        Orientation="Horizontal"
-                        Visibility="{Binding HasSearchResults, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=Inverse}">
-                <TextBlock Text="Ukupno dokumenata: " 
-                           FontSize="12" 
-                           Opacity="0.7"
-                           Foreground="{DynamicResource MaterialDesignBody}"/>
-                <TextBlock Text="{Binding TotalDocuments}" 
-                           FontSize="12" 
-                           FontWeight="Bold" 
-                           Opacity="0.7"
-                           Foreground="{DynamicResource MaterialDesignBody}"/>
-                <TextBlock Text=" | Stranica " 
-                           FontSize="12" 
-                           Opacity="0.7" 
-                           Margin="10,0,0,0"
-                           Foreground="{DynamicResource MaterialDesignBody}"/>
-                <TextBlock Text="{Binding CurrentPage}" 
-                           FontSize="12" 
-                           FontWeight="Bold" 
-                           Opacity="0.7"
-                           Foreground="{DynamicResource MaterialDesignBody}"/>
-                <TextBlock Text=" od " 
-                           FontSize="12" 
-                           Opacity="0.7"
-                           Foreground="{DynamicResource MaterialDesignBody}"/>
-                <TextBlock Text="{Binding TotalPages}" 
-                           FontSize="12" 
-                           FontWeight="Bold" 
-                           Opacity="0.7"
-                           Foreground="{DynamicResource MaterialDesignBody}"/>
-            </StackPanel>
+            <TextBlock Grid.Row="3"
+           Grid.ColumnSpan="2"
+           Margin="0,10,0,0"
+           FontSize="12"
+           Opacity="0.7"
+           Foreground="{DynamicResource MaterialDesignBody}"
+           Text="{Binding TotalDocuments, StringFormat=Ukupno dokumenata: {0}}"/>
 
         </Grid>
 
@@ -293,24 +257,13 @@
             <Button Content="»"
                     Command="{Binding NextPageCommand}"
                     IsEnabled="{Binding CanGoNext}"
-                    Style="{StaticResource MaterialDesignRaisedButton}"
+                    Style="{StaticResource MaterialDesignOutlinedButton}"
                     Width="40"
                     Height="40"
                     Padding="0"
                     Margin="2"/>
 
-            <!-- Current Page Indicator -->
-            <Border Background="{DynamicResource MaterialDesignDivider}"
-                    CornerRadius="4"
-                    Padding="12,8"
-                    Margin="15,0,0,0">
-                <TextBlock VerticalAlignment="Center">
-                    <Run Text="Stranica "/>
-                    <Run Text="{Binding CurrentPage}" FontWeight="Bold"/>
-                    <Run Text=" od "/>
-                    <Run Text="{Binding TotalPages}" FontWeight="Bold"/>
-                </TextBlock>
-            </Border>
+ 
 
         </StackPanel>
 
