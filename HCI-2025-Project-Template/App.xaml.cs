@@ -28,9 +28,9 @@ public partial class App : Application
             SessionManager.SetToken(savedToken);
             apiClient.SetAuthToken(savedToken);
 
-            new MainWindow().Show();
-            //var loginWindow = Services.GetRequiredService<LoginWindow>();
-            //loginWindow.Show();
+            //new MainWindow().Show();
+            var loginWindow = Services.GetRequiredService<LoginWindow>();
+            loginWindow.Show();
         }
         else
         {
