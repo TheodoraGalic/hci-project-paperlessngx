@@ -29,6 +29,25 @@ public class DocumentListViewModel : BaseViewModel
     private bool _isCardView = true;
     private bool _isLoading;
     private string _searchQuery = string.Empty;
+    private Document _selectedDocument;
+
+    public Document SelectedDocument
+    {
+        get => _selectedDocument;
+        set
+        {
+            _selectedDocument = value;
+            OnPropertyChanged();
+
+            if (value != null)
+            {
+                Console.WriteLine($"=== DOKUMENT SELEKTOVAN: {value.Name} ===");
+                OnDocumentSelected?.Invoke(value); // ← POZIVA EVENT
+            }
+        }
+    }
+
+    public event Action<Document> OnDocumentSelected;
 
     // Filter properties
     private Tag _selectedTag = null;
@@ -159,6 +178,14 @@ public class DocumentListViewModel : BaseViewModel
             SearchQuery = string.Empty;
             return Task.CompletedTask;
         });
+        ViewDocumentCommand = new AsyncRelayCommand<object>((param) =>
+        {
+            if (param is Document document)
+            {
+                SelectedDocument = document;
+            }
+            return Task.CompletedTask;
+        });
 
         _ = InitializeAsync();
     }
@@ -256,6 +283,7 @@ public class DocumentListViewModel : BaseViewModel
     public ICommand GoToPageCommand { get; }
     public ICommand ClearSearchCommand { get; }
     public ICommand ClearFiltersCommand { get; }
+    public ICommand ViewDocumentCommand { get; }
 
     #endregion
 

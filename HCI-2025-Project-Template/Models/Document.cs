@@ -13,6 +13,12 @@ public class Document
     [JsonPropertyName("created")]
     public DateTime Date { get; set; }
 
+    [JsonIgnore]
+    public DateTime CreatedDate => Date; // Alias za Date
+
+    [JsonPropertyName("original_file_name")]
+    public string OriginalFileName { get; set; }
+
     [JsonPropertyName("added")]
     public DateTime? AddedDate { get; set; }
 
@@ -25,13 +31,13 @@ public class Document
     [JsonPropertyName("document_type")]
     public int? IdDocumentType { get; set; }
 
-    //[JsonPropertyName("correspondent")]
-    //public int? CorrespondentId { get; set; }
+    [JsonPropertyName("correspondent")]
+    public int? CorrespondentId { get; set; }
 
-    //[JsonPropertyName("archive_serial_number")]
-    //public int? ArchiveSerialNumber { get; set; }
+    [JsonPropertyName("archive_serial_number")]
+    public int? ArchiveSerialNumber { get; set; }
 
-    // UI properties
+    // UI properties - NE SMIJU imati [JsonPropertyName] atribut!
     [JsonIgnore]
     public string DocumentTypeName { get; set; }
 

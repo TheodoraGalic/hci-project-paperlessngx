@@ -103,7 +103,6 @@
                           SelectedItem="{Binding SelectedTag}"
                           materialDesign:HintAssist.Hint="Filter po tagu"
                           Style="{StaticResource MaterialDesignOutlinedComboBox}"
-                          Foreground="{DynamicResource MaterialDesignBody}"
                           Margin="0,0,10,0">
                     <i:Interaction.Behaviors>
                         <behaviors:ComboBoxSearchBehavior 
@@ -123,7 +122,17 @@
                             </Border>
                         </DataTemplate>
                     </ComboBox.ItemTemplate>
-                    
+                    <ComboBox.ItemContainerStyle>
+                        <Style TargetType="ComboBoxItem">
+                            <Setter Property="Padding" Value="8,4"/>
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="{DynamicResource MaterialDesignDivider}"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ComboBox.ItemContainerStyle>
                 </ComboBox>
 
                 <!-- TYPE FILTER -->
@@ -133,13 +142,23 @@
                           DisplayMemberPath="Name"
                           materialDesign:HintAssist.Hint="Filter po tipu"
                           Style="{StaticResource MaterialDesignOutlinedComboBox}"
-                          Foreground="{DynamicResource MaterialDesignBody}"
                           Margin="0,0,10,0">
                     <i:Interaction.Behaviors>
                         <behaviors:ComboBoxSearchBehavior 
                             SearchPropertyPath="TypeFilterText"
                             Placeholder="Filter document types"/>
                     </i:Interaction.Behaviors>
+                    <ComboBox.ItemContainerStyle>
+                        <Style TargetType="ComboBoxItem">
+                            <Setter Property="Padding" Value="8,4"/>
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="{DynamicResource MaterialDesignDivider}"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ComboBox.ItemContainerStyle>
                 </ComboBox>
 
                 <!-- Clear Filters Button -->
@@ -155,7 +174,8 @@
             <StackPanel Grid.Row="3" 
                         Grid.ColumnSpan="2" 
                         Margin="0,10,0,0" 
-                        Orientation="Horizontal">
+                        Orientation="Horizontal"
+                        Visibility="{Binding HasSearchResults, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=Inverse}">
                 <TextBlock Text="Ukupno dokumenata: " 
                            FontSize="12" 
                            Opacity="0.7"
@@ -419,6 +439,24 @@
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
 
+                        </DataGridTemplateColumn>
+
+                        <!-- AKCIJE -->
+                        <DataGridTemplateColumn Header="Akcije" Width="100">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Command="{Binding DataContext.ViewDocumentCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                            CommandParameter="{Binding}"
+                                            Style="{StaticResource MaterialDesignIconButton}"
+                                            ToolTip="Prikaži detalje"
+                                            HorizontalAlignment="Center">
+                                        <materialDesign:PackIcon Kind="Eye" 
+                                                                 Width="24" 
+                                                                 Height="24"
+                                                                 Foreground="{DynamicResource PrimaryHueMidBrush}"/>
+                                    </Button>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>
 
                     </DataGrid.Columns>

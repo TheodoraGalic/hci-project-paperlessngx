@@ -1,0 +1,248 @@
+﻿<UserControl x:Class="HCI_2025_Project_Template.Views.DocumentDetailControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes" 
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:converter="clr-namespace:HCI_2025_Project_Template.Converters"
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="900">
+
+    <UserControl.Resources>
+        <converter:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+        <converter:HexToBrushConverter x:Key="HexToBrushConverter"/>
+    </UserControl.Resources>
+
+    <Grid Background="{DynamicResource MaterialDesignPaper}">
+
+        <!-- No Document Selected -->
+        <StackPanel VerticalAlignment="Center" 
+                    HorizontalAlignment="Center"
+                    Visibility="{Binding HasDocument, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=Inverse}">
+            <materialDesign:PackIcon Kind="FileDocumentOutline" 
+                                     Width="100" 
+                                     Height="100"
+                                     Foreground="{DynamicResource MaterialDesignBody}"
+                                     Opacity="0.3"/>
+            <TextBlock Text="Odaberite dokument za prikaz"
+                       FontSize="16"
+                       Foreground="{DynamicResource MaterialDesignBody}"
+                       Opacity="0.5"
+                       Margin="0,20,0,0"
+                       HorizontalAlignment="Center"/>
+        </StackPanel>
+
+        <!-- Document Details -->
+        <Grid Visibility="{Binding HasDocument, Converter={StaticResource BoolToVisibilityConverter}}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <!-- Back button -->
+                <RowDefinition Height="Auto"/>
+                <!-- Header with metadata -->
+                <RowDefinition Height="*"/>
+                <!-- PDF Preview -->
+            </Grid.RowDefinitions>
+
+            <!-- Back Button -->
+            <Button Grid.Row="0" 
+                    HorizontalAlignment="Left"
+                    Margin="15,15,15,0"
+                    Command="{Binding BackCommand}"
+                    Style="{StaticResource MaterialDesignOutlinedButton}">
+                <StackPanel Orientation="Horizontal">
+                    <materialDesign:PackIcon Kind="ArrowLeft" 
+                                             VerticalAlignment="Center"
+                                             Margin="0,0,8,0"/>
+                    <TextBlock Text="Nazad na dokumente" 
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+            </Button>
+
+            <!-- Header with Metadata -->
+            <materialDesign:Card Grid.Row="1" Margin="15" Padding="20">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <!-- Title -->
+                        <RowDefinition Height="Auto"/>
+                        <!-- Metadata Grid -->
+                        <RowDefinition Height="Auto"/>
+                        <!-- Tags -->
+                        <RowDefinition Height="Auto"/>
+                        <!-- Actions -->
+                    </Grid.RowDefinitions>
+
+                    <!-- Document Title -->
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,15">
+                        <materialDesign:PackIcon Kind="FileDocument" 
+                                                 Width="32" 
+                                                 Height="32"
+                                                 VerticalAlignment="Center"
+                                                 Foreground="{DynamicResource PrimaryHueMidBrush}"
+                                                 Margin="0,0,10,0"/>
+                        <TextBlock Text="{Binding Document.Name}"
+                                   FontSize="20"
+                                   FontWeight="Bold"
+                                   Foreground="{DynamicResource MaterialDesignBody}"
+                                   VerticalAlignment="Center"
+                                   TextWrapping="Wrap"/>
+                    </StackPanel>
+
+                    <!-- Metadata Grid -->
+                    <Grid Grid.Row="1" Margin="0,0,0,15">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Datum kreiranja -->
+                        <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,10,10">
+                            <TextBlock Text="Datum kreiranja"
+                                       FontSize="12"
+                                       Foreground="{DynamicResource MaterialDesignBody}"
+                                       Opacity="0.6"/>
+                            <TextBlock Text="{Binding Document.CreatedDate, StringFormat={}{0:dd.MM.yyyy HH:mm}}"
+                                       FontSize="14"
+                                       Foreground="{DynamicResource MaterialDesignBody}"
+                                       Margin="0,4,0,0"/>
+                        </StackPanel>
+
+                        <!-- Datum dodavanja -->
+                        <StackPanel Grid.Row="0" Grid.Column="1" Margin="10,0,0,10">
+                            <TextBlock Text="Datum dodavanja"
+                                       FontSize="12"
+                                       Foreground="{DynamicResource MaterialDesignBody}"
+                                       Opacity="0.6"/>
+                            <TextBlock Text="{Binding Document.AddedDate, StringFormat={}{0:dd.MM.yyyy HH:mm}}"
+                                       FontSize="14"
+                                       Foreground="{DynamicResource MaterialDesignBody}"
+                                       Margin="0,4,0,0"/>
+                        </StackPanel>
+
+                        <!-- Tip dokumenta -->
+                        <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,10,0">
+                            <TextBlock Text="Tip dokumenta"
+                                       FontSize="12"
+                                       Foreground="{DynamicResource MaterialDesignBody}"
+                                       Opacity="0.6"/>
+                            <materialDesign:Chip Content="{Binding Document.TypeDisplay}"
+                                                 Margin="0,4,0,0"
+                                                 HorizontalAlignment="Left"/>
+                        </StackPanel>
+
+                        <!-- Ime fajla -->
+                        <StackPanel Grid.Row="1" Grid.Column="1" Margin="10,0,0,0">
+                            <TextBlock Text="Originalni fajl"
+                                       FontSize="12"
+                                       Foreground="{DynamicResource MaterialDesignBody}"
+                                       Opacity="0.6"/>
+                            <TextBlock Text="{Binding Document.OriginalFileName}"
+                                       FontSize="14"
+                                       Foreground="{DynamicResource MaterialDesignBody}"
+                                       Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Tagovi -->
+                    <StackPanel Grid.Row="2" Margin="0,0,0,15">
+                        <TextBlock Text="Tagovi"
+                                   FontSize="12"
+                                   Foreground="{DynamicResource MaterialDesignBody}"
+                                   Opacity="0.6"
+                                   Margin="0,0,0,4"/>
+                        <ItemsControl ItemsSource="{Binding Document.TagObjects}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="{Binding Color, Converter={StaticResource HexToBrushConverter}}"
+                                            CornerRadius="12"
+                                            Padding="10,4"
+                                            Margin="0,0,4,4">
+                                        <TextBlock Text="{Binding Name}"
+                                                   Foreground="{Binding TextColor, Converter={StaticResource HexToBrushConverter}}"
+                                                   FontSize="11"
+                                                   FontWeight="Medium"/>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+
+                    <!-- Akcije -->
+                    <StackPanel Grid.Row="3" Orientation="Horizontal">
+                        <Button Command="{Binding DownloadDocumentCommand}"
+                                Style="{StaticResource MaterialDesignRaisedButton}"
+                                Margin="0,0,10,0">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="Download" 
+                                                         VerticalAlignment="Center"
+                                                         Margin="0,0,8,0"/>
+                                <TextBlock Text="Preuzmi" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Command="{Binding OpenInBrowserCommand}"
+                                Style="{StaticResource MaterialDesignOutlinedButton}">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="OpenInNew" 
+                                                         VerticalAlignment="Center"
+                                                         Margin="0,0,8,0"/>
+                                <TextBlock Text="Otvori u browseru" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </materialDesign:Card>
+
+            <!-- PDF Preview -->
+            <materialDesign:Card Grid.Row="2" Margin="15,0,15,15">
+                <Grid>
+                    <!-- PDF Viewer -->
+                    <WindowsFormsHost x:Name="PdfHost" Visibility="Collapsed"/>
+
+                    <!-- Greška pri učitavanju PDF-a -->
+                    <StackPanel x:Name="PreviewErrorPanel"
+                                Visibility="Collapsed"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Center"
+                                MaxWidth="460">
+                        <materialDesign:PackIcon Kind="FileAlertOutline"
+                                                 Width="48" Height="48"
+                                                 HorizontalAlignment="Center"
+                                                 Foreground="{DynamicResource MaterialDesignValidationErrorBrush}"/>
+                        <TextBlock x:Name="PreviewErrorText"
+                                   TextWrapping="Wrap"
+                                   TextAlignment="Center"
+                                   Margin="0,10,0,0"
+                                   FontSize="14"
+                                   Foreground="{DynamicResource MaterialDesignBody}"/>
+                    </StackPanel>
+
+                    <!-- Loading -->
+                    <StackPanel VerticalAlignment="Center" 
+                                HorizontalAlignment="Center"
+                                Visibility="{Binding IsLoadingPreview, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <ProgressBar IsIndeterminate="True"
+                                     Width="200"
+                                     Margin="0,0,0,10"/>
+                        <TextBlock Text="Učitavam PDF..."
+                                   FontSize="14"
+                                   Foreground="{DynamicResource MaterialDesignBody}"
+                                   HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Grid>
+            </materialDesign:Card>
+
+        </Grid>
+
+    </Grid>
+
+</UserControl>

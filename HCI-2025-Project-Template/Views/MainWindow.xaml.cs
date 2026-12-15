@@ -1,4 +1,6 @@
-﻿using HCI_2025_Project_Template.ViewModels;
+﻿using System;
+using HCI_2025_Project_Template.Services;
+using HCI_2025_Project_Template.ViewModels;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -9,15 +11,75 @@ namespace HCI_2025_Project_Template.Views;
 /// </summary>
 public partial class MainWindow : Window
 {
+    private readonly DocumentListViewModel _documentListVM;
+    private readonly DocumentDetailViewModel _documentDetailVM;
+    private readonly DocumentListControl _documentListControl;
+    private readonly DocumentDetailControl _documentDetailControl;
+
     public MainWindow()
     {
         InitializeComponent();
         DataContext = new MainWindowModel();
 
-        // Automatski selektuj Documents pri pokretanju
+        Console.WriteLine("=== MAINWINDOW INICIJALIZACIJA ===");
+
+        // Kreiraj servise
+        var tagService = new TagService();
+        var docTypesService = new DocumentTypesService();
+        var docListService = new DocumentListService();
+
+        // Kreiraj ViewModels
+        _documentListVM = new DocumentListViewModel(
+            docListService,
+            docTypesService,
+            tagService);
+
+        _documentDetailVM = new DocumentDetailViewModel();
+
+        Console.WriteLine("✓ ViewModels kreirani");
+
+        // ⭐ POVEŽI EVENT - Prikaži detail preko svega ⭐
+        _documentListVM.OnDocumentSelected += (doc) =>
+        {
+            Console.WriteLine($"=== OnDocumentSelected EVENT! Document: {doc.Name} ===");
+            _documentDetailVM.Document = doc;
+
+            // Prikaži DocumentDetail preko trenutnog sadržaja
+            MainContent.Content = _documentDetailControl;
+            PageTitle.Text = "Detalji dokumenta";
+        };
+
+        Console.WriteLine("✓ Event OnDocumentSelected povezan");
+
+        // Kreiraj kontrole
+        _documentListControl = new DocumentListControl();
+        _documentDetailControl = new DocumentDetailControl();
+
+        Console.WriteLine("✓ Kontrole kreirane");
+
+        // Postavi DataContext
+        _documentListControl.DataContext = _documentListVM;
+        _documentDetailControl.DataContext = _documentDetailVM;
+
+        Console.WriteLine("✓ DataContext postavljen");
+
+        // Postavi callback za povratak nazad
+        _documentDetailVM.OnBackRequested += () =>
+        {
+            Console.WriteLine("=== OnBackRequested EVENT! Povratak na listu ===");
+            // Vrati se na DocumentList
+            MainContent.Content = _documentListControl;
+            PageTitle.Text = "Dokumenti";
+        };
+
+        Console.WriteLine("✓ Event OnBackRequested povezan");
+        Console.WriteLine("=== MAINWINDOW INICIJALIZACIJA ZAVRŠENA ===");
+        Console.WriteLine("");
+
+        // Automatski selektuj Documents pri pokretanju 
         MenuList.SelectedIndex = 0;
     }
-    
+
     private void MenuList_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         if (MenuList.SelectedItem is ListBoxItem item)
@@ -26,15 +88,15 @@ public partial class MainWindow : Window
 
             switch (page)
             {
-                 case "Documents":
-                     PageTitle.Text = "Dokumenti";
-                     MainContent.Content = new DocumentListControl();
-                     break;
-                
-               case "Tagovi":
-                   PageTitle.Text = "Tagovi";
-                   MainContent.Content = new TagManagementControl();
-                   break;
+                case "Documents":
+                    PageTitle.Text = "Dokumenti";
+                    MainContent.Content = _documentListControl;
+                    break;
+
+                case "Tagovi":
+                    PageTitle.Text = "Tagovi";
+                    MainContent.Content = new TagManagementControl();
+                    break;
 
                 case "Settings":
                     PageTitle.Text = "Settings";
