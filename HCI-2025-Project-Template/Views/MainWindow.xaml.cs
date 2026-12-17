@@ -126,7 +126,7 @@ public partial class MainWindow : Window
                     break;
 
                 case "Settings":
-                    PageTitle.Text = "Settings";
+                    PageTitle.Text = "Podešavanja";
                     MainContent.Content = new SettingsControl();
                     break;
             }
