@@ -42,7 +42,7 @@ public class DocumentUploadService
         var body = await response.Content.ReadAsStringAsync();
 
         if (!response.IsSuccessStatusCode)
-            throw new HttpRequestException($"Upload nije uspio ({response.StatusCode}): {body}");
+            throw new HttpRequestException($"Otpremanje nije uspjelo ({response.StatusCode}): {body}");
 
         // Paperless vraća ID kao JSON string, npr. "3f2a..."; skidamo navodnike.
         return body.Trim().Trim('"');

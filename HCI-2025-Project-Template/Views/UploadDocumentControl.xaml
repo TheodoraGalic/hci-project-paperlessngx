@@ -52,7 +52,7 @@
 
             <TextBlock Text="{Binding StatusMessage}" Opacity="0.7" Margin="0,6,0,0"/>
 
-            <Button Content="Upload" Command="{Binding UploadCommand}" Margin="0,16,0,0"/>
+            <Button Content="Otpremi" Command="{Binding UploadCommand}" Margin="0,16,0,0"/>
         </StackPanel>
     </Grid>
 </UserControl>

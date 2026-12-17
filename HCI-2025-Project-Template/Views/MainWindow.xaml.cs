@@ -96,7 +96,7 @@ public partial class MainWindow : Window
                 () => ShowDocumentList(documentId));
 
         viewModel.UploadFailed += message =>
-            NotificationService.Show($"Upload nije uspio: {message}");
+            NotificationService.Show($"Otpremanje nije uspjelo: {message}");
 
         return new UploadDocumentControl { DataContext = viewModel };
     }
@@ -127,7 +127,7 @@ public partial class MainWindow : Window
                     break;
 
                 case "Upload":
-                    PageTitle.Text = "Upload dokumenta";
+                    PageTitle.Text = "Otpremi dokument";
                     MainContent.Content = CreateUploadControl();
                     break;
 
