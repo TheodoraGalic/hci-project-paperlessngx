@@ -42,6 +42,9 @@ public class Document
     public string DocumentTypeName { get; set; }
 
     [JsonIgnore]
+    public bool IsHighlighted { get; set; }
+
+    [JsonIgnore]
     public List<Tag> TagObjects { get; set; } = new List<Tag>();
 
     [JsonIgnore]

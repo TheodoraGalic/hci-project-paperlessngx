@@ -48,7 +48,8 @@ public class DocumentListService
     {
         try
         {
-            string url = $"{BaseUrl}?page={page}&page_size={pageSize}";
+            // Najnovije dodati dokumenti su prvi, da se novi upload vidi na vrhu
+            string url = $"{BaseUrl}?page={page}&page_size={pageSize}&ordering=-added";
 
             // Dodaj search parametar ako postoji
             if (!string.IsNullOrWhiteSpace(searchQuery))

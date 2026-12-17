@@ -375,6 +375,7 @@ public class DocumentListViewModel : BaseViewModel
                         }
                     }
 
+                    doc.IsHighlighted = _highlightId.HasValue && doc.Id == _highlightId.Value;
                     PagedDocuments.Add(doc);
                 }
                 TotalPages = docs.TotalPages;
@@ -418,6 +419,26 @@ public class DocumentListViewModel : BaseViewModel
         }
     }
 
+
+    // Osvježava listu. Ako je prosleđen highlightId, taj dokument se označava.
+    public Task RefreshAsync(int? highlightId = null)
+    {
+        _highlightId = highlightId;
+        HighlightMessage = highlightId.HasValue ? "Dokument je uspješno dodat." : string.Empty;
+        CurrentPage = 1;
+        return LoadDocumentsAsync();
+    }
+
+    private int? _highlightId;
+    private string _highlightMessage = string.Empty;
+
+    public string HighlightMessage
+    {
+        get => _highlightMessage;
+        set { _highlightMessage = value; OnPropertyChanged(); OnPropertyChanged(nameof(HasHighlightMessage)); }
+    }
+
+    public bool HasHighlightMessage => !string.IsNullOrEmpty(HighlightMessage);
 
     // ================= COMMAND METHODS =================
 

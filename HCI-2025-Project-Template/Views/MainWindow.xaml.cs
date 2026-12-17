@@ -80,6 +80,34 @@ public partial class MainWindow : Window
         MenuList.SelectedIndex = 0;
     }
 
+    private UploadDocumentControl CreateUploadControl()
+    {
+        var viewModel = new UploadDocumentViewModel(
+            new DocumentUploadService(),
+            new DocumentTypesService());
+
+        viewModel.UploadSent += title =>
+            NotificationService.Show($"Dokument „{title}“ je poslat na obradu.");
+
+        viewModel.UploadCompleted += (documentId, title) =>
+            NotificationService.ShowWithAction(
+                $"Dokument „{title}“ je obrađen.",
+                "PRIKAŽI",
+                () => ShowDocumentList(documentId));
+
+        viewModel.UploadFailed += message =>
+            NotificationService.Show($"Upload nije uspio: {message}");
+
+        return new UploadDocumentControl { DataContext = viewModel };
+    }
+
+    // Otvara listu i označava dokument (ako je poznat ID)
+    private async void ShowDocumentList(int? highlightId)
+    {
+        MenuList.SelectedIndex = 0; // vodi na Documents i sinhronizuje meni
+        await _documentListVM.RefreshAsync(highlightId);
+    }
+
     private void MenuList_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         if (MenuList.SelectedItem is ListBoxItem item)
@@ -96,6 +124,11 @@ public partial class MainWindow : Window
                 case "Tagovi":
                     PageTitle.Text = "Tagovi";
                     MainContent.Content = new TagManagementControl();
+                    break;
+
+                case "Upload":
+                    PageTitle.Text = "Upload dokumenta";
+                    MainContent.Content = CreateUploadControl();
                     break;
 
                 case "Settings":

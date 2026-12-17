@@ -4,6 +4,7 @@
         xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:services="clr-namespace:HCI_2025_Project_Template.Services"
         xmlns:local="clr-namespace:HCI_2025_Project_Template.Converters"
         mc:Ignorable="d"
         Title="PaperLess" Height="450" Width="800">
@@ -78,6 +79,15 @@
                                 </StackPanel>
                             </ListBoxItem>
 
+                            <ListBoxItem Tag="Upload">
+                                <StackPanel Orientation="Horizontal">
+                                    <materialDesign:PackIcon Kind="FileUploadOutline" Width="24"/>
+                                    <TextBlock Text="Upload"
+                                   Margin="10,0,0,0"
+                                   Visibility="{Binding IsMenuExpanded, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                </StackPanel>
+                            </ListBoxItem>
+
                             <ListBoxItem Tag="Settings">
                                 <StackPanel Orientation="Horizontal">
                                     <materialDesign:PackIcon Kind="CogOutline" Width="24"/>
@@ -97,6 +107,13 @@
             </Grid>
 
         </materialDesign:DrawerHost>
+
+        <!-- ================= SNACKBAR ================= -->
+        <materialDesign:Snackbar x:Name="MainSnackbar"
+                                 Grid.Row="1"
+                                 MessageQueue="{x:Static services:NotificationService.Queue}"
+                                 HorizontalAlignment="Center"
+                                 VerticalAlignment="Bottom"/>
 
     </Grid>
 
