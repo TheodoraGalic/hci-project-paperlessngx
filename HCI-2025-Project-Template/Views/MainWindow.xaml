@@ -25,7 +25,7 @@
 
         <!-- ================= HEADER ================= -->
         <Grid Grid.Row="0"
-              Background="{DynamicResource MaterialDesignDarkSeparatorBackground}">
+              Background="#FFFFFF">
 
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
@@ -46,7 +46,7 @@
                        Text="Paperless"
                        VerticalAlignment="Center"
                        FontSize="20"
-                       Foreground="{DynamicResource MaterialDesignBodyLight}"/>
+                       Foreground="#231C3D"/>
 
         </Grid>
 
@@ -65,6 +65,7 @@
                                 <StackPanel Orientation="Horizontal">
                                     <materialDesign:PackIcon Kind="FileDocumentOutline" Width="24"/>
                                     <TextBlock Text="Documents"
+                                   Foreground="{DynamicResource PrimaryHueMidBrush}"
                                    Margin="10,0,0,0"
                                    Visibility="{Binding IsMenuExpanded, Converter={StaticResource BoolToVisibilityConverter}}"/>
                                 </StackPanel>
@@ -74,6 +75,7 @@
                                 <StackPanel Orientation="Horizontal">
                                     <materialDesign:PackIcon Kind="TagOutline" Width="24"/>
                                     <TextBlock Text="Tagovi"
+                                   Foreground="{DynamicResource PrimaryHueMidBrush}"
                                    Margin="10,0,0,0"
                                    Visibility="{Binding IsMenuExpanded, Converter={StaticResource BoolToVisibilityConverter}}"/>
                                 </StackPanel>
@@ -83,6 +85,7 @@
                                 <StackPanel Orientation="Horizontal">
                                     <materialDesign:PackIcon Kind="FileUploadOutline" Width="24"/>
                                     <TextBlock Text="Otpremi"
+                                   Foreground="{DynamicResource PrimaryHueMidBrush}"
                                    Margin="10,0,0,0"
                                    Visibility="{Binding IsMenuExpanded, Converter={StaticResource BoolToVisibilityConverter}}"/>
                                 </StackPanel>
@@ -92,6 +95,7 @@
                                 <StackPanel Orientation="Horizontal">
                                     <materialDesign:PackIcon Kind="CogOutline" Width="24"/>
                                     <TextBlock Text="Settings"
+                                   Foreground="{DynamicResource PrimaryHueMidBrush}"
                                    Margin="10,0,0,0"
                                    Visibility="{Binding IsMenuExpanded, Converter={StaticResource BoolToVisibilityConverter}}"/>
                                 </StackPanel>
