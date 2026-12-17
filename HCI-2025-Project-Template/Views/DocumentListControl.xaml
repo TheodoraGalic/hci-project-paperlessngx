@@ -78,9 +78,11 @@
             </TextBox>
 
             <!-- FILTERS -->
-            <Grid Grid.Row="2" 
-                  Grid.ColumnSpan="2" 
-                  Margin="0,15,0,0">
+            <materialDesign:Card Grid.Row="2"
+                                 Grid.ColumnSpan="2"
+                                 Padding="20"
+                                 Margin="0,15,0,0">
+            <Grid>
 
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
@@ -160,6 +162,7 @@
                         VerticalAlignment="Center"
                         Padding="16,8"/>
             </Grid>
+            </materialDesign:Card>
 
             <!-- DEBUG INFO -->
             <TextBlock Grid.Row="3"
@@ -324,15 +327,30 @@
 
             <Grid Margin="15">
 
+                <Border BorderBrush="{DynamicResource MaterialDesignBodyLight}"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        ClipToBounds="True">
                 <DataGrid
                     ItemsSource="{Binding PagedDocuments}"
                     AutoGenerateColumns="False"
                     CanUserAddRows="False"
                     IsReadOnly="True"
                     SelectionMode="Single"
-                    GridLinesVisibility="None"
+                    GridLinesVisibility="Horizontal"
+                    HorizontalGridLinesBrush="{DynamicResource MaterialDesignBodyLight}"
                     RowHeaderWidth="0"
                     Style="{StaticResource MaterialDesignDataGrid}">
+                    <DataGrid.RowStyle>
+                        <Style TargetType="DataGridRow" BasedOn="{StaticResource {x:Type DataGridRow}}">
+                            <Style.Triggers>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter Property="Background" Value="{DynamicResource PrimaryHueMidBrush}"/>
+                                    <Setter Property="Foreground" Value="{DynamicResource PrimaryHueMidForegroundBrush}"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGrid.RowStyle>
 
                     <DataGrid.Columns>
 
@@ -415,6 +433,7 @@
                     </DataGrid.Columns>
 
                 </DataGrid>
+            </Border>
 
             </Grid>
 
