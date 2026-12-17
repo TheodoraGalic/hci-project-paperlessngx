@@ -222,16 +222,17 @@
                       AutoGenerateColumns="False"
                       CanUserAddRows="False"
                       IsReadOnly="False"
-                      AlternationCount="2"
                       SelectionMode="Single"
-                      GridLinesVisibility="None"
+                      GridLinesVisibility="Horizontal"
+                      HorizontalGridLinesBrush="{DynamicResource MaterialDesignBodyLight}"
                       RowHeaderWidth="0"
                       Style="{StaticResource MaterialDesignDataGrid}">
                 <DataGrid.RowStyle>
                     <Style TargetType="DataGridRow" BasedOn="{StaticResource {x:Type DataGridRow}}">
                         <Style.Triggers>
-                            <Trigger Property="AlternationIndex" Value="1">
-                                <Setter Property="Background" Value="{DynamicResource MaterialDesignDivider}"/>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter Property="Background" Value="{DynamicResource PrimaryHueMidBrush}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource PrimaryHueMidForegroundBrush}"/>
                             </Trigger>
                         </Style.Triggers>
                     </Style>
