@@ -18,9 +18,11 @@
             <!-- Color picker -->
 
             <ComboBox ItemsSource="{Binding AvailableColors}"
-      SelectedItem="{Binding SelectedColor}"
-              DisplayMemberPath="Name"
-      Height="35">
+                      SelectedItem="{Binding SelectedColor}"
+                      DisplayMemberPath="Name"
+                      materialDesign:HintAssist.Hint="Boja teme"
+                      Style="{StaticResource MaterialDesignOutlinedComboBox}"
+                      Margin="0,0,0,10">
             </ComboBox>
 
         </StackPanel>
