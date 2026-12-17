@@ -33,11 +33,15 @@ public static class ThemeService
         var swatches = new SwatchesProvider().Swatches;
         var swatch = swatches.FirstOrDefault(s =>
             s.Name.Equals(colorName, StringComparison.OrdinalIgnoreCase));
-        //if (swatch != null)
-        //{
-        return new ThemeColor(colorName, swatch.ExemplarHue.Color);
-        //}
-       // else return null;
+
+        // Ako ime nije pronađeno (prvo pokretanje, prazna ili neispravna vrijednost), koristi plavu
+        if (swatch == null)
+        {
+            Console.WriteLine($"Upozorenje: boja '{colorName}' nije pronađena, koristim Blue.");
+            return new ThemeColor("Blue", Colors.Blue);
+        }
+
+        return new ThemeColor(swatch.Name, swatch.ExemplarHue.Color);
     }
 
     public static ObservableCollection<ThemeColor> GetAvailableColors()
