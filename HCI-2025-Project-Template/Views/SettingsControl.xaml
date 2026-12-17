@@ -11,9 +11,20 @@
         <StackPanel Margin="30" Width="300">
 
             <!-- Dark mode switch -->
-            <ToggleButton Content="Dark Mode"
-          IsChecked="{Binding IsDarkTheme}"  
-          Margin="0,0,0,20"/>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                <ToggleButton Style="{StaticResource MaterialDesignSwitchToggleButton}"
+                              IsChecked="{Binding IsDarkTheme}"
+                              Margin="0,0,10,0"/>
+                <TextBlock Text="Tamna tema"
+                           VerticalAlignment="Center"
+                           FontSize="14"
+                           Foreground="{DynamicResource MaterialDesignBody}"/>
+            </StackPanel>
+            <TextBlock Text="Uključi za tamnu pozadinu aplikacije, isključi za svijetlu."
+                       FontSize="12"
+                       TextWrapping="Wrap"
+                       Margin="0,0,0,20"
+                       Foreground="{DynamicResource MaterialDesignBodyLight}"/>
             <!-- boolean property ToggleButton-a: true = uključen, false = isključen,  {Binding IsDarkTheme} znači da se stanje dugmeta povezuje sa property-jem IsDarkTheme u DataContext-u (SettingsViewModel). -->
             <!-- Color picker -->
 
