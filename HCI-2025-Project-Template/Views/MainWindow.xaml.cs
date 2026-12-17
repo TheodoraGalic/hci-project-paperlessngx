@@ -14,6 +14,7 @@ public partial class MainWindow : Window
     private readonly DocumentListViewModel _documentListVM;
     private readonly DocumentDetailViewModel _documentDetailVM;
     private readonly DocumentListControl _documentListControl;
+    private readonly PendingUploadMonitor _uploadMonitor;
     private readonly DocumentDetailControl _documentDetailControl;
 
     public MainWindow()
@@ -76,6 +77,10 @@ public partial class MainWindow : Window
         Console.WriteLine("=== MAINWINDOW INICIJALIZACIJA ZAVRŠENA ===");
         Console.WriteLine("");
 
+        // Nastavi praćenje dokumenata koji su ostali u obradi (posle ponovnog pokretanja)
+        _uploadMonitor = new PendingUploadMonitor(new DocumentUploadService(), id => ShowDocumentList(id));
+        _uploadMonitor.ResumePending();
+
         // Automatski selektuj Documents pri pokretanju 
         MenuList.SelectedIndex = 0;
     }
@@ -84,19 +89,8 @@ public partial class MainWindow : Window
     {
         var viewModel = new UploadDocumentViewModel(
             new DocumentUploadService(),
-            new DocumentTypesService());
-
-        viewModel.UploadSent += title =>
-            NotificationService.Show($"Dokument „{title}“ je poslat na obradu.");
-
-        viewModel.UploadCompleted += (documentId, title) =>
-            NotificationService.ShowWithAction(
-                $"Dokument „{title}“ je obrađen.",
-                "PRIKAŽI",
-                () => ShowDocumentList(documentId));
-
-        viewModel.UploadFailed += message =>
-            NotificationService.Show($"Otpremanje nije uspjelo: {message}");
+            new DocumentTypesService(),
+            _uploadMonitor);
 
         return new UploadDocumentControl { DataContext = viewModel };
     }

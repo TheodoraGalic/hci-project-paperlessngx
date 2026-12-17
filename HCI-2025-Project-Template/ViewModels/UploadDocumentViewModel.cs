@@ -14,6 +14,7 @@ public class UploadDocumentViewModel : BaseViewModel
     private const int MaxTitleLength = 128;
 
     private readonly DocumentUploadService _uploadService;
+    private readonly PendingUploadMonitor _monitor;
     private string _filePath;
     private string _title = string.Empty;
     private DocumentType _selectedDocumentType;
@@ -22,22 +23,19 @@ public class UploadDocumentViewModel : BaseViewModel
     private string _statusMessage = string.Empty;
     private double _uploadProgress;
     private bool _isUploading;
-    private bool _isProcessing;
 
-    public UploadDocumentViewModel(DocumentUploadService uploadService, DocumentTypesService documentTypesService)
+    public UploadDocumentViewModel(DocumentUploadService uploadService,
+                                   DocumentTypesService documentTypesService,
+                                   PendingUploadMonitor monitor)
     {
         _uploadService = uploadService;
+        _monitor = monitor;
         UploadCommand = new AsyncRelayCommand(UploadAsync, () => CanUpload);
         _ = LoadDocumentTypesAsync(documentTypesService);
     }
 
     public ObservableCollection<DocumentType> DocumentTypes { get; } = new ObservableCollection<DocumentType>();
     public ICommand UploadCommand { get; }
-
-    // Kad je dokument obrađen, View vraća korisnika na listu i označava novi dokument (ID može biti null)
-    public event Action<string> UploadSent;
-    public event Action<int?, string> UploadCompleted;
-    public event Action<string> UploadFailed;
 
     public string FileName => _filePath == null ? "Nije izabran fajl" : Path.GetFileName(_filePath);
 
@@ -77,18 +75,10 @@ public class UploadDocumentViewModel : BaseViewModel
         set { _uploadProgress = value; OnPropertyChanged(); }
     }
 
-    // Slanje u toku (progress bar je prikazan)
     public bool IsUploading
     {
         get => _isUploading;
         set { _isUploading = value; OnPropertyChanged(); RaiseCanUpload(); }
-    }
-
-    // Slanje je završeno, Paperless još obrađuje dokument (progress bar je neodređen)
-    public bool IsProcessing
-    {
-        get => _isProcessing;
-        set { _isProcessing = value; OnPropertyChanged(); }
     }
 
     public bool CanUpload => _filePath != null && !string.IsNullOrWhiteSpace(Title) && !IsUploading;
@@ -169,24 +159,17 @@ public class UploadDocumentViewModel : BaseViewModel
                 Array.Empty<int>(), // tagovi se dodaju u sljedećem koraku
                 progress);
 
-            IsProcessing = true;
-            StatusMessage = "Paperless obrađuje dokument...";
-            UploadSent?.Invoke(title);
-
-            var documentId = await _uploadService.WaitForProcessingAsync(taskId);
-
-            StatusMessage = "Dokument je obrađen.";
-            UploadCompleted?.Invoke(documentId, title);
+            // Praćenje obrade preuzima monitor, pa korisnik može da napusti ovu stranicu
+            _monitor.Track(taskId, title);
+            StatusMessage = "Dokument je poslat. Dobićeš obavještenje kad ga Paperless obradi.";
         }
         catch (Exception ex)
         {
             StatusMessage = string.Empty;
             ErrorMessage = ex.Message;
-            UploadFailed?.Invoke(ex.Message);
         }
         finally
         {
-            IsProcessing = false;
             IsUploading = false;
         }
     }

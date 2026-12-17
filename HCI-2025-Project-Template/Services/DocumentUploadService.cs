@@ -48,22 +48,30 @@ public class DocumentUploadService
         return body.Trim().Trim('"');
     }
 
-    // Provjerava zadatak obrade dok se ne završi, pa vraća ID novog dokumenta.
+    // Provjerava zadatak obrade dok se ne završi. Prekida se kad istekne cancellationToken.
     public async Task<int?> WaitForProcessingAsync(string taskId, CancellationToken cancellationToken = default)
     {
-        const int maxAttempts = 60; // oko 2 minute
-
-        for (int attempt = 0; attempt < maxAttempts; attempt++)
+        while (true)
         {
             await Task.Delay(TimeSpan.FromSeconds(2), cancellationToken);
 
-            var response = await _httpClient.GetAsync(
-                $"{TasksUrl}?task_id={Uri.EscapeDataString(taskId)}", cancellationToken);
+            string body;
+            try
+            {
+                var response = await _httpClient.GetAsync(
+                    $"{TasksUrl}?task_id={Uri.EscapeDataString(taskId)}", cancellationToken);
 
-            if (!response.IsSuccessStatusCode)
-                continue;
+                if (!response.IsSuccessStatusCode)
+                    continue;
 
-            using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync(cancellationToken));
+                body = await response.Content.ReadAsStringAsync(cancellationToken);
+            }
+            catch (HttpRequestException)
+            {
+                continue; // server trenutno nije dostupan, pokušaj ponovo
+            }
+
+            using var json = JsonDocument.Parse(body);
             var task = GetFirstTask(json.RootElement);
             if (task == null)
                 continue;
@@ -81,8 +89,6 @@ public class DocumentUploadService
                 throw new Exception($"Obrada dokumenta nije uspjela: {reason}");
             }
         }
-
-        throw new TimeoutException("Obrada dokumenta traje predugo. Osvježi listu kasnije.");
     }
 
     private static JsonElement? GetFirstTask(JsonElement root)

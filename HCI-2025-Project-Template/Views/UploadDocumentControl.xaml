@@ -47,7 +47,7 @@
             <!-- Progress: procenat dok se šalje, pa neodređen dok Paperless obrađuje -->
             <ProgressBar Height="6" Margin="0,12,0,0"
                          Value="{Binding UploadProgress}"
-                         IsIndeterminate="{Binding IsProcessing}"
+                         IsIndeterminate="False"
                          Visibility="{Binding IsUploading, Converter={StaticResource BoolToVisibilityConverter}}"/>
 
             <TextBlock Text="{Binding StatusMessage}" Opacity="0.7" Margin="0,6,0,0"/>
