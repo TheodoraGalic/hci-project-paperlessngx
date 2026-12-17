@@ -24,13 +24,7 @@ public class DocumentTypesService
     {
         try
         {
-            var storage = new CredentialStorageService();
-            var savedToken = storage.LoadToken();
-            _httpClient.DefaultRequestHeaders.Add(
-                "Authorization",
-                "Token " + savedToken);
-
-            string url = $"{BaseUrl}/{id}/";
+            string url = $"{BaseUrl}{id}/";
 
             var response = await _httpClient.GetAsync(url);
             response.EnsureSuccessStatusCode();
