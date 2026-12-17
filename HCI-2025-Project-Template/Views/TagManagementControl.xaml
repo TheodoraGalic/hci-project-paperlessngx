@@ -46,7 +46,7 @@
                     <!-- Name -->
                     <TextBox Grid.Column="0"
                              Text="{Binding NewTagName, UpdateSourceTrigger=PropertyChanged}"
-                             materialDesign:HintAssist.Hint="Naziv taga"
+                             materialDesign:HintAssist.Hint="{DynamicResource Str_Tags_NamePlaceholder}"
                              Style="{StaticResource MaterialDesignOutlinedTextBox}"
                              Foreground="{DynamicResource MaterialDesignBody}"
                              Margin="0,0,10,0"
@@ -56,7 +56,7 @@
                     <ComboBox Grid.Column="1"
                               ItemsSource="{Binding AvailableColors}"
                               SelectedItem="{Binding NewTagColor}"
-                              materialDesign:HintAssist.Hint="Boja"
+                              materialDesign:HintAssist.Hint="{DynamicResource Str_Common_Color}"
                               Style="{StaticResource MaterialDesignOutlinedComboBox}"
                               Foreground="{DynamicResource MaterialDesignBody}"
                               Margin="0,0,10,0">
@@ -79,14 +79,14 @@
                               ItemsSource="{Binding MatchingAlgorithms}"
                               SelectedItem="{Binding NewTagMatching}"
                               DisplayMemberPath="Name"
-                              materialDesign:HintAssist.Hint="Matching"
+                              materialDesign:HintAssist.Hint="{DynamicResource Str_Tags_Matching}"
                               Style="{StaticResource MaterialDesignOutlinedComboBox}"
                               Foreground="{DynamicResource MaterialDesignBody}"
                               Margin="0,0,10,0"/>
 
                     <!-- Add Button -->
                     <Button Grid.Column="3"
-                            Content="Dodaj tag"
+                            Content="{DynamicResource Str_Tags_Add}"
                             Command="{Binding AddTagCommand}"
                             Style="{StaticResource MaterialDesignRaisedButton}"
                             Foreground="{DynamicResource MaterialDesignBody}"
@@ -103,11 +103,11 @@
                 <TextBlock Foreground="{DynamicResource MaterialDesignBody}"
                        FontSize="12"
                        Opacity="0.7">
-                <Run Text="Ukupno tagova: "/>
+                <Run Text="{DynamicResource Str_Tags_TotalCount}"/>
                 <Run Text="{Binding TotalTags, Mode=OneWay}" FontWeight="Bold"/>
-                <Run Text=" | Stranica "/>
+                <Run Text="{DynamicResource Str_Tags_Page}"/>
                 <Run Text="{Binding CurrentPage, Mode=OneWay}" FontWeight="Bold"/>
-                <Run Text=" od "/>
+                <Run Text="{DynamicResource Str_Tags_Of}"/>
                 <Run Text="{Binding TotalPages, Mode=OneWay}" FontWeight="Bold"/>
                 </TextBlock>
             </StackPanel>
@@ -242,7 +242,7 @@
                 <DataGrid.Columns>
 
                     <!-- NAME -->
-                    <DataGridTemplateColumn Header="Naziv" Width="2*">
+                    <DataGridTemplateColumn Header="{DynamicResource Str_Common_Name}" Width="2*">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding Name}" 
@@ -260,18 +260,18 @@
                     </DataGridTemplateColumn>
 
                     <!-- MATCHING -->
-                    <DataGridTextColumn Header="Matching" 
+                    <DataGridTextColumn Header="{DynamicResource Str_Tags_Matching}" 
                                         Binding="{Binding MatchingAlgorithm}"
                                         Width="*"/>
 
                     <!-- DOCUMENT COUNT -->
-                    <DataGridTextColumn Header="Broj dokumenata" 
+                    <DataGridTextColumn Header="{DynamicResource Str_Tags_DocumentCount}" 
                                         Binding="{Binding DocumentCount}"
                                         IsReadOnly="True"
                                         Width="150"/>
 
                     <!-- COLOR -->
-                    <DataGridTemplateColumn Header="Boja" Width="*">
+                    <DataGridTemplateColumn Header="{DynamicResource Str_Common_Color}" Width="*">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <StackPanel Orientation="Horizontal">
@@ -316,12 +316,12 @@
                     </DataGridTemplateColumn>
 
                     <!-- ACTIONS -->
-                    <DataGridTemplateColumn Header="Akcije" Width="200">
+                    <DataGridTemplateColumn Header="{DynamicResource Str_Common_Actions}" Width="200">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                                     <!-- Save Button (visible when editing) -->
-                                    <Button Content="Sačuvaj"
+                                    <Button Content="{DynamicResource Str_Common_Save}"
                                             Command="{Binding DataContext.SaveTagCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                             CommandParameter="{Binding}"
                                             Style="{StaticResource MaterialDesignFlatButton}"
@@ -332,7 +332,7 @@
                                     <Button Command="{Binding DataContext.DeleteTagCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                             CommandParameter="{Binding}"
                                             Style="{StaticResource MaterialDesignIconButton}"
-                                            ToolTip="Obriši tag"
+                                            ToolTip="{DynamicResource Str_Tags_DeleteTooltip}"
                                             Margin="4,0">
                                         <materialDesign:PackIcon Kind="Delete" 
                                                                  Foreground="#F44336"/>

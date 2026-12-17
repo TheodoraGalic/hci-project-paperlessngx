@@ -56,7 +56,7 @@
           
             <!-- Toggle prikaza -->
             <ToggleButton Grid.Column="1"
-                          Content="Card View"
+                          Content="{DynamicResource Str_List_CardView}"
                           IsChecked="{Binding IsCardView}"
                           Style="{StaticResource MaterialDesignSwitchToggleButton}"
                           VerticalAlignment="Center"/>
@@ -65,7 +65,7 @@
             <TextBox Grid.Row="1" 
                      Grid.ColumnSpan="2"
                      Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}"
-                     materialDesign:HintAssist.Hint="Pretraži dokumente..."
+                     materialDesign:HintAssist.Hint="{DynamicResource Str_List_SearchHint}"
                      materialDesign:TextFieldAssist.HasClearButton="True"
                      Style="{StaticResource MaterialDesignOutlinedTextBox}"
                      Foreground="{DynamicResource MaterialDesignBody}"
@@ -94,13 +94,13 @@
                 <ComboBox Grid.Column="0"
                           ItemsSource="{Binding FilteredTags}"
                           SelectedItem="{Binding SelectedTag}"
-                          materialDesign:HintAssist.Hint="Filter po tagu"
+                          materialDesign:HintAssist.Hint="{DynamicResource Str_List_FilterTag}"
                           Style="{StaticResource MaterialDesignOutlinedComboBox}"
                           Margin="0,0,10,0">
                     <i:Interaction.Behaviors>
                         <behaviors:ComboBoxSearchBehavior 
                             SearchPropertyPath="TagFilterText"
-                            Placeholder="Filter tagove..."/>
+                            Placeholder="{DynamicResource Str_List_FilterTagPlaceholder}"/>
                     </i:Interaction.Behaviors>
                     <ComboBox.ItemTemplate>
                         <DataTemplate>
@@ -133,13 +133,13 @@
                           ItemsSource="{Binding FilteredDocumentTypes}"
                           SelectedItem="{Binding SelectedDocumentType}"
                           DisplayMemberPath="Name"
-                          materialDesign:HintAssist.Hint="Filter po tipu"
+                          materialDesign:HintAssist.Hint="{DynamicResource Str_List_FilterType}"
                           Style="{StaticResource MaterialDesignOutlinedComboBox}"
                           Margin="0,0,10,0">
                     <i:Interaction.Behaviors>
                         <behaviors:ComboBoxSearchBehavior 
                             SearchPropertyPath="TypeFilterText"
-                            Placeholder="Filter document types"/>
+                            Placeholder="{DynamicResource Str_List_FilterTypePlaceholder}"/>
                     </i:Interaction.Behaviors>
                     <ComboBox.ItemContainerStyle>
                         <Style TargetType="ComboBoxItem">
@@ -156,7 +156,7 @@
 
                 <!-- Clear Filters Button -->
                 <Button Grid.Column="2"
-                        Content="Obriši filtere"
+                        Content="{DynamicResource Str_List_ClearFilters}"
                         Command="{Binding ClearFiltersCommand}"
                         Style="{StaticResource MaterialDesignOutlinedButton}"
                         VerticalAlignment="Center"
@@ -171,7 +171,9 @@
            FontSize="12"
            Opacity="0.7"
            Foreground="{DynamicResource MaterialDesignBody}"
-           Text="{Binding TotalDocuments, StringFormat=Ukupno dokumenata: {0}}"/>
+           >
+           <Run Text="{DynamicResource Str_List_TotalDocuments}"/><Run Text="{Binding TotalDocuments}"/>
+        </TextBlock>
 
         </Grid>
 
@@ -356,19 +358,19 @@
 
                         <!-- NAZIV -->
                         <DataGridTextColumn
-                            Header="Naziv"
+                            Header="{DynamicResource Str_Common_Name}"
                             Binding="{Binding Name}"
                             Width="2*" />
 
                         <!-- DATUM -->
                         <DataGridTextColumn
-                            Header="Datum"
+                            Header="{DynamicResource Str_Common_Date}"
                             Width="150"
                             Binding="{Binding Date,
                                       StringFormat={}{0:dd.MM.yyyy}}" />
 
                         <!-- TAGOVI -->
-                        <DataGridTemplateColumn Header="Tagovi" Width="3*">
+                        <DataGridTemplateColumn Header="{DynamicResource Str_Common_Tags}" Width="3*">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <ItemsControl ItemsSource="{Binding TagObjects}">
@@ -396,7 +398,7 @@
                         </DataGridTemplateColumn>
 
                         <!-- TIP -->
-                        <DataGridTemplateColumn Header="Tip"
+                        <DataGridTemplateColumn Header="{DynamicResource Str_Common_Type}"
                                     Width="150">
 
                             <DataGridTemplateColumn.CellTemplate>
@@ -413,13 +415,13 @@
                         </DataGridTemplateColumn>
 
                         <!-- AKCIJE -->
-                        <DataGridTemplateColumn Header="Akcije" Width="100">
+                        <DataGridTemplateColumn Header="{DynamicResource Str_Common_Actions}" Width="100">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <Button Command="{Binding DataContext.ViewDocumentCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
                                             CommandParameter="{Binding}"
                                             Style="{StaticResource MaterialDesignIconButton}"
-                                            ToolTip="Prikaži detalje"
+                                            ToolTip="{DynamicResource Str_List_ShowDetails}"
                                             HorizontalAlignment="Center">
                                         <materialDesign:PackIcon Kind="Eye" 
                                                                  Width="24" 

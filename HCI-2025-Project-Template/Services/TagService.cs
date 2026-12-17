@@ -165,7 +165,7 @@ public class TagService
             if (!response.IsSuccessStatusCode)
             {
                 var errorContent = await response.Content.ReadAsStringAsync();
-                throw new Exception($"API greška: {response.StatusCode}. {errorContent}");
+                throw new Exception(string.Format(LocalizationService.Get("Str_Tags_ApiError"), response.StatusCode, errorContent));
             }
 
             var responseJson = await response.Content.ReadAsStringAsync();
@@ -209,7 +209,7 @@ public class TagService
             if (!response.IsSuccessStatusCode)
             {
                 var errorContent = await response.Content.ReadAsStringAsync();
-                throw new Exception($"API greška: {response.StatusCode}. {errorContent}");
+                throw new Exception(string.Format(LocalizationService.Get("Str_Tags_ApiError"), response.StatusCode, errorContent));
             }
 
             var responseJson = await response.Content.ReadAsStringAsync();
@@ -244,7 +244,7 @@ public class TagService
             if (!response.IsSuccessStatusCode)
             {
                 var errorContent = await response.Content.ReadAsStringAsync();
-                throw new Exception($"API greška: {response.StatusCode}. {errorContent}");
+                throw new Exception(string.Format(LocalizationService.Get("Str_Tags_ApiError"), response.StatusCode, errorContent));
             }
 
             // Ukloni iz keša

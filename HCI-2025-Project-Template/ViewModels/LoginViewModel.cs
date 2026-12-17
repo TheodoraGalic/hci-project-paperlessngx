@@ -51,12 +51,12 @@ public class LoginViewModel : BaseViewModel
         }
         else
         {
-            MessageBox.Show("Neispravni podaci.");
+            MessageBox.Show(LocalizationService.Get("Str_Login_InvalidData"));
         }
         }
         catch (Exception ex)
         {
-            MessageBox.Show(ex.Message, "Greška pri prijavi",
+            MessageBox.Show(ex.Message, LocalizationService.Get("Str_Login_ErrorTitle"),
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
         finally

@@ -42,7 +42,7 @@ public class DocumentUploadService
         var body = await response.Content.ReadAsStringAsync();
 
         if (!response.IsSuccessStatusCode)
-            throw new HttpRequestException($"Otpremanje nije uspjelo ({response.StatusCode}): {body}");
+            throw new HttpRequestException(string.Format(LocalizationService.Get("Str_Upload_SendFailed"), response.StatusCode, body));
 
         // Paperless vraća ID kao JSON string, npr. "3f2a..."; skidamo navodnike.
         return body.Trim().Trim('"');
@@ -85,8 +85,8 @@ public class DocumentUploadService
             {
                 var reason = task.Value.TryGetProperty("result", out var resultProp)
                     ? resultProp.ToString()
-                    : "nepoznata greška";
-                throw new Exception($"Obrada dokumenta nije uspjela: {reason}");
+                    : LocalizationService.Get("Str_Upload_UnknownError");
+                throw new Exception(string.Format(LocalizationService.Get("Str_Upload_ProcessFailed"), reason));
             }
         }
     }

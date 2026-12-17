@@ -1,21 +1,116 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:sys="clr-namespace:System;assembly=System.Runtime">
-
-    <!-- Menu -->
     <sys:String x:Key="Str_Menu_Documents">Documents</sys:String>
     <sys:String x:Key="Str_Menu_Tags">Tags</sys:String>
     <sys:String x:Key="Str_Menu_Upload">Upload</sys:String>
     <sys:String x:Key="Str_Menu_Settings">Settings</sys:String>
-
-    <!-- Page titles -->
     <sys:String x:Key="Str_Title_Upload">Upload document</sys:String>
     <sys:String x:Key="Str_Title_DocumentDetail">Document details</sys:String>
-
-    <!-- Settings -->
     <sys:String x:Key="Str_Settings_DarkTheme">Dark theme</sys:String>
     <sys:String x:Key="Str_Settings_DarkThemeHint">Turn on for a dark app background, off for a light one.</sys:String>
     <sys:String x:Key="Str_Settings_ThemeColor">Theme color</sys:String>
     <sys:String x:Key="Str_Settings_Language">Language</sys:String>
+    <sys:String x:Key="Str_Common_Tags">Tags</sys:String>
+    <sys:String x:Key="Str_Common_Error">Error</sys:String>
+    <sys:String x:Key="Str_Common_Information">Information</sys:String>
+    <sys:String x:Key="Str_Common_Success">Success</sys:String>
+    <sys:String x:Key="Str_Common_Name">Name</sys:String>
+    <sys:String x:Key="Str_Common_Date">Date</sys:String>
+    <sys:String x:Key="Str_Common_Type">Type</sys:String>
+    <sys:String x:Key="Str_Common_Actions">Actions</sys:String>
+    <sys:String x:Key="Str_Common_Color">Color</sys:String>
+    <sys:String x:Key="Str_Common_Save">Save</sys:String>
+    <sys:String x:Key="Str_List_CardView">Card view</sys:String>
+    <sys:String x:Key="Str_List_SearchHint">Search documents...</sys:String>
+    <sys:String x:Key="Str_List_FilterTag">Filter by tag</sys:String>
+    <sys:String x:Key="Str_List_FilterTagPlaceholder">Filter tags...</sys:String>
+    <sys:String x:Key="Str_List_FilterType">Filter by type</sys:String>
+    <sys:String x:Key="Str_List_FilterTypePlaceholder">Filter document types</sys:String>
+    <sys:String x:Key="Str_List_ClearFilters">Clear filters</sys:String>
+    <sys:String x:Key="Str_List_TotalDocuments">Total documents: </sys:String>
+    <sys:String x:Key="Str_List_ShowDetails">Show details</sys:String>
+    <sys:String x:Key="Str_List_NoDocuments">No documents available or a loading error occurred.</sys:String>
+    <sys:String x:Key="Str_List_DocumentAdded">Document was added successfully.</sys:String>
+    <sys:String x:Key="Str_List_LoadError">Error loading documents:
+{0}</sys:String>
+    <sys:String x:Key="Str_List_InitError">Initialization error:
+{0}</sys:String>
+    <sys:String x:Key="Str_List_CommError">Error communicating with the server: {0}</sys:String>
+    <sys:String x:Key="Str_List_ParseError">Error parsing the response: {0}</sys:String>
+    <sys:String x:Key="Str_Correspondent_Number">Correspondent #{0}</sys:String>
+    <sys:String x:Key="Str_Detail_SelectDocument">Select a document to view</sys:String>
+    <sys:String x:Key="Str_Detail_BackToDocuments">Back to documents</sys:String>
+    <sys:String x:Key="Str_Detail_CreatedDate">Created date</sys:String>
+    <sys:String x:Key="Str_Detail_AddedDate">Added date</sys:String>
+    <sys:String x:Key="Str_Detail_DocumentType">Document type</sys:String>
+    <sys:String x:Key="Str_Detail_OriginalFile">Original file</sys:String>
+    <sys:String x:Key="Str_Detail_Download">Download</sys:String>
+    <sys:String x:Key="Str_Detail_OpenInBrowser">Open in browser</sys:String>
+    <sys:String x:Key="Str_Detail_LoadingPdf">Loading PDF...</sys:String>
+    <sys:String x:Key="Str_Detail_PdfViewerFailed">The PDF viewer cannot start. Use the “Open in browser” button.</sys:String>
+    <sys:String x:Key="Str_Detail_ServerNoDocument">The server did not return the document (error {0}). Try signing in again or use “Open in browser”.</sys:String>
+    <sys:String x:Key="Str_Detail_CannotConnect">Cannot connect to the server. Check your internet connection.</sys:String>
+    <sys:String x:Key="Str_Detail_MissingPdfium">The PDF library (pdfium.dll) is missing. Use “Open in browser” until it is installed.</sys:String>
+    <sys:String x:Key="Str_Detail_CannotShow">The document cannot be shown: {0}</sys:String>
+    <sys:String x:Key="Str_Detail_DownloadError">Error downloading the document:
+{0}</sys:String>
+    <sys:String x:Key="Str_Detail_OpenError">Error opening the document:
+{0}</sys:String>
+    <sys:String x:Key="Str_Tags_NamePlaceholder">Tag name</sys:String>
+    <sys:String x:Key="Str_Tags_Matching">Matching</sys:String>
+    <sys:String x:Key="Str_Tags_Add">Add tag</sys:String>
+    <sys:String x:Key="Str_Tags_TotalCount">Total tags: </sys:String>
+    <sys:String x:Key="Str_Tags_Page"> | Page </sys:String>
+    <sys:String x:Key="Str_Tags_Of"> of </sys:String>
+    <sys:String x:Key="Str_Tags_DocumentCount">Document count</sys:String>
+    <sys:String x:Key="Str_Tags_DeleteTooltip">Delete tag</sys:String>
+    <sys:String x:Key="Str_Tags_LoadError">Error loading tags:
+{0}</sys:String>
+    <sys:String x:Key="Str_Tags_CreateError">Error creating tag:
+{0}</sys:String>
+    <sys:String x:Key="Str_Tags_UpdateError">Error updating tag:
+{0}</sys:String>
+    <sys:String x:Key="Str_Tags_DeleteError">Error deleting tag:
+{0}</sys:String>
+    <sys:String x:Key="Str_Tags_Created">Tag '{0}' was created successfully!</sys:String>
+    <sys:String x:Key="Str_Tags_Updated">Tag '{0}' was updated successfully!</sys:String>
+    <sys:String x:Key="Str_Tags_Deleted">Tag '{0}' was deleted successfully!</sys:String>
+    <sys:String x:Key="Str_Tags_DeleteConfirmTitle">Delete confirmation</sys:String>
+    <sys:String x:Key="Str_Tags_DeleteConfirm">Are you sure you want to delete the tag '{0}'?
 
+The tag is assigned to {1} documents.</sys:String>
+    <sys:String x:Key="Str_Tags_ApiError">API error: {0}. {1}</sys:String>
+    <sys:String x:Key="Str_Upload_DropHint">Drag a file here or</sys:String>
+    <sys:String x:Key="Str_Upload_ChooseFile">Choose file</sys:String>
+    <sys:String x:Key="Str_Upload_TitleHint">Title</sys:String>
+    <sys:String x:Key="Str_Upload_TypeHint">Document type</sys:String>
+    <sys:String x:Key="Str_Upload_DateHint">Date</sys:String>
+    <sys:String x:Key="Str_Upload_Button">Upload</sys:String>
+    <sys:String x:Key="Str_Upload_NoFile">No file selected</sys:String>
+    <sys:String x:Key="Str_Upload_FileFilter">Documents|*.pdf;*.png;*.jpg;*.jpeg;*.tif;*.tiff;*.txt|All files|*.*</sys:String>
+    <sys:String x:Key="Str_Upload_FormatNotSupported">Format '{0}' is not supported. Allowed formats: pdf, png, jpg, tif, txt.</sys:String>
+    <sys:String x:Key="Str_Upload_FileTooLarge">The file is larger than 50 MB.</sys:String>
+    <sys:String x:Key="Str_Upload_TitleRequired">Enter a document title.</sys:String>
+    <sys:String x:Key="Str_Upload_TitleTooLong">The title can have at most {0} characters.</sys:String>
+    <sys:String x:Key="Str_Upload_Sending">Sending file...</sys:String>
+    <sys:String x:Key="Str_Upload_SendingPercent">Sending file... {0}%</sys:String>
+    <sys:String x:Key="Str_Upload_Sent">Document sent. You will get a notification when Paperless has processed it.</sys:String>
+    <sys:String x:Key="Str_Upload_NotifySent">Document “{0}” was sent for processing.</sys:String>
+    <sys:String x:Key="Str_Upload_NotifyProcessed">Document “{0}” has been processed.</sys:String>
+    <sys:String x:Key="Str_Upload_Show">SHOW</sys:String>
+    <sys:String x:Key="Str_Upload_NotifyTooLong">Processing of “{0}” is taking too long. Check the list.</sys:String>
+    <sys:String x:Key="Str_Upload_NotifyFailed">Processing of “{0}” failed: {1}</sys:String>
+    <sys:String x:Key="Str_Upload_SendFailed">Upload failed ({0}): {1}</sys:String>
+    <sys:String x:Key="Str_Upload_ProcessFailed">Document processing failed: {0}</sys:String>
+    <sys:String x:Key="Str_Upload_UnknownError">unknown error</sys:String>
+    <sys:String x:Key="Str_Login_Title">Sign in</sys:String>
+    <sys:String x:Key="Str_Login_Username">Username</sys:String>
+    <sys:String x:Key="Str_Login_Password">Password</sys:String>
+    <sys:String x:Key="Str_Login_RememberMe">Remember me</sys:String>
+    <sys:String x:Key="Str_Login_Button">LOGIN</sys:String>
+    <sys:String x:Key="Str_Login_InvalidData">Invalid credentials.</sys:String>
+    <sys:String x:Key="Str_Login_ErrorTitle">Sign-in error</sys:String>
+    <sys:String x:Key="Str_Auth_NoCsrf">The CSRF token was not received.</sys:String>
+    <sys:String x:Key="Str_Auth_ServerUnavailable">The server is not available. ({0} / {1})</sys:String>
 </ResourceDictionary>

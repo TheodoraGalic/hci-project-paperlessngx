@@ -22,7 +22,7 @@ public class AuthService
             await _apiClient.Client.GetAsync("api/schema/view/");
             var csrfToken = _apiClient.GetCsrfToken();
             if (string.IsNullOrEmpty(csrfToken))
-                throw new Exception("CSRF token nije dobijen.");
+                throw new Exception(LocalizationService.Get("Str_Auth_NoCsrf"));
 
             //Body
             var loginData = new
@@ -61,7 +61,7 @@ public class AuthService
         catch (HttpRequestException ex)
         {
             //throw new Exception("Server nije dostupan.");
-            throw new Exception($"Server nije dostupan. ({ex.Message} / {ex.InnerException?.Message})", ex);
+            throw new Exception(string.Format(LocalizationService.Get("Str_Auth_ServerUnavailable"), ex.Message, ex.InnerException?.Message), ex);
         }
     }
 }

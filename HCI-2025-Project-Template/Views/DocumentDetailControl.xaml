@@ -24,7 +24,7 @@
                                      Height="100"
                                      Foreground="{DynamicResource MaterialDesignBody}"
                                      Opacity="0.3"/>
-            <TextBlock Text="Odaberite dokument za prikaz"
+            <TextBlock Text="{DynamicResource Str_Detail_SelectDocument}"
                        FontSize="16"
                        Foreground="{DynamicResource MaterialDesignBody}"
                        Opacity="0.5"
@@ -53,7 +53,7 @@
                     <materialDesign:PackIcon Kind="ArrowLeft" 
                                              VerticalAlignment="Center"
                                              Margin="0,0,8,0"/>
-                    <TextBlock Text="Nazad na dokumente" 
+                    <TextBlock Text="{DynamicResource Str_Detail_BackToDocuments}" 
                                VerticalAlignment="Center"/>
                 </StackPanel>
             </Button>
@@ -101,7 +101,7 @@
 
                         <!-- Datum kreiranja -->
                         <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,10,10">
-                            <TextBlock Text="Datum kreiranja"
+                            <TextBlock Text="{DynamicResource Str_Detail_CreatedDate}"
                                        FontSize="12"
                                        Foreground="{DynamicResource MaterialDesignBody}"
                                        Opacity="0.6"/>
@@ -113,7 +113,7 @@
 
                         <!-- Datum dodavanja -->
                         <StackPanel Grid.Row="0" Grid.Column="1" Margin="10,0,0,10">
-                            <TextBlock Text="Datum dodavanja"
+                            <TextBlock Text="{DynamicResource Str_Detail_AddedDate}"
                                        FontSize="12"
                                        Foreground="{DynamicResource MaterialDesignBody}"
                                        Opacity="0.6"/>
@@ -125,7 +125,7 @@
 
                         <!-- Tip dokumenta -->
                         <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,10,0">
-                            <TextBlock Text="Tip dokumenta"
+                            <TextBlock Text="{DynamicResource Str_Detail_DocumentType}"
                                        FontSize="12"
                                        Foreground="{DynamicResource MaterialDesignBody}"
                                        Opacity="0.6"/>
@@ -136,7 +136,7 @@
 
                         <!-- Ime fajla -->
                         <StackPanel Grid.Row="1" Grid.Column="1" Margin="10,0,0,0">
-                            <TextBlock Text="Originalni fajl"
+                            <TextBlock Text="{DynamicResource Str_Detail_OriginalFile}"
                                        FontSize="12"
                                        Foreground="{DynamicResource MaterialDesignBody}"
                                        Opacity="0.6"/>
@@ -149,7 +149,7 @@
 
                     <!-- Tagovi -->
                     <StackPanel Grid.Row="2" Margin="0,0,0,15">
-                        <TextBlock Text="Tagovi"
+                        <TextBlock Text="{DynamicResource Str_Common_Tags}"
                                    FontSize="12"
                                    Foreground="{DynamicResource MaterialDesignBody}"
                                    Opacity="0.6"
@@ -185,7 +185,7 @@
                                 <materialDesign:PackIcon Kind="Download" 
                                                          VerticalAlignment="Center"
                                                          Margin="0,0,8,0"/>
-                                <TextBlock Text="Preuzmi" VerticalAlignment="Center"/>
+                                <TextBlock Text="{DynamicResource Str_Detail_Download}" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Button>
 
@@ -195,7 +195,7 @@
                                 <materialDesign:PackIcon Kind="OpenInNew" 
                                                          VerticalAlignment="Center"
                                                          Margin="0,0,8,0"/>
-                                <TextBlock Text="Otvori u browseru" VerticalAlignment="Center"/>
+                                <TextBlock Text="{DynamicResource Str_Detail_OpenInBrowser}" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Button>
                     </StackPanel>
@@ -233,7 +233,7 @@
                         <ProgressBar IsIndeterminate="True"
                                      Width="200"
                                      Margin="0,0,0,10"/>
-                        <TextBlock Text="Učitavam PDF..."
+                        <TextBlock Text="{DynamicResource Str_Detail_LoadingPdf}"
                                    FontSize="14"
                                    Foreground="{DynamicResource MaterialDesignBody}"
                                    HorizontalAlignment="Center"/>

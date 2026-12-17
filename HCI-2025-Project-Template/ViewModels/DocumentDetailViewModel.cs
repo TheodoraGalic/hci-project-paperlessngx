@@ -98,7 +98,7 @@ public class DocumentDetailViewModel : INotifyPropertyChanged
             if (Document.CorrespondentId.HasValue)
             {
                 // TODO: Učitaj korespondenta iz API-ja
-                CorrespondentName = $"Korespondent #{Document.CorrespondentId.Value}";
+                CorrespondentName = string.Format(LocalizationService.Get("Str_Correspondent_Number"), Document.CorrespondentId.Value);
             }
 
             await Task.Delay(500); // Simulacija učitavanja
@@ -135,8 +135,8 @@ public class DocumentDetailViewModel : INotifyPropertyChanged
         {
             Console.WriteLine($"Greška pri download-u: {ex.Message}");
             System.Windows.MessageBox.Show(
-                $"Greška pri preuzimanju dokumenta:\n{ex.Message}",
-                "Greška",
+                string.Format(LocalizationService.Get("Str_Detail_DownloadError"), ex.Message),
+                LocalizationService.Get("Str_Common_Error"),
                 System.Windows.MessageBoxButton.OK,
                 System.Windows.MessageBoxImage.Error);
         }
@@ -162,8 +162,8 @@ public class DocumentDetailViewModel : INotifyPropertyChanged
         {
             Console.WriteLine($"Greška pri otvaranju: {ex.Message}");
             System.Windows.MessageBox.Show(
-                $"Greška pri otvaranju dokumenta:\n{ex.Message}",
-                "Greška",
+                string.Format(LocalizationService.Get("Str_Detail_OpenError"), ex.Message),
+                LocalizationService.Get("Str_Common_Error"),
                 System.Windows.MessageBoxButton.OK,
                 System.Windows.MessageBoxImage.Error);
         }

@@ -28,7 +28,7 @@ namespace HCI_2025_Project_Template.Views
             catch (Exception ex)
             {
                 Console.WriteLine($"Greška pri kreiranju PdfViewer-a: {ex}");
-                ShowError("PDF preglednik se ne može pokrenuti. Koristite dugme \"Otvori u browseru\".");
+                ShowError(LocalizationService.Get("Str_Detail_PdfViewerFailed"));
             }
 
             DataContextChanged += OnDataContextChanged;
@@ -71,8 +71,7 @@ namespace HCI_2025_Project_Template.Views
 
                 if (!response.IsSuccessStatusCode)
                 {
-                    ShowError($"Server nije vratio dokument (greška {(int)response.StatusCode}). " +
-                              "Pokušajte se ponovo prijaviti ili koristite \"Otvori u browseru\".");
+                    ShowError(string.Format(LocalizationService.Get("Str_Detail_ServerNoDocument"), (int)response.StatusCode));
                     return;
                 }
 
@@ -87,18 +86,17 @@ namespace HCI_2025_Project_Template.Views
             catch (HttpRequestException ex)
             {
                 Console.WriteLine($"Preview HTTP greška: {ex}");
-                ShowError("Ne mogu da se povežem sa serverom. Provjerite internet vezu.");
+                ShowError(LocalizationService.Get("Str_Detail_CannotConnect"));
             }
             catch (DllNotFoundException ex)
             {
                 Console.WriteLine($"Nedostaje pdfium.dll: {ex}");
-                ShowError("Nedostaje biblioteka za prikaz PDF-a (pdfium.dll). " +
-                          "Koristite \"Otvori u browseru\" dok se ne instalira.");
+                ShowError(LocalizationService.Get("Str_Detail_MissingPdfium"));
             }
             catch (Exception ex)
             {
                 Console.WriteLine($"Preview greška: {ex}");
-                ShowError($"Dokument se ne može prikazati: {ex.Message}");
+                ShowError(string.Format(LocalizationService.Get("Str_Detail_CannotShow"), ex.Message));
             }
             finally
             {

@@ -113,12 +113,12 @@ public class DocumentListService
         catch (HttpRequestException ex)
         {
             Console.WriteLine($"HTTP greška: {ex.Message}");
-            throw new Exception($"Greška pri komunikaciji sa serverom: {ex.Message}", ex);
+            throw new Exception(string.Format(LocalizationService.Get("Str_List_CommError"), ex.Message), ex);
         }
         catch (JsonException ex)
         {
             Console.WriteLine($"JSON greška: {ex.Message}");
-            throw new Exception($"Greška pri parsiranju odgovora: {ex.Message}", ex);
+            throw new Exception(string.Format(LocalizationService.Get("Str_List_ParseError"), ex.Message), ex);
         }
         catch (Exception ex)
         {

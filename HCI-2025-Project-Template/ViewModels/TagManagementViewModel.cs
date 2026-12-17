@@ -221,8 +221,8 @@ public class TagManagementViewModel : INotifyPropertyChanged
         {
             Console.WriteLine($"✗ Greška pri učitavanju tagova: {ex.Message}");
             MessageBox.Show(
-                $"Greška pri učitavanju tagova:\n{ex.Message}",
-                "Greška",
+                string.Format(LocalizationService.Get("Str_Tags_LoadError"), ex.Message),
+                LocalizationService.Get("Str_Common_Error"),
                 MessageBoxButton.OK,
                 MessageBoxImage.Error);
         }
@@ -313,8 +313,8 @@ public class TagManagementViewModel : INotifyPropertyChanged
                 Console.WriteLine($"✓ Tag '{createdTag.Name}' uspješno dodat");
 
                 MessageBox.Show(
-                    $"Tag '{createdTag.Name}' je uspješno kreiran!",
-                    "Uspjeh",
+                    string.Format(LocalizationService.Get("Str_Tags_Created"), createdTag.Name),
+                    LocalizationService.Get("Str_Common_Success"),
                     MessageBoxButton.OK,
                     MessageBoxImage.Information);
             }
@@ -323,8 +323,8 @@ public class TagManagementViewModel : INotifyPropertyChanged
         {
             Console.WriteLine($"✗ Greška pri dodavanju taga: {ex.Message}");
             MessageBox.Show(
-                $"Greška pri kreiranju taga:\n{ex.Message}",
-                "Greška",
+                string.Format(LocalizationService.Get("Str_Tags_CreateError"), ex.Message),
+                LocalizationService.Get("Str_Common_Error"),
                 MessageBoxButton.OK,
                 MessageBoxImage.Error);
         }
@@ -348,8 +348,8 @@ public class TagManagementViewModel : INotifyPropertyChanged
                 Console.WriteLine($"✓ Tag '{tag.Name}' uspješno ažuriran");
 
                 MessageBox.Show(
-                    $"Tag '{tag.Name}' je uspješno ažuriran!",
-                    "Uspjeh",
+                    string.Format(LocalizationService.Get("Str_Tags_Updated"), tag.Name),
+                    LocalizationService.Get("Str_Common_Success"),
                     MessageBoxButton.OK,
                     MessageBoxImage.Information);
             }
@@ -358,8 +358,8 @@ public class TagManagementViewModel : INotifyPropertyChanged
         {
             Console.WriteLine($"✗ Greška pri ažuriranju taga: {ex.Message}");
             MessageBox.Show(
-                $"Greška pri ažuriranju taga:\n{ex.Message}",
-                "Greška",
+                string.Format(LocalizationService.Get("Str_Tags_UpdateError"), ex.Message),
+                LocalizationService.Get("Str_Common_Error"),
                 MessageBoxButton.OK,
                 MessageBoxImage.Error);
         }
@@ -374,9 +374,8 @@ public class TagManagementViewModel : INotifyPropertyChanged
         try
         {
             var result = MessageBox.Show(
-                $"Da li ste sigurni da želite obrisati tag '{tag.Name}'?\n\n" +
-                $"Tag je dodijeljen {tag.DocumentCount} dokumenata.",
-                "Potvrda brisanja",
+                string.Format(LocalizationService.Get("Str_Tags_DeleteConfirm"), tag.Name, tag.DocumentCount),
+                LocalizationService.Get("Str_Tags_DeleteConfirmTitle"),
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Warning);
 
@@ -393,8 +392,8 @@ public class TagManagementViewModel : INotifyPropertyChanged
                     Console.WriteLine($"✓ Tag '{tag.Name}' uspješno obrisan");
 
                     MessageBox.Show(
-                        $"Tag '{tag.Name}' je uspješno obrisan!",
-                        "Uspjeh",
+                        string.Format(LocalizationService.Get("Str_Tags_Deleted"), tag.Name),
+                        LocalizationService.Get("Str_Common_Success"),
                         MessageBoxButton.OK,
                         MessageBoxImage.Information);
                 }
@@ -404,8 +403,8 @@ public class TagManagementViewModel : INotifyPropertyChanged
         {
             Console.WriteLine($"✗ Greška pri brisanju taga: {ex.Message}");
             MessageBox.Show(
-                $"Greška pri brisanju taga:\n{ex.Message}",
-                "Greška",
+                string.Format(LocalizationService.Get("Str_Tags_DeleteError"), ex.Message),
+                LocalizationService.Get("Str_Common_Error"),
                 MessageBoxButton.OK,
                 MessageBoxImage.Error);
         }

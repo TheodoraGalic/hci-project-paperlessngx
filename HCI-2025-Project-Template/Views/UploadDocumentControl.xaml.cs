@@ -1,3 +1,4 @@
+using HCI_2025_Project_Template.Services;
 using System.Windows;
 using System.Windows.Controls;
 using Microsoft.Win32;
@@ -18,7 +19,7 @@ public partial class UploadDocumentControl : UserControl
     {
         var dialog = new OpenFileDialog
         {
-            Filter = "Dokumenti|*.pdf;*.png;*.jpg;*.jpeg;*.tif;*.tiff;*.txt|Sve datoteke|*.*"
+            Filter = LocalizationService.Get("Str_Upload_FileFilter")
         };
 
         if (dialog.ShowDialog() == true)

@@ -37,7 +37,7 @@ public class UploadDocumentViewModel : BaseViewModel
     public ObservableCollection<DocumentType> DocumentTypes { get; } = new ObservableCollection<DocumentType>();
     public ICommand UploadCommand { get; }
 
-    public string FileName => _filePath == null ? "Nije izabran fajl" : Path.GetFileName(_filePath);
+    public string FileName => _filePath == null ? LocalizationService.Get("Str_Upload_NoFile") : Path.GetFileName(_filePath);
 
     public string Title
     {
@@ -108,10 +108,10 @@ public class UploadDocumentViewModel : BaseViewModel
     {
         var extension = Path.GetExtension(path).ToLowerInvariant();
         if (!AllowedExtensions.Contains(extension))
-            return $"Format '{extension}' nije podržan. Dozvoljeni formati: pdf, png, jpg, tif, txt.";
+            return string.Format(LocalizationService.Get("Str_Upload_FormatNotSupported"), extension);
 
         if (new FileInfo(path).Length > MaxFileSizeBytes)
-            return "Fajl je veći od 50 MB.";
+            return LocalizationService.Get("Str_Upload_FileTooLarge");
 
         return null;
     }
@@ -119,10 +119,10 @@ public class UploadDocumentViewModel : BaseViewModel
     private string ValidateForm()
     {
         if (string.IsNullOrWhiteSpace(Title))
-            return "Unesite naslov dokumenta.";
+            return LocalizationService.Get("Str_Upload_TitleRequired");
 
         if (Title.Trim().Length > MaxTitleLength)
-            return $"Naslov može imati najviše {MaxTitleLength} karaktera.";
+            return string.Format(LocalizationService.Get("Str_Upload_TitleTooLong"), MaxTitleLength);
 
         return null;
     }
@@ -143,12 +143,12 @@ public class UploadDocumentViewModel : BaseViewModel
             IsUploading = true;
             ErrorMessage = string.Empty;
             UploadProgress = 0;
-            StatusMessage = "Slanje fajla...";
+            StatusMessage = LocalizationService.Get("Str_Upload_Sending");
 
             var progress = new Progress<double>(percent =>
             {
                 UploadProgress = percent;
-                StatusMessage = $"Slanje fajla... {percent:0}%";
+                StatusMessage = string.Format(LocalizationService.Get("Str_Upload_SendingPercent"), percent.ToString("0"));
             });
 
             var taskId = await _uploadService.UploadAsync(
@@ -161,7 +161,7 @@ public class UploadDocumentViewModel : BaseViewModel
 
             // Praćenje obrade preuzima monitor, pa korisnik može da napusti ovu stranicu
             _monitor.Track(taskId, title);
-            StatusMessage = "Dokument je poslat. Dobićeš obavještenje kad ga Paperless obradi.";
+            StatusMessage = LocalizationService.Get("Str_Upload_Sent");
         }
         catch (Exception ex)
         {

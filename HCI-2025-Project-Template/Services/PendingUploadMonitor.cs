@@ -38,7 +38,7 @@ public class PendingUploadMonitor
     {
         var item = new PendingUpload { TaskId = taskId, Title = title, SentAt = DateTime.Now };
         _store.Add(item);
-        NotificationService.Show($"Dokument „{title}“ je poslat na obradu.");
+        NotificationService.Show(string.Format(LocalizationService.Get("Str_Upload_NotifySent"), title));
         Watch(item);
     }
 
@@ -63,19 +63,19 @@ public class PendingUploadMonitor
 
             _store.Remove(item.TaskId);
             NotificationService.ShowWithAction(
-                $"Dokument „{item.Title}“ je obrađen.",
-                "PRIKAŽI",
+                string.Format(LocalizationService.Get("Str_Upload_NotifyProcessed"), item.Title),
+                LocalizationService.Get("Str_Upload_Show"),
                 () => _showDocument(documentId));
         }
         catch (OperationCanceledException)
         {
             _store.Remove(item.TaskId);
-            NotificationService.Show($"Obrada dokumenta „{item.Title}“ traje predugo. Provjeri listu.");
+            NotificationService.Show(string.Format(LocalizationService.Get("Str_Upload_NotifyTooLong"), item.Title));
         }
         catch (Exception ex)
         {
             _store.Remove(item.TaskId);
-            NotificationService.Show($"Obrada dokumenta „{item.Title}“ nije uspjela: {ex.Message}");
+            NotificationService.Show(string.Format(LocalizationService.Get("Str_Upload_NotifyFailed"), item.Title, ex.Message));
         }
         finally
         {

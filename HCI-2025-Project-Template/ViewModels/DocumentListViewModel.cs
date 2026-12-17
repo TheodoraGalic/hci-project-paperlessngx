@@ -231,8 +231,8 @@ public class DocumentListViewModel : BaseViewModel
         {
             Console.WriteLine($"✗ Greška u inicijalizaciji: {ex.Message}");
             System.Windows.MessageBox.Show(
-                $"Greška pri inicijalizaciji:\n{ex.Message}",
-                "Greška",
+                string.Format(LocalizationService.Get("Str_List_InitError"), ex.Message),
+                LocalizationService.Get("Str_Common_Error"),
                 System.Windows.MessageBoxButton.OK,
                 System.Windows.MessageBoxImage.Error);
         }
@@ -392,8 +392,8 @@ public class DocumentListViewModel : BaseViewModel
                 if (string.IsNullOrWhiteSpace(SearchQuery))
                 {
                     System.Windows.MessageBox.Show(
-                        "Nema dostupnih dokumenata ili greška pri učitavanju.",
-                        "Informacija",
+                        LocalizationService.Get("Str_List_NoDocuments"),
+                        LocalizationService.Get("Str_Common_Information"),
                         System.Windows.MessageBoxButton.OK,
                         System.Windows.MessageBoxImage.Information);
                 }
@@ -406,8 +406,8 @@ public class DocumentListViewModel : BaseViewModel
         catch (Exception ex)
         {
             System.Windows.MessageBox.Show(
-                $"Greška pri učitavanju dokumenata:\n{ex.Message}",
-                "Greška",
+                string.Format(LocalizationService.Get("Str_List_LoadError"), ex.Message),
+                LocalizationService.Get("Str_Common_Error"),
                 System.Windows.MessageBoxButton.OK,
                 System.Windows.MessageBoxImage.Error);
 
@@ -424,7 +424,7 @@ public class DocumentListViewModel : BaseViewModel
     public Task RefreshAsync(int? highlightId = null)
     {
         _highlightId = highlightId;
-        HighlightMessage = highlightId.HasValue ? "Dokument je uspješno dodat." : string.Empty;
+        HighlightMessage = highlightId.HasValue ? LocalizationService.Get("Str_List_DocumentAdded") : string.Empty;
         CurrentPage = 1;
         return LoadDocumentsAsync();
     }
