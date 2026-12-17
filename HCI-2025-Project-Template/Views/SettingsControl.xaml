@@ -15,12 +15,12 @@
                 <ToggleButton Style="{StaticResource MaterialDesignSwitchToggleButton}"
                               IsChecked="{Binding IsDarkTheme}"
                               Margin="0,0,10,0"/>
-                <TextBlock Text="Tamna tema"
+                <TextBlock Text="{DynamicResource Str_Settings_DarkTheme}"
                            VerticalAlignment="Center"
                            FontSize="14"
                            Foreground="{DynamicResource MaterialDesignBody}"/>
             </StackPanel>
-            <TextBlock Text="Uključi za tamnu pozadinu aplikacije, isključi za svijetlu."
+            <TextBlock Text="{DynamicResource Str_Settings_DarkThemeHint}"
                        FontSize="12"
                        TextWrapping="Wrap"
                        Margin="0,0,0,20"
@@ -31,7 +31,15 @@
             <ComboBox ItemsSource="{Binding AvailableColors}"
                       SelectedItem="{Binding SelectedColor}"
                       DisplayMemberPath="Name"
-                      materialDesign:HintAssist.Hint="Boja teme"
+                      materialDesign:HintAssist.Hint="{DynamicResource Str_Settings_ThemeColor}"
+                      Style="{StaticResource MaterialDesignOutlinedComboBox}"
+                      Margin="0,0,0,10">
+            </ComboBox>
+
+            <ComboBox ItemsSource="{Binding AvailableLanguages}"
+                      SelectedItem="{Binding SelectedLanguage}"
+                      DisplayMemberPath="Name"
+                      materialDesign:HintAssist.Hint="{DynamicResource Str_Settings_Language}"
                       Style="{StaticResource MaterialDesignOutlinedComboBox}"
                       Margin="0,0,0,10">
             </ComboBox>

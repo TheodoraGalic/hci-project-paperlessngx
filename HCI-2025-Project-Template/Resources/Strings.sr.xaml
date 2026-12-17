@@ -1,0 +1,21 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+    <!-- Meni -->
+    <sys:String x:Key="Str_Menu_Documents">Dokumenti</sys:String>
+    <sys:String x:Key="Str_Menu_Tags">Tagovi</sys:String>
+    <sys:String x:Key="Str_Menu_Upload">Otpremi</sys:String>
+    <sys:String x:Key="Str_Menu_Settings">Podešavanja</sys:String>
+
+    <!-- Naslovi stranica -->
+    <sys:String x:Key="Str_Title_Upload">Otpremi dokument</sys:String>
+    <sys:String x:Key="Str_Title_DocumentDetail">Detalji dokumenta</sys:String>
+
+    <!-- Podešavanja -->
+    <sys:String x:Key="Str_Settings_DarkTheme">Tamna tema</sys:String>
+    <sys:String x:Key="Str_Settings_DarkThemeHint">Uključi za tamnu pozadinu aplikacije, isključi za svijetlu.</sys:String>
+    <sys:String x:Key="Str_Settings_ThemeColor">Boja teme</sys:String>
+    <sys:String x:Key="Str_Settings_Language">Jezik</sys:String>
+
+</ResourceDictionary>

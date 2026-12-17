@@ -17,6 +17,7 @@ public partial class App : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+        LocalizationService.Initialize();
         //servisi
         Services = ServiceConfigurator.Configure();
 
@@ -28,9 +29,9 @@ public partial class App : Application
             SessionManager.SetToken(savedToken);
             apiClient.SetAuthToken(savedToken);
 
-            //new MainWindow().Show();
-            var loginWindow = Services.GetRequiredService<LoginWindow>();
-            loginWindow.Show();
+            new MainWindow().Show();
+            //var loginWindow = Services.GetRequiredService<LoginWindow>();
+            //loginWindow.Show();
         }
         else
         {

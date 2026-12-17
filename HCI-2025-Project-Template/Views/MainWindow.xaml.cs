@@ -47,7 +47,7 @@ public partial class MainWindow : Window
 
             // Prikaži DocumentDetail preko trenutnog sadržaja
             MainContent.Content = _documentDetailControl;
-            PageTitle.Text = "Detalji dokumenta";
+            PageTitle.Text = LocalizationService.Get("Str_Title_DocumentDetail");
         };
 
         Console.WriteLine("✓ Event OnDocumentSelected povezan");
@@ -70,7 +70,7 @@ public partial class MainWindow : Window
             Console.WriteLine("=== OnBackRequested EVENT! Povratak na listu ===");
             // Vrati se na DocumentList
             MainContent.Content = _documentListControl;
-            PageTitle.Text = "Dokumenti";
+            PageTitle.Text = LocalizationService.Get("Str_Menu_Documents");
         };
 
         Console.WriteLine("✓ Event OnBackRequested povezan");
@@ -111,22 +111,22 @@ public partial class MainWindow : Window
             switch (page)
             {
                 case "Documents":
-                    PageTitle.Text = "Dokumenti";
+                    PageTitle.Text = LocalizationService.Get("Str_Menu_Documents");
                     MainContent.Content = _documentListControl;
                     break;
 
                 case "Tagovi":
-                    PageTitle.Text = "Tagovi";
+                    PageTitle.Text = LocalizationService.Get("Str_Menu_Tags");
                     MainContent.Content = new TagManagementControl();
                     break;
 
                 case "Upload":
-                    PageTitle.Text = "Otpremi dokument";
+                    PageTitle.Text = LocalizationService.Get("Str_Title_Upload");
                     MainContent.Content = CreateUploadControl();
                     break;
 
                 case "Settings":
-                    PageTitle.Text = "Podešavanja";
+                    PageTitle.Text = LocalizationService.Get("Str_Menu_Settings");
                     MainContent.Content = new SettingsControl();
                     break;
             }
