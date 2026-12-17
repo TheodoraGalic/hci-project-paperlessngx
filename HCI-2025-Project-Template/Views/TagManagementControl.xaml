@@ -20,13 +20,8 @@
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-
-            <TextBlock Text="Upravljanje tagovima"
-                       FontSize="26"
-                       FontWeight="Bold"
-                       Foreground="{DynamicResource MaterialDesignBody}"
-                       VerticalAlignment="Center"/>
 
             <!-- Loading Overlay -->
             <ProgressBar Width="60"
@@ -120,7 +115,12 @@
         </Grid>
 
         <!-- ===================== TAGS TABLE ===================== -->
-        <DockPanel Margin="15">
+        <Border BorderBrush="{DynamicResource PrimaryHueMidBrush}"
+                BorderThickness="1"
+                CornerRadius="8"
+                Margin="15"
+                ClipToBounds="True">
+        <DockPanel>
 
             <!-- PAGINATION -->
             <StackPanel DockPanel.Dock="Bottom"
@@ -222,10 +222,20 @@
                       AutoGenerateColumns="False"
                       CanUserAddRows="False"
                       IsReadOnly="False"
+                      AlternationCount="2"
                       SelectionMode="Single"
                       GridLinesVisibility="None"
                       RowHeaderWidth="0"
                       Style="{StaticResource MaterialDesignDataGrid}">
+                <DataGrid.RowStyle>
+                    <Style TargetType="DataGridRow" BasedOn="{StaticResource {x:Type DataGridRow}}">
+                        <Style.Triggers>
+                            <Trigger Property="AlternationIndex" Value="1">
+                                <Setter Property="Background" Value="{DynamicResource MaterialDesignDivider}"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </DataGrid.RowStyle>
 
                 <DataGrid.Columns>
 
@@ -335,6 +345,7 @@
             </DataGrid>
 
         </DockPanel>
+        </Border>
 
     </DockPanel>
 
