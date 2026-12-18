@@ -44,7 +44,8 @@ public class DocumentListService
         int pageSize,
         string searchQuery = null,
         int? tagId = null,
-        int? documentTypeId = null)
+        int? documentTypeId = null,
+        int? correspondentId = null)
     {
         try
         {
@@ -70,6 +71,12 @@ public class DocumentListService
             {
                 url += $"&document_type__id={documentTypeId.Value}";
                 Console.WriteLine($"Filter document type ID: {documentTypeId.Value}");
+            }
+
+            // Dodaj filter za korespondenta
+            if (correspondentId.HasValue)
+            {
+                url += $"&correspondent__id={correspondentId.Value}";
             }
 
             Console.WriteLine($"Final URL: {url}");

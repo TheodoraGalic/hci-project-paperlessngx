@@ -52,6 +52,9 @@ public class DocumentListViewModel : BaseViewModel
     // Filter properties
     private Tag _selectedTag = null;
     private DocumentType _selectedDocumentType = null;
+    private Correspondent _selectedCorrespondent = null;
+    private string _correspondentFilterText = string.Empty;
+    private readonly CorrespondentService _correspondentService = new CorrespondentService();
     private string _tagFilterText = string.Empty;
     private string _typeFilterText = string.Empty;
 
@@ -59,6 +62,8 @@ public class DocumentListViewModel : BaseViewModel
     public ObservableCollection<DocumentType> AvailableDocumentTypes { get; } = new ObservableCollection<DocumentType>();
     public ObservableCollection<Tag> FilteredTags { get; } = new ObservableCollection<Tag>();
     public ObservableCollection<DocumentType> FilteredDocumentTypes { get; } = new ObservableCollection<DocumentType>();
+    public ObservableCollection<Correspondent> AvailableCorrespondents { get; } = new ObservableCollection<Correspondent>();
+    public ObservableCollection<Correspondent> FilteredCorrespondents { get; } = new ObservableCollection<Correspondent>();
 
     public string TagFilterText
     {
@@ -113,6 +118,34 @@ public class DocumentListViewModel : BaseViewModel
                 _selectedDocumentType = value;
                 OnPropertyChanged();
                 CurrentPage = 1;
+                _ = LoadDocumentsAsync();
+            }
+        }
+    }
+
+    public string CorrespondentFilterText
+    {
+        get => _correspondentFilterText;
+        set
+        {
+            if (_correspondentFilterText != value)
+            {
+                _correspondentFilterText = value;
+                OnPropertyChanged();
+                FilterCorrespondents();
+            }
+        }
+    }
+
+    public Correspondent SelectedCorrespondent
+    {
+        get => _selectedCorrespondent;
+        set
+        {
+            if (_selectedCorrespondent != value)
+            {
+                _selectedCorrespondent = value;
+                OnPropertyChanged();
                 _ = LoadDocumentsAsync();
             }
         }
@@ -175,6 +208,7 @@ public class DocumentListViewModel : BaseViewModel
         {
             SelectedTag = null;
             SelectedDocumentType = null;
+            SelectedCorrespondent = null;
             SearchQuery = string.Empty;
             return Task.CompletedTask;
         });
@@ -221,6 +255,15 @@ public class DocumentListViewModel : BaseViewModel
                 AvailableDocumentTypes.Add(type);
             }
             FilterDocumentTypes(); // Popuni filtrirane tipove
+
+            // Učitaj korespondente za filter
+            var correspondents = await _correspondentService.GetAllCorrespondentsAsync();
+            AvailableCorrespondents.Clear();
+            foreach (var correspondent in correspondents)
+            {
+                AvailableCorrespondents.Add(correspondent);
+            }
+            FilterCorrespondents();
 
             // Onda učitaj dokumente
             Console.WriteLine("Učitavam dokumente...");
@@ -321,7 +364,8 @@ public class DocumentListViewModel : BaseViewModel
                 _pageSize,
                 SearchQuery,
                 SelectedTag?.Id,
-                SelectedDocumentType?.Id);
+                SelectedDocumentType?.Id,
+                SelectedCorrespondent?.Id);
 
             PagedDocuments.Clear();
 
@@ -538,6 +582,21 @@ public class DocumentListViewModel : BaseViewModel
             {
                 FilteredTags.Add(tag);
             }
+        }
+    }
+
+    private void FilterCorrespondents()
+    {
+        FilteredCorrespondents.Clear();
+
+        var source = string.IsNullOrWhiteSpace(CorrespondentFilterText)
+            ? AvailableCorrespondents
+            : AvailableCorrespondents.Where(c =>
+                (c.Name ?? string.Empty).Contains(CorrespondentFilterText, StringComparison.OrdinalIgnoreCase));
+
+        foreach (var correspondent in source)
+        {
+            FilteredCorrespondents.Add(correspondent);
         }
     }
 

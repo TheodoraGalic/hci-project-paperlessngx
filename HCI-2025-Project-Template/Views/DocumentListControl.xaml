@@ -87,6 +87,7 @@
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
 
@@ -154,8 +155,34 @@
                     </ComboBox.ItemContainerStyle>
                 </ComboBox>
 
+                <!-- CORRESPONDENT FILTER -->
+                <ComboBox Grid.Column="2"
+                          ItemsSource="{Binding FilteredCorrespondents}"
+                          SelectedItem="{Binding SelectedCorrespondent}"
+                          DisplayMemberPath="Name"
+                          materialDesign:HintAssist.Hint="{DynamicResource Str_List_FilterCorrespondent}"
+                          Style="{StaticResource MaterialDesignOutlinedComboBox}"
+                          Margin="0,0,10,0">
+                    <i:Interaction.Behaviors>
+                        <behaviors:ComboBoxSearchBehavior
+                            SearchPropertyPath="CorrespondentFilterText"
+                            Placeholder="{DynamicResource Str_List_FilterCorrespondentPlaceholder}"/>
+                    </i:Interaction.Behaviors>
+                    <ComboBox.ItemContainerStyle>
+                        <Style TargetType="ComboBoxItem">
+                            <Setter Property="Padding" Value="8,4"/>
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="{DynamicResource MaterialDesignDivider}"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ComboBox.ItemContainerStyle>
+                </ComboBox>
+
                 <!-- Clear Filters Button -->
-                <Button Grid.Column="2"
+                <Button Grid.Column="3"
                         Content="{DynamicResource Str_List_ClearFilters}"
                         Command="{Binding ClearFiltersCommand}"
                         Style="{StaticResource MaterialDesignOutlinedButton}"

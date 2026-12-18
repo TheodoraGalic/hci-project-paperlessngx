@@ -27,6 +27,8 @@
     <sys:String x:Key="Str_List_FilterTagPlaceholder">Filter tagove...</sys:String>
     <sys:String x:Key="Str_List_FilterType">Filter po tipu</sys:String>
     <sys:String x:Key="Str_List_FilterTypePlaceholder">Filter tipove dokumenata</sys:String>
+    <sys:String x:Key="Str_List_FilterCorrespondent">Filter po korespondentu</sys:String>
+    <sys:String x:Key="Str_List_FilterCorrespondentPlaceholder">Filter korespondente...</sys:String>
     <sys:String x:Key="Str_List_ClearFilters">Obriši filtere</sys:String>
     <sys:String x:Key="Str_List_TotalDocuments">Ukupno dokumenata: </sys:String>
     <sys:String x:Key="Str_List_ShowDetails">Prikaži detalje</sys:String>
