@@ -16,6 +16,11 @@ public static class LocalizationService
 
     public static string CurrentLanguage { get; private set; } = DefaultLanguage;
 
+    /// <summary>
+    /// Javlja se nakon promjene jezika, da prozor može osvježiti tekstove koji se ne vežu preko DynamicResource.
+    /// </summary>
+    public static event EventHandler LanguageChanged;
+
     private static ResourceDictionary _currentDictionary;
 
     /// <summary>
@@ -46,6 +51,7 @@ public static class LocalizationService
         };
         dictionaries.Add(_currentDictionary);
         CurrentLanguage = code;
+        LanguageChanged?.Invoke(null, EventArgs.Empty);
     }
 
     /// <summary>

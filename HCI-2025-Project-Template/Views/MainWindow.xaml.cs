@@ -85,6 +85,33 @@ public partial class MainWindow : Window
         // Automatski selektuj Documents pri pokretanju 
         MenuList.SelectedIndex = 0;
         _menuReady = true;
+
+        // Osvježi naslov stranice kad se promijeni jezik
+        LocalizationService.LanguageChanged += (_, _) => UpdatePageTitle();
+    }
+
+    private void UpdatePageTitle()
+    {
+        if (MainContent.Content == _documentDetailControl)
+        {
+            PageTitle.Text = LocalizationService.Get("Str_Title_DocumentDetail");
+            return;
+        }
+
+        if (MenuList.SelectedItem is ListBoxItem item)
+        {
+            string key = item.Tag?.ToString() switch
+            {
+                "Documents" => "Str_Menu_Documents",
+                "Tagovi" => "Str_Menu_Tags",
+                "Upload" => "Str_Title_Upload",
+                "Settings" => "Str_Menu_Settings",
+                _ => null
+            };
+
+            if (key != null)
+                PageTitle.Text = LocalizationService.Get(key);
+        }
     }
 
     private UploadDocumentControl CreateUploadControl()
