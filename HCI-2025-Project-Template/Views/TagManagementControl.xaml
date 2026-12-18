@@ -36,6 +36,10 @@
                                  Padding="8" 
                                  Margin="0,8,0,0">
                 <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="2*"/>
                         <ColumnDefinition Width="*"/>
@@ -94,6 +98,25 @@
                             Foreground="{DynamicResource MaterialDesignBody}"
                             Height="36"
                             Padding="12,2"/>
+
+                    <!-- Poruka o duplikatu imena, ispod polja za ime -->
+                    <TextBlock Grid.Row="1"
+                               Grid.Column="0"
+                               Text="{Binding DuplicateNameMessage}"
+                               Foreground="{DynamicResource MaterialDesignValidationErrorBrush}"
+                               FontSize="12"
+                               TextWrapping="Wrap"
+                               Margin="14,4,10,0">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding DuplicateNameMessage}" Value="{x:Null}">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
                 </Grid>
             </materialDesign:Card>
             

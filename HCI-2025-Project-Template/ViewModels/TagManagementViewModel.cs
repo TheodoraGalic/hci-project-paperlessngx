@@ -75,7 +75,31 @@ public class TagManagementViewModel : INotifyPropertyChanged
         {
             _newTagName = value;
             OnPropertyChanged();
+            OnPropertyChanged(nameof(DuplicateNameMessage));
             (AddTagCommand as AsyncRelayCommand)?.RaiseCanExecuteChanged();
+        }
+    }
+
+    // Ime koje je server odbio jer već postoji
+    private string _rejectedTagName;
+
+    /// <summary>
+    /// Poruka ispod polja za ime kad tag s tim imenom već postoji; null kad je ime slobodno.
+    /// </summary>
+    public string DuplicateNameMessage
+    {
+        get
+        {
+            var name = NewTagName?.Trim();
+            if (string.IsNullOrEmpty(name))
+                return null;
+
+            bool exists = (_rejectedTagName != null && string.Equals(_rejectedTagName, name, StringComparison.OrdinalIgnoreCase))
+                          || Tags.Any(t => string.Equals(t.Name, name, StringComparison.OrdinalIgnoreCase));
+
+            return exists
+                ? string.Format(LocalizationService.Get("Str_Tags_DuplicateName"), name)
+                : null;
         }
     }
 
@@ -188,7 +212,7 @@ public class TagManagementViewModel : INotifyPropertyChanged
 
     private bool CanAddTag()
     {
-        return !string.IsNullOrWhiteSpace(NewTagName);
+        return !string.IsNullOrWhiteSpace(NewTagName) && DuplicateNameMessage == null;
     }
 
     private async Task LoadTagsAsync()
@@ -318,6 +342,14 @@ public class TagManagementViewModel : INotifyPropertyChanged
                     MessageBoxButton.OK,
                     MessageBoxImage.Information);
             }
+        }
+        catch (DuplicateTagException dupEx)
+        {
+            // Prikaži poruku ispod polja, bez iskačućeg prozora
+            Console.WriteLine($"✗ Tag sa imenom '{dupEx.TagName}' već postoji");
+            _rejectedTagName = dupEx.TagName;
+            OnPropertyChanged(nameof(DuplicateNameMessage));
+            (AddTagCommand as AsyncRelayCommand)?.RaiseCanExecuteChanged();
         }
         catch (Exception ex)
         {

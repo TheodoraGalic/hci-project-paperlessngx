@@ -4,6 +4,20 @@ using HCI_2025_Project_Template.Models;
 
 namespace HCI_2025_Project_Template.Services;
 
+/// <summary>
+/// Greška kada tag sa istim imenom već postoji.
+/// </summary>
+public class DuplicateTagException : Exception
+{
+    public string TagName { get; }
+
+    public DuplicateTagException(string tagName)
+        : base(tagName)
+    {
+        TagName = tagName;
+    }
+}
+
 public class TagService
 {
     private readonly HttpClient _httpClient;
@@ -165,6 +179,14 @@ public class TagService
             if (!response.IsSuccessStatusCode)
             {
                 var errorContent = await response.Content.ReadAsStringAsync();
+
+                // Server vraća BadRequest kad tag sa istim imenom već postoji
+                if (response.StatusCode == System.Net.HttpStatusCode.BadRequest
+                    && errorContent.Contains("unique", StringComparison.OrdinalIgnoreCase))
+                {
+                    throw new DuplicateTagException(tag.Name);
+                }
+
                 throw new Exception(string.Format(LocalizationService.Get("Str_Tags_ApiError"), response.StatusCode, errorContent));
             }
 

@@ -71,6 +71,7 @@
 {0}</sys:String>
     <sys:String x:Key="Str_Tags_CreateError">Greška pri kreiranju taga:
 {0}</sys:String>
+    <sys:String x:Key="Str_Tags_DuplicateName">Tag sa imenom "{0}" već postoji. Unesi drugo ime.</sys:String>
     <sys:String x:Key="Str_Tags_UpdateError">Greška pri ažuriranju taga:
 {0}</sys:String>
     <sys:String x:Key="Str_Tags_DeleteError">Greška pri brisanju taga:

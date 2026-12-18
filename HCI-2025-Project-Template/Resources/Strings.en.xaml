@@ -71,6 +71,7 @@
 {0}</sys:String>
     <sys:String x:Key="Str_Tags_CreateError">Error creating tag:
 {0}</sys:String>
+    <sys:String x:Key="Str_Tags_DuplicateName">A tag named "{0}" already exists. Enter a different name.</sys:String>
     <sys:String x:Key="Str_Tags_UpdateError">Error updating tag:
 {0}</sys:String>
     <sys:String x:Key="Str_Tags_DeleteError">Error deleting tag:
