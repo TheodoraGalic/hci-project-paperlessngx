@@ -83,6 +83,21 @@ public class TagManagementViewModel : INotifyPropertyChanged
     // Ime koje je server odbio jer već postoji
     private string _rejectedTagName;
 
+    private Tag _lastAddedTag;
+
+    /// <summary>
+    /// Tag koji je upravo dodat; u tabeli se označava kao izabran.
+    /// </summary>
+    public Tag LastAddedTag
+    {
+        get => _lastAddedTag;
+        set
+        {
+            _lastAddedTag = value;
+            OnPropertyChanged();
+        }
+    }
+
     /// <summary>
     /// Poruka ispod polja za ime kad tag s tim imenom već postoji; null kad je ime slobodno.
     /// </summary>
@@ -327,7 +342,9 @@ public class TagManagementViewModel : INotifyPropertyChanged
 
             if (createdTag != null)
             {
-                Tags.Add(createdTag);
+                // Novi tag na vrhu tabele, da se odmah vidi
+                Tags.Insert(0, createdTag);
+                LastAddedTag = createdTag;
 
                 // Clear form
                 NewTagName = string.Empty;
@@ -336,11 +353,9 @@ public class TagManagementViewModel : INotifyPropertyChanged
 
                 Console.WriteLine($"✓ Tag '{createdTag.Name}' uspješno dodat");
 
-                MessageBox.Show(
-                    string.Format(LocalizationService.Get("Str_Tags_Created"), createdTag.Name),
-                    LocalizationService.Get("Str_Common_Success"),
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Information);
+                // Obavještenje u dnu prozora umjesto iskačućeg prozora
+                NotificationService.Show(
+                    string.Format(LocalizationService.Get("Str_Tags_Created"), createdTag.Name));
             }
         }
         catch (DuplicateTagException dupEx)

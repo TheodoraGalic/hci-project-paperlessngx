@@ -244,6 +244,7 @@
 
             <!-- DataGrid -->
             <DataGrid ItemsSource="{Binding Tags}"
+                      SelectedItem="{Binding LastAddedTag, Mode=TwoWay}"
                       AutoGenerateColumns="False"
                       CanUserAddRows="False"
                       IsReadOnly="False"
