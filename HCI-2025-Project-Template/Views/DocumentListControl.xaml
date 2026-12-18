@@ -97,6 +97,7 @@
                           SelectedItem="{Binding SelectedTag}"
                           materialDesign:HintAssist.Hint="{DynamicResource Str_List_FilterTag}"
                           Padding="8,2"
+                          Foreground="{DynamicResource MaterialDesignBody}"
                           Style="{StaticResource MaterialDesignOutlinedComboBox}"
                           Margin="0,0,10,0">
                     <i:Interaction.Behaviors>
@@ -137,6 +138,7 @@
                           DisplayMemberPath="Name"
                           materialDesign:HintAssist.Hint="{DynamicResource Str_List_FilterType}"
                           Padding="8,2"
+                          Foreground="{DynamicResource MaterialDesignBody}"
                           Style="{StaticResource MaterialDesignOutlinedComboBox}"
                           Margin="0,0,10,0">
                     <i:Interaction.Behaviors>
@@ -164,6 +166,7 @@
                           DisplayMemberPath="Name"
                           materialDesign:HintAssist.Hint="{DynamicResource Str_List_FilterCorrespondent}"
                           Padding="8,2"
+                          Foreground="{DynamicResource MaterialDesignBody}"
                           Style="{StaticResource MaterialDesignOutlinedComboBox}"
                           Margin="0,0,10,0">
                     <i:Interaction.Behaviors>
