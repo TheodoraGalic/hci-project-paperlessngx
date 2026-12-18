@@ -229,6 +229,19 @@
                       HorizontalGridLinesBrush="{DynamicResource MaterialDesignBodyLight}"
                       RowHeaderWidth="0"
                       Style="{StaticResource MaterialDesignDataGrid}">
+                <DataGrid.Resources>
+                    <Style x:Key="CenterCell" TargetType="DataGridCell" BasedOn="{StaticResource {x:Type DataGridCell}}">
+                        <Setter Property="Padding" Value="6,0"/>
+                        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                    </Style>
+                    <Style x:Key="CenterHeader" TargetType="DataGridColumnHeader" BasedOn="{StaticResource {x:Type DataGridColumnHeader}}">
+                        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                    </Style>
+                    <Style x:Key="CenterText" TargetType="TextBlock">
+                        <Setter Property="HorizontalAlignment" Value="Center"/>
+                        <Setter Property="TextAlignment" Value="Center"/>
+                    </Style>
+                </DataGrid.Resources>
                 <DataGrid.CellStyle>
                     <Style TargetType="DataGridCell" BasedOn="{StaticResource {x:Type DataGridCell}}">
                         <Setter Property="Padding" Value="6,0"/>
@@ -270,19 +283,25 @@
                     <!-- MATCHING -->
                     <DataGridTextColumn Header="{DynamicResource Str_Tags_Matching}" 
                                         Binding="{Binding MatchingAlgorithm}"
+                                        CellStyle="{StaticResource CenterCell}"
+                                        HeaderStyle="{StaticResource CenterHeader}"
+                                        ElementStyle="{StaticResource CenterText}"
                                         Width="*"/>
 
                     <!-- DOCUMENT COUNT -->
                     <DataGridTextColumn Header="{DynamicResource Str_Tags_DocumentCount}" 
                                         Binding="{Binding DocumentCount}"
                                         IsReadOnly="True"
+                                        CellStyle="{StaticResource CenterCell}"
+                                        HeaderStyle="{StaticResource CenterHeader}"
+                                        ElementStyle="{StaticResource CenterText}"
                                         Width="150"/>
 
                     <!-- COLOR -->
-                    <DataGridTemplateColumn Header="{DynamicResource Str_Common_Color}" Width="*">
+                    <DataGridTemplateColumn Header="{DynamicResource Str_Common_Color}" Width="*" CellStyle="{StaticResource CenterCell}" HeaderStyle="{StaticResource CenterHeader}">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <StackPanel Orientation="Horizontal">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                                     <Border Width="60" 
                                             Height="20" 
                                             Background="{Binding Color, Converter={StaticResource HexToBrushConverter}}"
@@ -324,7 +343,7 @@
                     </DataGridTemplateColumn>
 
                     <!-- ACTIONS -->
-                    <DataGridTemplateColumn Header="{DynamicResource Str_Common_Actions}" Width="200">
+                    <DataGridTemplateColumn Header="{DynamicResource Str_Common_Actions}" Width="100">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
