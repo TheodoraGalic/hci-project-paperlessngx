@@ -57,7 +57,7 @@
                               ItemsSource="{Binding AvailableColors}"
                               SelectedItem="{Binding NewTagColor}"
                               materialDesign:HintAssist.Hint="{DynamicResource Str_Common_Color}"
-                              Padding="8,2"
+                              Padding="8,8"
                               Style="{StaticResource MaterialDesignOutlinedComboBox}"
                               Foreground="{DynamicResource MaterialDesignBody}"
                               Margin="0,0,10,0">
@@ -81,7 +81,7 @@
                               SelectedItem="{Binding NewTagMatching}"
                               DisplayMemberPath="Name"
                               materialDesign:HintAssist.Hint="{DynamicResource Str_Tags_Matching}"
-                              Padding="8,2"
+                              Padding="8,8"
                               Style="{StaticResource MaterialDesignOutlinedComboBox}"
                               Foreground="{DynamicResource MaterialDesignBody}"
                               Margin="0,0,10,0"/>
