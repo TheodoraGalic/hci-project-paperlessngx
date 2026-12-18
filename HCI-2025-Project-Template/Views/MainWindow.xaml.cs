@@ -16,6 +16,7 @@ public partial class MainWindow : Window
     private readonly DocumentListControl _documentListControl;
     private readonly PendingUploadMonitor _uploadMonitor;
     private readonly DocumentDetailControl _documentDetailControl;
+    private bool _menuReady;
 
     public MainWindow()
     {
@@ -83,6 +84,7 @@ public partial class MainWindow : Window
 
         // Automatski selektuj Documents pri pokretanju 
         MenuList.SelectedIndex = 0;
+        _menuReady = true;
     }
 
     private UploadDocumentControl CreateUploadControl()
@@ -107,6 +109,12 @@ public partial class MainWindow : Window
         if (MenuList.SelectedItem is ListBoxItem item)
         {
             string page = item.Tag.ToString();
+
+            // Zatvori meni nakon izbora opcije
+            if (_menuReady && DataContext is MainWindowModel model)
+            {
+                model.IsMenuExpanded = false;
+            }
 
             switch (page)
             {
