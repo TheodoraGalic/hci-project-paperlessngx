@@ -128,7 +128,7 @@
             <StackPanel DockPanel.Dock="Bottom"
                         Orientation="Horizontal"
                         HorizontalAlignment="Center"
-                        Margin="15"
+                        Margin="2"
                         VerticalAlignment="Center">
 
                 <!-- Previous Button -->
@@ -136,8 +136,8 @@
                         Command="{Binding PreviousPageCommand}"
                         IsEnabled="{Binding CanGoPrevious}"
                         Style="{StaticResource MaterialDesignOutlinedButton}"
-                        Width="40"
-                        Height="40"
+                        Width="28"
+                        Height="28"
                         Padding="0"
                         Margin="2"/>
 
@@ -151,8 +151,8 @@
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
                             <Button Content="{Binding Number}"
-                                    Width="40"
-                                    Height="40"
+                                    Width="28"
+                                    Height="28"
                                     Padding="0"
                                     Margin="2"
                                     Command="{Binding DataContext.GoToPageCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
@@ -184,8 +184,8 @@
 
                 <!-- Last Page -->
                 <Button Content="{Binding TotalPages}"
-                        Width="40"
-                        Height="40"
+                        Width="28"
+                        Height="28"
                         Padding="0"
                         Margin="2"
                         Command="{Binding GoToPageCommand}"
@@ -210,8 +210,8 @@
                         Command="{Binding NextPageCommand}"
                         IsEnabled="{Binding CanGoNext}"
                         Style="{StaticResource MaterialDesignRaisedButton}"
-                        Width="40"
-                        Height="40"
+                        Width="28"
+                        Height="28"
                         Padding="0"
                         Margin="2"/>
 

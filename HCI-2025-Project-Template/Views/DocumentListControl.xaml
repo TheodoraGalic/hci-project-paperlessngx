@@ -210,101 +210,6 @@
 
         </Grid>
 
-        <!-- ===================== PAGINATION ===================== -->
-
-        <StackPanel DockPanel.Dock="Bottom"
-            Orientation="Horizontal"
-            HorizontalAlignment="Center"
-            Margin="15"
-            VerticalAlignment="Center">
-
-            <!-- Previous Button -->
-            <Button Content="«"
-                    Command="{Binding PreviousPageCommand}"
-                    IsEnabled="{Binding CanGoPrevious}"
-                    Style="{StaticResource MaterialDesignOutlinedButton}"
-                    Width="40"
-                    Height="40"
-                    Padding="0"
-                    Margin="2"/>
-
-            <!-- Page Numbers - sa Selected property u modelu -->
-            <ItemsControl ItemsSource="{Binding PageNumbersWithSelection}">
-                <ItemsControl.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <StackPanel Orientation="Horizontal"/>
-                    </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <Button Content="{Binding Number}"
-                                Width="40"
-                                Height="40"
-                                Padding="0"
-                                Margin="2"
-                                Command="{Binding DataContext.GoToPageCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                                CommandParameter="{Binding Number}">
-                            <Button.Style>
-                                <Style TargetType="Button" BasedOn="{StaticResource MaterialDesignOutlinedButton}">
-                                    <Setter Property="Background" Value="Transparent"/>
-                                    <Setter Property="Foreground" Value="{DynamicResource MaterialDesignBody}"/>
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding IsSelected}" Value="True">
-                                            <Setter Property="Background" Value="{DynamicResource PrimaryHueMidBrush}"/>
-                                            <Setter Property="Foreground" Value="{DynamicResource PrimaryHueMidForegroundBrush}"/>
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </Button.Style>
-                        </Button>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
-
-            <!-- Dots if needed -->
-            <TextBlock Text="..."
-                       VerticalAlignment="Center"
-                       Margin="5,0"
-                       FontSize="16"
-                       Visibility="{Binding ShowEndDots, Converter={StaticResource BoolToVisibilityConverter}}"/>
-
-            <!-- Last Page -->
-            <Button Content="{Binding TotalPages}"
-                    Width="40"
-                    Height="40"
-                    Padding="0"
-                    Margin="2"
-                    Command="{Binding GoToPageCommand}"
-                    CommandParameter="{Binding TotalPages}"
-                    Visibility="{Binding ShowLastPage, Converter={StaticResource BoolToVisibilityConverter}}">
-                <Button.Style>
-                    <Style TargetType="Button" BasedOn="{StaticResource MaterialDesignOutlinedButton}">
-                        <Setter Property="Background" Value="Transparent"/>
-                        <Setter Property="Foreground" Value="{DynamicResource MaterialDesignBody}"/>
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding IsLastPageSelected}" Value="True">
-                                <Setter Property="Background" Value="{DynamicResource PrimaryHueMidBrush}"/>
-                                <Setter Property="Foreground" Value="{DynamicResource PrimaryHueMidForegroundBrush}"/>
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </Button.Style>
-            </Button>
-
-            <!-- Next Button -->
-            <Button Content="»"
-                    Command="{Binding NextPageCommand}"
-                    IsEnabled="{Binding CanGoNext}"
-                    Style="{StaticResource MaterialDesignOutlinedButton}"
-                    Width="40"
-                    Height="40"
-                    Padding="0"
-                    Margin="2"/>
-
- 
-
-        </StackPanel>
-
         <!-- ===================== CONTENT ===================== -->
 
         <Grid>
@@ -366,6 +271,100 @@
                         BorderThickness="1"
                         CornerRadius="8"
                         ClipToBounds="True">
+                <DockPanel>
+                <!-- PAGINATION (inside table frame, like Tags) -->
+                <StackPanel DockPanel.Dock="Bottom"
+            Orientation="Horizontal"
+            HorizontalAlignment="Center"
+            Margin="2"
+            VerticalAlignment="Center">
+
+            <!-- Previous Button -->
+            <Button Content="«"
+                    Command="{Binding PreviousPageCommand}"
+                    IsEnabled="{Binding CanGoPrevious}"
+                    Style="{StaticResource MaterialDesignOutlinedButton}"
+                    Width="28"
+                    Height="28"
+                    Padding="0"
+                    Margin="1"/>
+
+            <!-- Page Numbers - sa Selected property u modelu -->
+            <ItemsControl ItemsSource="{Binding PageNumbersWithSelection}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Button Content="{Binding Number}"
+                                Width="28"
+                                Height="28"
+                                Padding="0"
+                                Margin="1"
+                                Command="{Binding DataContext.GoToPageCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                CommandParameter="{Binding Number}">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource MaterialDesignOutlinedButton}">
+                                    <Setter Property="Background" Value="Transparent"/>
+                                    <Setter Property="Foreground" Value="{DynamicResource MaterialDesignBody}"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                            <Setter Property="Background" Value="{DynamicResource PrimaryHueMidBrush}"/>
+                                            <Setter Property="Foreground" Value="{DynamicResource PrimaryHueMidForegroundBrush}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <!-- Dots if needed -->
+            <TextBlock Text="..."
+                       VerticalAlignment="Center"
+                       Margin="5,0"
+                       FontSize="16"
+                       Visibility="{Binding ShowEndDots, Converter={StaticResource BoolToVisibilityConverter}}"/>
+
+            <!-- Last Page -->
+            <Button Content="{Binding TotalPages}"
+                    Width="28"
+                    Height="28"
+                    Padding="0"
+                    Margin="1"
+                    Command="{Binding GoToPageCommand}"
+                    CommandParameter="{Binding TotalPages}"
+                    Visibility="{Binding ShowLastPage, Converter={StaticResource BoolToVisibilityConverter}}">
+                <Button.Style>
+                    <Style TargetType="Button" BasedOn="{StaticResource MaterialDesignOutlinedButton}">
+                        <Setter Property="Background" Value="Transparent"/>
+                        <Setter Property="Foreground" Value="{DynamicResource MaterialDesignBody}"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsLastPageSelected}" Value="True">
+                                <Setter Property="Background" Value="{DynamicResource PrimaryHueMidBrush}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource PrimaryHueMidForegroundBrush}"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+            </Button>
+
+            <!-- Next Button -->
+            <Button Content="»"
+                    Command="{Binding NextPageCommand}"
+                    IsEnabled="{Binding CanGoNext}"
+                    Style="{StaticResource MaterialDesignOutlinedButton}"
+                    Width="28"
+                    Height="28"
+                    Padding="0"
+                    Margin="1"/>
+
+ 
+
+        </StackPanel>
                 <DataGrid
                     ItemsSource="{Binding PagedDocuments}"
                     AutoGenerateColumns="False"
@@ -476,6 +475,7 @@
                     </DataGrid.Columns>
 
                 </DataGrid>
+                </DockPanel>
             </Border>
 
             </Grid>
