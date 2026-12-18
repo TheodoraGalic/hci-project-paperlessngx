@@ -70,8 +70,8 @@
                      Style="{StaticResource MaterialDesignOutlinedTextBox}"
                      Foreground="{DynamicResource MaterialDesignBody}"
                      materialDesign:TextFieldAssist.TextBoxViewMargin="0"
-                     Margin="0,15,0,0"
-                     Padding="12,14">
+                     Margin="0,8,0,0"
+                     Padding="12,5">
                 <TextBox.InputBindings>
                     <KeyBinding Key="Escape" Command="{Binding ClearSearchCommand}"/>
                 </TextBox.InputBindings>
@@ -80,8 +80,8 @@
             <!-- FILTERS -->
             <materialDesign:Card Grid.Row="2"
                                  Grid.ColumnSpan="2"
-                                 Padding="20"
-                                 Margin="0,15,0,0">
+                                 Padding="8"
+                                 Margin="0,8,0,0">
             <Grid>
 
                 <Grid.ColumnDefinitions>
@@ -96,6 +96,7 @@
                           ItemsSource="{Binding FilteredTags}"
                           SelectedItem="{Binding SelectedTag}"
                           materialDesign:HintAssist.Hint="{DynamicResource Str_List_FilterTag}"
+                          Padding="8,2"
                           Style="{StaticResource MaterialDesignOutlinedComboBox}"
                           Margin="0,0,10,0">
                     <i:Interaction.Behaviors>
@@ -135,6 +136,7 @@
                           SelectedItem="{Binding SelectedDocumentType}"
                           DisplayMemberPath="Name"
                           materialDesign:HintAssist.Hint="{DynamicResource Str_List_FilterType}"
+                          Padding="8,2"
                           Style="{StaticResource MaterialDesignOutlinedComboBox}"
                           Margin="0,0,10,0">
                     <i:Interaction.Behaviors>
@@ -161,6 +163,7 @@
                           SelectedItem="{Binding SelectedCorrespondent}"
                           DisplayMemberPath="Name"
                           materialDesign:HintAssist.Hint="{DynamicResource Str_List_FilterCorrespondent}"
+                          Padding="8,2"
                           Style="{StaticResource MaterialDesignOutlinedComboBox}"
                           Margin="0,0,10,0">
                     <i:Interaction.Behaviors>
@@ -187,7 +190,8 @@
                         Command="{Binding ClearFiltersCommand}"
                         Style="{StaticResource MaterialDesignOutlinedButton}"
                         VerticalAlignment="Center"
-                        Padding="16,8"/>
+                        Height="36"
+                        Padding="12,2"/>
             </Grid>
             </materialDesign:Card>
 
@@ -370,8 +374,14 @@
                     HorizontalGridLinesBrush="{DynamicResource MaterialDesignBodyLight}"
                     RowHeaderWidth="0"
                     Style="{StaticResource MaterialDesignDataGrid}">
+                    <DataGrid.CellStyle>
+                        <Style TargetType="DataGridCell" BasedOn="{StaticResource {x:Type DataGridCell}}">
+                            <Setter Property="Padding" Value="6,0"/>
+                        </Style>
+                    </DataGrid.CellStyle>
                     <DataGrid.RowStyle>
                         <Style TargetType="DataGridRow" BasedOn="{StaticResource {x:Type DataGridRow}}">
+                            <Setter Property="MinHeight" Value="22"/>
                             <Style.Triggers>
                                 <Trigger Property="IsSelected" Value="True">
                                     <Setter Property="Background" Value="{DynamicResource PrimaryHueMidBrush}"/>
@@ -410,8 +420,8 @@
                                             <DataTemplate>
                                                 <Border Background="{Binding Color, Converter={StaticResource HexToBrushConverter}}"
                                                         CornerRadius="12"
-                                                        Padding="10,4"
-                                                        Margin="2">
+                                                        Padding="8,1"
+                                                        Margin="1">
                                                     <TextBlock Text="{Binding Name}"
                                                                Foreground="{Binding TextColor, Converter={StaticResource HexToBrushConverter}}"
                                                                FontSize="11"
@@ -434,7 +444,7 @@
                                     <materialDesign:Chip
                             Content="{Binding TypeDisplay}"
                             HorizontalAlignment="Left"
-                            Margin="0,2"/>
+                            Margin="0"/>
 
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
@@ -449,10 +459,12 @@
                                             CommandParameter="{Binding}"
                                             Style="{StaticResource MaterialDesignIconButton}"
                                             ToolTip="{DynamicResource Str_List_ShowDetails}"
+                                            Padding="0"
+                                            Height="28"
                                             HorizontalAlignment="Center">
                                         <materialDesign:PackIcon Kind="Eye" 
-                                                                 Width="24" 
-                                                                 Height="24"
+                                                                 Width="18" 
+                                                                 Height="18"
                                                                  Foreground="{DynamicResource PrimaryHueMidBrush}"/>
                                     </Button>
                                 </DataTemplate>
