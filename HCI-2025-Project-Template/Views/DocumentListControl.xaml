@@ -188,7 +188,9 @@
                 <Button Grid.Column="3"
                         Content="{DynamicResource Str_List_ClearFilters}"
                         Command="{Binding ClearFiltersCommand}"
-                        Style="{StaticResource MaterialDesignOutlinedButton}"
+                        IsEnabled="{Binding CanClearFilters}"
+                        Style="{StaticResource MaterialDesignRaisedButton}"
+                        Foreground="{DynamicResource MaterialDesignBody}"
                         VerticalAlignment="Center"
                         Height="36"
                         Padding="12,2"/>

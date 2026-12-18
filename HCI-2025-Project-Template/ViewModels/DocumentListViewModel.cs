@@ -93,6 +93,12 @@ public class DocumentListViewModel : BaseViewModel
         }
     }
 
+    public bool CanClearFilters =>
+        SelectedTag != null
+        || SelectedDocumentType != null
+        || SelectedCorrespondent != null
+        || !string.IsNullOrWhiteSpace(SearchQuery);
+
     public Tag SelectedTag
     {
         get => _selectedTag;
@@ -101,7 +107,7 @@ public class DocumentListViewModel : BaseViewModel
             if (_selectedTag != value)
             {
                 _selectedTag = value;
-                OnPropertyChanged();
+                OnPropertyChanged(); OnPropertyChanged(nameof(CanClearFilters));
                 CurrentPage = 1;
                 _ = LoadDocumentsAsync();
             }
@@ -116,7 +122,7 @@ public class DocumentListViewModel : BaseViewModel
             if (_selectedDocumentType != value)
             {
                 _selectedDocumentType = value;
-                OnPropertyChanged();
+                OnPropertyChanged(); OnPropertyChanged(nameof(CanClearFilters));
                 CurrentPage = 1;
                 _ = LoadDocumentsAsync();
             }
@@ -145,7 +151,7 @@ public class DocumentListViewModel : BaseViewModel
             if (_selectedCorrespondent != value)
             {
                 _selectedCorrespondent = value;
-                OnPropertyChanged();
+                OnPropertyChanged(); OnPropertyChanged(nameof(CanClearFilters));
                 _ = LoadDocumentsAsync();
             }
         }
@@ -169,7 +175,7 @@ public class DocumentListViewModel : BaseViewModel
             if (_searchQuery != value)
             {
                 _searchQuery = value;
-                OnPropertyChanged();
+                OnPropertyChanged(); OnPropertyChanged(nameof(CanClearFilters));
                 OnPropertyChanged(nameof(HasSearchResults));
 
                 // Reset na prvu stranicu i pretraži
