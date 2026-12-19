@@ -29,20 +29,27 @@
             </Border>
 
             <TextBox materialDesign:HintAssist.Hint="{DynamicResource Str_Upload_TitleHint}"
+                     Style="{StaticResource MaterialDesignOutlinedTextBox}"
                      Foreground="{DynamicResource MaterialDesignBody}"
+                     materialDesign:TextFieldAssist.TextBoxViewMargin="0"
                      Text="{Binding Title, UpdateSourceTrigger=PropertyChanged}"
-                     Margin="0,20,0,0"/>
+                     Margin="0,20,0,0"
+                     Padding="12,5"/>
 
             <ComboBox materialDesign:HintAssist.Hint="{DynamicResource Str_Upload_TypeHint}"
+                      Style="{StaticResource MaterialDesignOutlinedComboBox}"
                       Foreground="{DynamicResource MaterialDesignBody}"
                       ItemsSource="{Binding DocumentTypes}"
                       SelectedItem="{Binding SelectedDocumentType}"
                       DisplayMemberPath="Name"
+                      Padding="8,2"
                       Margin="0,12,0,0"/>
 
             <DatePicker materialDesign:HintAssist.Hint="{DynamicResource Str_Upload_DateHint}"
+                        Style="{StaticResource MaterialDesignOutlinedDatePicker}"
                         Foreground="{DynamicResource MaterialDesignBody}"
                         SelectedDate="{Binding Created}"
+                        Padding="8,2"
                         Margin="0,12,0,0"/>
 
             <TextBlock Text="{Binding ErrorMessage}" Foreground="Red" TextWrapping="Wrap" Margin="0,12,0,0"/>
