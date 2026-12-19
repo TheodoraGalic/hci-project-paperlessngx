@@ -17,16 +17,6 @@
         <converter:PageNumberToBackgroundConverter x:Key="PageNumberToBackgroundConverter"/>
         <converter:PageNumberToForegroundConverter x:Key="PageNumberToForegroundConverter"/>
 
-        <!-- Obrnuti converter -->
-        <Style x:Key="InverseVisibility" TargetType="UIElement">
-            <Setter Property="Visibility" Value="Visible"/>
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding IsCardView}" Value="True">
-                    <Setter Property="Visibility" Value="Collapsed"/>
-                </DataTrigger>
-            </Style.Triggers>
-        </Style>
-
     </UserControl.Resources>
 
     <DockPanel Background="{DynamicResource MaterialDesignPaper}">
@@ -218,55 +208,6 @@
 
         <Grid>
 
-            <!-- ================= CARD VIEW ================= -->
-            <!-- ====================================================================
-            <ScrollViewer x:Name="Scroller">
-
-                <ItemsControl ItemsSource="{Binding PagedDocuments}">
-
-                    <ItemsControl.ItemsPanel>
-                        <ItemsPanelTemplate>
-                            <WrapPanel/>
-                        </ItemsPanelTemplate>
-                    </ItemsControl.ItemsPanel>
-
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate>
-
-                            <materialDesign:Card
-                    Margin="10"
-                    Padding="16"
-                    Width="{Binding ElementName=Scroller,
-                                    Path=ActualWidth,
-                                    Converter={StaticResource CardWidthConverter}}">
-
-                                <StackPanel>
-
-                                    <TextBlock Text="{Binding Name}"
-                                   FontSize="18"
-                                   FontWeight="Bold"/>
-
-                                    <TextBlock Text="{Binding Date,
-                            StringFormat={}{0:dd.MM.yyyy}}"/>
-
-                                    <TextBlock Text="{Binding Tags}"/>
-
-                                    <materialDesign:Chip
-                            Content="{Binding Type}"
-                            Margin="0,8,0,0"/>
-
-                                </StackPanel>
-
-                            </materialDesign:Card>
-
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-
-                </ItemsControl>
-
-            </ScrollViewer>
-            ==================================================================== -->
-
             <!-- ================= TABLE VIEW ================= -->
 
             <Grid Margin="15">
@@ -369,6 +310,17 @@
  
 
         </StackPanel>
+                <Grid>
+                    <Grid.Style>
+                        <Style TargetType="Grid">
+                            <Setter Property="Visibility" Value="Visible"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsCardView}" Value="True">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Grid.Style>
                 <DataGrid
                     ItemsSource="{Binding PagedDocuments}"
                     AutoGenerateColumns="False"
@@ -479,6 +431,85 @@
                     </DataGrid.Columns>
 
                 </DataGrid>
+                </Grid>
+
+                <!-- ================= CARD VIEW ================= -->
+                <ScrollViewer VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled"
+                              Padding="8"
+                              Visibility="{Binding IsCardView, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <ItemsControl ItemsSource="{Binding PagedDocuments}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <materialDesign:Card Width="260"
+                                                     Margin="8"
+                                                     Padding="14"
+                                                     UniformCornerRadius="8">
+                                    <DockPanel>
+                                        <Button DockPanel.Dock="Bottom"
+                                                Command="{Binding DataContext.ViewDocumentCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                CommandParameter="{Binding}"
+                                                Style="{StaticResource MaterialDesignIconButton}"
+                                                ToolTip="{DynamicResource Str_List_ShowDetails}"
+                                                HorizontalAlignment="Right"
+                                                Padding="0"
+                                                Height="28"
+                                                Margin="0,8,0,0">
+                                            <materialDesign:PackIcon Kind="Eye"
+                                                                     Width="18"
+                                                                     Height="18"
+                                                                     Foreground="{DynamicResource PrimaryHueMidBrush}"/>
+                                        </Button>
+
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Name}"
+                                                       FontSize="16"
+                                                       FontWeight="Bold"
+                                                       TextWrapping="Wrap"
+                                                       MaxHeight="48"
+                                                       TextTrimming="CharacterEllipsis"/>
+
+                                            <TextBlock Text="{Binding Date, StringFormat={}{0:dd.MM.yyyy}}"
+                                                       FontSize="12"
+                                                       Opacity="0.7"
+                                                       Margin="0,4,0,8"/>
+
+                                            <ItemsControl ItemsSource="{Binding TagObjects}">
+                                                <ItemsControl.ItemsPanel>
+                                                    <ItemsPanelTemplate>
+                                                        <WrapPanel/>
+                                                    </ItemsPanelTemplate>
+                                                </ItemsControl.ItemsPanel>
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <Border Background="{Binding Color, Converter={StaticResource HexToBrushConverter}}"
+                                                                CornerRadius="12"
+                                                                Padding="8,1"
+                                                                Margin="1">
+                                                            <TextBlock Text="{Binding Name}"
+                                                                       Foreground="{Binding TextColor, Converter={StaticResource HexToBrushConverter}}"
+                                                                       FontSize="11"
+                                                                       FontWeight="Medium"/>
+                                                        </Border>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+
+                                            <materialDesign:Chip Content="{Binding TypeDisplay}"
+                                                                 HorizontalAlignment="Left"
+                                                                 Margin="0,8,0,0"/>
+                                        </StackPanel>
+                                    </DockPanel>
+                                </materialDesign:Card>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
                 </DockPanel>
             </Border>
 
