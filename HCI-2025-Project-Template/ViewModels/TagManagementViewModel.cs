@@ -438,11 +438,9 @@ public class TagManagementViewModel : INotifyPropertyChanged
                     Tags.Remove(tag);
                     Console.WriteLine($"✓ Tag '{tag.Name}' uspješno obrisan");
 
-                    MessageBox.Show(
-                        string.Format(LocalizationService.Get("Str_Tags_Deleted"), tag.Name),
-                        LocalizationService.Get("Str_Common_Success"),
-                        MessageBoxButton.OK,
-                        MessageBoxImage.Information);
+                    // Obavještenje u dnu prozora umjesto iskačućeg prozora
+                    NotificationService.Show(
+                        string.Format(LocalizationService.Get("Str_Tags_Deleted"), tag.Name));
                 }
             }
         }
