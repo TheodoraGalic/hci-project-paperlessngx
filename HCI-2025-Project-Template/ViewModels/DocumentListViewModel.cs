@@ -24,11 +24,14 @@ public class DocumentListViewModel : BaseViewModel
     public ICommand ToggleViewCommand { get; }
 
     private int _currentPage = 1;
-    private int _pageSize = 10;
+    private const int TablePageSize = 10;
+    private const int CardPageSize = 20; // kartice stane više na ekran
     private int _totalPages;
     private int _totalDocuments;
 
     private bool _isCardView = true;
+
+    private int PageSize => _isCardView ? CardPageSize : TablePageSize;
     private bool _isLoading;
     private string _searchQuery = string.Empty;
     private string _searchInput = string.Empty;
@@ -435,7 +438,19 @@ public class DocumentListViewModel : BaseViewModel
     public bool IsCardView
     {
         get => _isCardView;
-        set { _isCardView = value; OnPropertyChanged(); }
+        set
+        {
+            if (_isCardView == value)
+                return;
+
+            _isCardView = value;
+            OnPropertyChanged();
+
+            // Broj dokumenata po stranici zavisi od prikaza, pa se lista učitava ponovo od prve stranice
+            _currentPage = 1;
+            OnPropertyChanged(nameof(CurrentPage));
+            _ = LoadDocumentsAsync();
+        }
     }
 
     public bool IsLoading
@@ -452,7 +467,7 @@ public class DocumentListViewModel : BaseViewModel
 
             var docs = await _documentListService.GetPagedDocumentsAsync(
                 CurrentPage,
-                _pageSize,
+                PageSize,
                 SearchQuery,
                 TagFilterId,
                 DocumentTypeFilterId,
