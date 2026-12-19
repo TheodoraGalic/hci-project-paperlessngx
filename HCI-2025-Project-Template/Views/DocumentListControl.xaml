@@ -109,17 +109,6 @@
                             </Border>
                         </DataTemplate>
                     </ComboBox.ItemTemplate>
-                    <ComboBox.ItemContainerStyle>
-                        <Style TargetType="ComboBoxItem">
-                            <Setter Property="Padding" Value="8,4"/>
-                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
-                            <Style.Triggers>
-                                <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter Property="Background" Value="{DynamicResource MaterialDesignDivider}"/>
-                                </Trigger>
-                            </Style.Triggers>
-                        </Style>
-                    </ComboBox.ItemContainerStyle>
                 </ComboBox>
 
                 <!-- TYPE FILTER -->
@@ -137,17 +126,6 @@
                             SearchPropertyPath="TypeFilterText"
                             Placeholder="{DynamicResource Str_List_FilterTypePlaceholder}"/>
                     </i:Interaction.Behaviors>
-                    <ComboBox.ItemContainerStyle>
-                        <Style TargetType="ComboBoxItem">
-                            <Setter Property="Padding" Value="8,4"/>
-                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
-                            <Style.Triggers>
-                                <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter Property="Background" Value="{DynamicResource MaterialDesignDivider}"/>
-                                </Trigger>
-                            </Style.Triggers>
-                        </Style>
-                    </ComboBox.ItemContainerStyle>
                 </ComboBox>
 
                 <!-- CORRESPONDENT FILTER -->
@@ -165,17 +143,6 @@
                             SearchPropertyPath="CorrespondentFilterText"
                             Placeholder="{DynamicResource Str_List_FilterCorrespondentPlaceholder}"/>
                     </i:Interaction.Behaviors>
-                    <ComboBox.ItemContainerStyle>
-                        <Style TargetType="ComboBoxItem">
-                            <Setter Property="Padding" Value="8,4"/>
-                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
-                            <Style.Triggers>
-                                <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter Property="Background" Value="{DynamicResource MaterialDesignDivider}"/>
-                                </Trigger>
-                            </Style.Triggers>
-                        </Style>
-                    </ComboBox.ItemContainerStyle>
                 </ComboBox>
 
                 <!-- Clear Filters Button -->
