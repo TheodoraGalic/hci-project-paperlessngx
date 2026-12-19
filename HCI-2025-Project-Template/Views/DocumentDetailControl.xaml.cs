@@ -54,9 +54,11 @@ namespace HCI_2025_Project_Template.Views
 
             viewModel.IsLoadingPreview = true;
             PdfHost.Visibility = Visibility.Collapsed;
+            TxtViewer.Visibility = Visibility.Collapsed;
             PreviewErrorPanel.Visibility = Visibility.Collapsed;
 
             var success = false;
+            var isText = false;
 
             try
             {
@@ -75,10 +77,20 @@ namespace HCI_2025_Project_Template.Views
                     return;
                 }
 
-                var pdfBytes = await response.Content.ReadAsByteArrayAsync();
+                var fileBytes = await response.Content.ReadAsByteArrayAsync();
+
+                if (IsTextDocument(viewModel))
+                {
+                    // .txt dokument prikazujemo kao tekst, bez PDF prikaza
+                    TxtViewer.Text = System.Text.Encoding.UTF8.GetString(fileBytes);
+                    TxtViewer.Visibility = Visibility.Visible;
+                    isText = true;
+                    success = true;
+                    return;
+                }
 
                 // Stream mora ostati otvoren dok se dokument prikazuje
-                var document = PdfDocument.Load(new MemoryStream(pdfBytes));
+                var document = PdfDocument.Load(new MemoryStream(fileBytes));
                 _pdfViewer.Document?.Dispose();
                 _pdfViewer.Document = document;
                 success = true;
@@ -101,16 +113,20 @@ namespace HCI_2025_Project_Template.Views
             finally
             {
                 viewModel.IsLoadingPreview = false;
-                if (success)
+                if (success && !isText)
                     PdfHost.Visibility = Visibility.Visible;
             }
         }
+
+        private static bool IsTextDocument(DocumentDetailViewModel viewModel) =>
+            viewModel.Document?.OriginalFileName?.EndsWith(".txt", StringComparison.OrdinalIgnoreCase) == true;
 
         private void ShowError(string message)
         {
             PreviewErrorText.Text = message;
             PreviewErrorPanel.Visibility = Visibility.Visible;
             PdfHost.Visibility = Visibility.Collapsed;
+            TxtViewer.Visibility = Visibility.Collapsed;
         }
     }
 }

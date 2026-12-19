@@ -208,6 +208,20 @@
                     <!-- PDF Viewer -->
                     <WindowsFormsHost x:Name="PdfHost" Visibility="Collapsed"/>
 
+                    <!-- Tekstualni dokument (.txt) -->
+                    <TextBox x:Name="TxtViewer"
+                             Visibility="Collapsed"
+                             IsReadOnly="True"
+                             TextWrapping="Wrap"
+                             AcceptsReturn="True"
+                             VerticalScrollBarVisibility="Auto"
+                             FontFamily="Consolas"
+                             FontSize="13"
+                             BorderThickness="0"
+                             Padding="16"
+                             Background="Transparent"
+                             Foreground="{DynamicResource MaterialDesignBody}"/>
+
                     <!-- Greška pri učitavanju PDF-a -->
                     <StackPanel x:Name="PreviewErrorPanel"
                                 Visibility="Collapsed"
