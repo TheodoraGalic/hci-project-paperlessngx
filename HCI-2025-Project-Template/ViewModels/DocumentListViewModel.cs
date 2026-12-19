@@ -428,10 +428,12 @@ public class DocumentListViewModel : BaseViewModel
     public ObservableCollection<int> PageNumbers { get; } = new ObservableCollection<int>();
     public ObservableCollection<PageNumberItem> PageNumbersWithSelection { get; } = new ObservableCollection<PageNumberItem>();
 
-    public bool ShowEndDots => TotalPages > 5 && CurrentPage < TotalPages - 2;
+    public bool ShowEndDots => TotalPages > 5 && !IsEndRegion;
 
-    // Dugme poslednje stranice nije potrebno kad je ona trenutna (tada je u listi brojeva)
-    public bool ShowLastPage => TotalPages > 5 && CurrentPage != TotalPages;
+    // Na kraju (zadnjih 5 stranica) je zadnja stranica u listi brojeva, pa dugme i tačke nisu potrebni
+    private bool IsEndRegion => TotalPages > 5 && CurrentPage > 3 && CurrentPage >= TotalPages - 3;
+
+    public bool ShowLastPage => TotalPages > 5 && !IsEndRegion;
 
     public bool IsLastPageSelected => CurrentPage == TotalPages;
 
@@ -630,55 +632,33 @@ public class DocumentListViewModel : BaseViewModel
         PageNumbers.Clear();
         PageNumbersWithSelection.Clear();
 
-        if (TotalPages > 5 && CurrentPage == TotalPages)
-        {
-            // Na poslednjoj stranici: 1 … pa poslednjih 5 stranica
-            int first = TotalPages - 4;
-            int start = 1;
-            if (first > 2)
-            {
-                AddPageNumber(1);
-                AddEllipsis();
-                start = first;
-            }
-
-            for (int i = start; i <= TotalPages; i++)
-                AddPageNumber(i);
-        }
-        else if (TotalPages <= 5)
+        if (TotalPages <= 5)
         {
             // Prikaži sve stranice ako ih ima 5 ili manje
             for (int i = 1; i <= TotalPages; i++)
-            {
-                PageNumbers.Add(i);
-                PageNumbersWithSelection.Add(new PageNumberItem
-                {
-                    Number = i,
-                    IsSelected = i == CurrentPage
-                });
-            }
+                AddPageNumber(i);
+        }
+        else if (CurrentPage <= 3)
+        {
+            // Na početku: 1 2 3 4 5 … zadnja
+            for (int i = 1; i <= 5; i++)
+                AddPageNumber(i);
+        }
+        else if (IsEndRegion)
+        {
+            // Na kraju: 1 … zadnjih 5 stranica
+            AddPageNumber(1);
+            AddEllipsis();
+            for (int i = TotalPages - 4; i <= TotalPages; i++)
+                AddPageNumber(i);
         }
         else
         {
-            // Prikaži prvih 5 stranica ili trenutnu + 2 sa svake strane
-            int start = Math.Max(1, CurrentPage - 2);
-            int end = Math.Min(start + 4, TotalPages - 1);
-
-            // Ako smo blizu kraja, prilagodi početak
-            if (end == TotalPages - 1)
-            {
-                start = Math.Max(1, end - 4);
-            }
-
-            for (int i = start; i <= end; i++)
-            {
-                PageNumbers.Add(i);
-                PageNumbersWithSelection.Add(new PageNumberItem
-                {
-                    Number = i,
-                    IsSelected = i == CurrentPage
-                });
-            }
+            // U sredini: 1 … trenutna sa susjedima … zadnja
+            AddPageNumber(1);
+            AddEllipsis();
+            for (int i = CurrentPage - 1; i <= CurrentPage + 1; i++)
+                AddPageNumber(i);
         }
 
         OnPropertyChanged(nameof(ShowEndDots));
