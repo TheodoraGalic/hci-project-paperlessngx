@@ -54,7 +54,11 @@
                              Style="{StaticResource MaterialDesignOutlinedTextBox}"
                              Foreground="{DynamicResource MaterialDesignBody}"
                              Margin="0,0,10,0"
-                             Padding="12,5"/>
+                             Padding="12,5">
+                    <TextBox.InputBindings>
+                        <KeyBinding Key="Enter" Command="{Binding AddTagCommand}"/>
+                    </TextBox.InputBindings>
+                </TextBox>
 
                     <!-- Color Picker -->
                     <ComboBox Grid.Column="1"
