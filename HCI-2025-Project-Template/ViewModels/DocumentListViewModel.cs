@@ -63,6 +63,15 @@ public class DocumentListViewModel : BaseViewModel
     public ObservableCollection<Tag> AvailableTags { get; } = new ObservableCollection<Tag>();
     public ObservableCollection<DocumentType> AvailableDocumentTypes { get; } = new ObservableCollection<DocumentType>();
     public ObservableCollection<Tag> FilteredTags { get; } = new ObservableCollection<Tag>();
+
+    // Opcije "Prikaži sve" (Id = 0) na vrhu svake liste filtera; znače bez filtera
+    private readonly Tag _showAllTags = new Tag { Id = 0, TextColor = "#FFFFFF" };
+    private readonly DocumentType _showAllTypes = new DocumentType { Id = 0 };
+    private readonly Correspondent _showAllCorrespondents = new Correspondent { Id = 0 };
+
+    public int? TagFilterId => SelectedTag is { Id: > 0 } t ? t.Id : (int?)null;
+    public int? DocumentTypeFilterId => SelectedDocumentType is { Id: > 0 } d ? d.Id : (int?)null;
+    public int? CorrespondentFilterId => SelectedCorrespondent is { Id: > 0 } c ? c.Id : (int?)null;
     public ObservableCollection<DocumentType> FilteredDocumentTypes { get; } = new ObservableCollection<DocumentType>();
     public ObservableCollection<Correspondent> AvailableCorrespondents { get; } = new ObservableCollection<Correspondent>();
     public ObservableCollection<Correspondent> FilteredCorrespondents { get; } = new ObservableCollection<Correspondent>();
@@ -96,9 +105,9 @@ public class DocumentListViewModel : BaseViewModel
     }
 
     public bool CanClearFilters =>
-        SelectedTag != null
-        || SelectedDocumentType != null
-        || SelectedCorrespondent != null
+        TagFilterId != null
+        || DocumentTypeFilterId != null
+        || CorrespondentFilterId != null
         || !string.IsNullOrWhiteSpace(SearchQuery);
 
     public Tag SelectedTag
@@ -260,6 +269,14 @@ public class DocumentListViewModel : BaseViewModel
             return Task.CompletedTask;
         });
 
+        // Osvježi "Prikaži sve" kad se promijeni jezik
+        LocalizationService.LanguageChanged += (_, _) =>
+        {
+            FilterTags();
+            FilterDocumentTypes();
+            FilterCorrespondents();
+        };
+
         _ = InitializeAsync();
     }
 
@@ -402,9 +419,9 @@ public class DocumentListViewModel : BaseViewModel
                 CurrentPage,
                 _pageSize,
                 SearchQuery,
-                SelectedTag?.Id,
-                SelectedDocumentType?.Id,
-                SelectedCorrespondent?.Id);
+                TagFilterId,
+                DocumentTypeFilterId,
+                CorrespondentFilterId);
 
             PagedDocuments.Clear();
 
@@ -601,6 +618,8 @@ public class DocumentListViewModel : BaseViewModel
     private void FilterTags()
     {
         FilteredTags.Clear();
+        _showAllTags.Name = LocalizationService.Get("Str_List_ShowAll");
+        FilteredTags.Add(_showAllTags);
 
         if (string.IsNullOrWhiteSpace(TagFilterText))
         {
@@ -627,6 +646,8 @@ public class DocumentListViewModel : BaseViewModel
     private void FilterCorrespondents()
     {
         FilteredCorrespondents.Clear();
+        _showAllCorrespondents.Name = LocalizationService.Get("Str_List_ShowAll");
+        FilteredCorrespondents.Add(_showAllCorrespondents);
 
         var source = string.IsNullOrWhiteSpace(CorrespondentFilterText)
             ? AvailableCorrespondents
@@ -642,6 +663,8 @@ public class DocumentListViewModel : BaseViewModel
     private void FilterDocumentTypes()
     {
         FilteredDocumentTypes.Clear();
+        _showAllTypes.Name = LocalizationService.Get("Str_List_ShowAll");
+        FilteredDocumentTypes.Add(_showAllTypes);
 
         if (string.IsNullOrWhiteSpace(TypeFilterText))
         {

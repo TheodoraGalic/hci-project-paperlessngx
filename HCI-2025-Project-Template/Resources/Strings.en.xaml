@@ -29,6 +29,7 @@
     <sys:String x:Key="Str_List_FilterTypePlaceholder">Filter document types</sys:String>
     <sys:String x:Key="Str_List_FilterCorrespondent">Filter by correspondent</sys:String>
     <sys:String x:Key="Str_List_FilterCorrespondentPlaceholder">Filter correspondents...</sys:String>
+    <sys:String x:Key="Str_List_ShowAll">Show all</sys:String>
     <sys:String x:Key="Str_List_ClearFilters">Clear filters</sys:String>
     <sys:String x:Key="Str_List_TotalDocuments">Total documents: </sys:String>
     <sys:String x:Key="Str_List_ShowDetails">Show details</sys:String>
