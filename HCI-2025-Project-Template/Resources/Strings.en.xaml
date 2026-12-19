@@ -22,7 +22,10 @@
     <sys:String x:Key="Str_Common_Color">Color</sys:String>
     <sys:String x:Key="Str_Common_Save">Save</sys:String>
     <sys:String x:Key="Str_List_CardView">Card view</sys:String>
-    <sys:String x:Key="Str_List_SearchHint">Search documents...</sys:String>
+    <sys:String x:Key="Str_List_SearchHint">Search documents</sys:String>
+    <sys:String x:Key="Str_List_SearchScopeTitle">Title</sys:String>
+    <sys:String x:Key="Str_List_SearchScopeContent">Content</sys:String>
+    <sys:String x:Key="Str_List_SearchScopeBoth">Title and content</sys:String>
     <sys:String x:Key="Str_List_FilterTag">Filter by tag</sys:String>
     <sys:String x:Key="Str_List_FilterTagPlaceholder">Filter tags...</sys:String>
     <sys:String x:Key="Str_List_FilterType">Filter by type</sys:String>

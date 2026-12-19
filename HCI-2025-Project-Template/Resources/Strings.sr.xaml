@@ -22,7 +22,10 @@
     <sys:String x:Key="Str_Common_Color">Boja</sys:String>
     <sys:String x:Key="Str_Common_Save">Sačuvaj</sys:String>
     <sys:String x:Key="Str_List_CardView">Kartični prikaz</sys:String>
-    <sys:String x:Key="Str_List_SearchHint">Pretraži dokumente...</sys:String>
+    <sys:String x:Key="Str_List_SearchHint">Pretraži dokumente</sys:String>
+    <sys:String x:Key="Str_List_SearchScopeTitle">Naslov</sys:String>
+    <sys:String x:Key="Str_List_SearchScopeContent">Sadržaj</sys:String>
+    <sys:String x:Key="Str_List_SearchScopeBoth">Naslov i sadržaj</sys:String>
     <sys:String x:Key="Str_List_FilterTag">Filter po tagu</sys:String>
     <sys:String x:Key="Str_List_FilterTagPlaceholder">Filter tagove...</sys:String>
     <sys:String x:Key="Str_List_FilterType">Filter po tipu</sys:String>

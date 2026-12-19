@@ -51,22 +51,38 @@
                           Style="{StaticResource MaterialDesignSwitchToggleButton}"
                           VerticalAlignment="Center"/>
 
+            <!-- SEARCH SCOPE + SEARCH BOX -->
+            <Grid Grid.Row="1" Grid.ColumnSpan="2" Margin="0,8,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <ComboBox Grid.Column="0"
+                          ItemsSource="{Binding SearchScopes}"
+                          SelectedItem="{Binding SelectedSearchScope}"
+                          DisplayMemberPath="Name"
+                          Style="{StaticResource MaterialDesignOutlinedComboBox}"
+                          Foreground="{DynamicResource MaterialDesignBody}"
+                          Padding="8,2"
+                          Margin="0,0,10,0"/>
+
             <!-- SEARCH BOX -->
-            <TextBox Grid.Row="1" 
-                     Grid.ColumnSpan="2"
-                     Text="{Binding SearchInput, UpdateSourceTrigger=PropertyChanged}"
-                     materialDesign:HintAssist.Hint="{DynamicResource Str_List_SearchHint}"
-                     materialDesign:TextFieldAssist.HasClearButton="True"
-                     Style="{StaticResource MaterialDesignOutlinedTextBox}"
-                     Foreground="{DynamicResource MaterialDesignBody}"
-                     materialDesign:TextFieldAssist.TextBoxViewMargin="0"
-                     Margin="0,8,0,0"
-                     Padding="12,5">
-                <TextBox.InputBindings>
-                    <KeyBinding Key="Enter" Command="{Binding ApplySearchCommand}"/>
-                    <KeyBinding Key="Escape" Command="{Binding ClearSearchCommand}"/>
-                </TextBox.InputBindings>
-            </TextBox>
+                    <TextBox Grid.Column="1"
+                         Text="{Binding SearchInput, UpdateSourceTrigger=PropertyChanged}"
+                         materialDesign:HintAssist.Hint="{DynamicResource Str_List_SearchHint}"
+                         materialDesign:TextFieldAssist.HasClearButton="True"
+                         Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                         Foreground="{DynamicResource MaterialDesignBody}"
+                         materialDesign:TextFieldAssist.TextBoxViewMargin="0"
+                         Margin="0"
+                         Padding="12,5">
+                    <TextBox.InputBindings>
+                        <KeyBinding Key="Enter" Command="{Binding ApplySearchCommand}"/>
+                        <KeyBinding Key="Escape" Command="{Binding ClearSearchCommand}"/>
+                    </TextBox.InputBindings>
+                </TextBox>
+            </Grid>
 
             <!-- FILTERS -->
             <materialDesign:Card Grid.Row="2"

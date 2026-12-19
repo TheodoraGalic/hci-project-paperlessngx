@@ -7,6 +7,13 @@ using HCI_2025_Project_Template.Services;
 
 namespace HCI_2025_Project_Template.ViewModels;
 
+// Stavka u listi za izbor mjesta pretrage (naziv se mijenja sa jezikom)
+public class SearchScopeOption
+{
+    public DocumentSearchScope Scope { get; init; }
+    public string Name { get; init; }
+}
+
 public class DocumentListViewModel : BaseViewModel
 {
     private readonly HttpClient _httpClient = new HttpClient();
@@ -244,6 +251,49 @@ public class DocumentListViewModel : BaseViewModel
             return Task.CompletedTask;
         });
 
+    public ObservableCollection<SearchScopeOption> SearchScopes { get; } = new ObservableCollection<SearchScopeOption>();
+
+    private SearchScopeOption _selectedSearchScope;
+
+    public SearchScopeOption SelectedSearchScope
+    {
+        get => _selectedSearchScope;
+        set
+        {
+            if (value == null || _selectedSearchScope?.Scope == value.Scope)
+            {
+                _selectedSearchScope = value;
+                OnPropertyChanged();
+                return;
+            }
+
+            _selectedSearchScope = value;
+            OnPropertyChanged();
+
+            // Promjena mjesta pretrage odmah ponavlja pretragu ako nešto stoji u polju
+            if (!string.IsNullOrWhiteSpace(SearchQuery))
+            {
+                CurrentPage = 1;
+                _ = LoadDocumentsAsync();
+            }
+        }
+    }
+
+    private DocumentSearchScope CurrentSearchScope => _selectedSearchScope?.Scope ?? DocumentSearchScope.Title;
+
+    private void RebuildSearchScopes()
+    {
+        var current = CurrentSearchScope;
+
+        SearchScopes.Clear();
+        SearchScopes.Add(new SearchScopeOption { Scope = DocumentSearchScope.Title, Name = LocalizationService.Get("Str_List_SearchScopeTitle") });
+        SearchScopes.Add(new SearchScopeOption { Scope = DocumentSearchScope.Content, Name = LocalizationService.Get("Str_List_SearchScopeContent") });
+        SearchScopes.Add(new SearchScopeOption { Scope = DocumentSearchScope.TitleAndContent, Name = LocalizationService.Get("Str_List_SearchScopeBoth") });
+
+        _selectedSearchScope = SearchScopes.First(o => o.Scope == current);
+        OnPropertyChanged(nameof(SelectedSearchScope));
+    }
+
     public string SearchQuery
     {
         get => _searchQuery;
@@ -312,7 +362,9 @@ public class DocumentListViewModel : BaseViewModel
             FilterTags();
             FilterDocumentTypes();
             FilterCorrespondents();
+            RebuildSearchScopes();
         };
+        RebuildSearchScopes();
 
         _ = InitializeAsync();
     }
@@ -474,7 +526,8 @@ public class DocumentListViewModel : BaseViewModel
                 SearchQuery,
                 TagFilterId,
                 DocumentTypeFilterId,
-                CorrespondentFilterId);
+                CorrespondentFilterId,
+                CurrentSearchScope);
 
             PagedDocuments.Clear();
 

@@ -4,6 +4,14 @@ using HCI_2025_Project_Template.Models;
 
 namespace HCI_2025_Project_Template.Services;
 
+// Gdje se traži tekst: u naslovu, u sadržaju ili u oba
+public enum DocumentSearchScope
+{
+    Title,
+    Content,
+    TitleAndContent
+}
+
 public class DocumentListService
 {
     private readonly HttpClient _httpClient;
@@ -60,7 +68,8 @@ public class DocumentListService
         string searchQuery = null,
         int? tagId = null,
         int? documentTypeId = null,
-        int? correspondentId = null)
+        int? correspondentId = null,
+        DocumentSearchScope searchScope = DocumentSearchScope.Title)
     {
         try
         {
@@ -70,7 +79,13 @@ public class DocumentListService
             // Dodaj search parametar ako postoji
             if (!string.IsNullOrWhiteSpace(searchQuery))
             {
-                url += $"&title__icontains={Uri.EscapeDataString(searchQuery)}";
+                string encoded = Uri.EscapeDataString(searchQuery);
+                url += searchScope switch
+                {
+                    DocumentSearchScope.Content => $"&content__icontains={encoded}",
+                    DocumentSearchScope.TitleAndContent => $"&title_content={encoded}",
+                    _ => $"&title__icontains={encoded}"
+                };
                 Console.WriteLine($"Search query: {searchQuery}");
             }
 
