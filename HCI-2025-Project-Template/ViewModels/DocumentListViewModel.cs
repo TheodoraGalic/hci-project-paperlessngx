@@ -51,6 +51,32 @@ public class DocumentListViewModel : BaseViewModel
         }
     }
 
+    // Otvara detalje dokumenta po ID-ju (npr. posle uploada). Vraća false ako dokument nije pronađen.
+    public async Task<bool> OpenDocumentByIdAsync(int documentId)
+    {
+        var doc = await _documentListService.GetDocumentByIdAsync(documentId);
+        if (doc == null)
+            return false;
+
+        if (doc.IdDocumentType.HasValue)
+        {
+            var docType = await _documentTypesService.GetDocumentTypeByIdAsync(doc.IdDocumentType.Value);
+            if (docType != null)
+                doc.DocumentTypeName = docType.Name;
+        }
+
+        foreach (var tagId in doc.TagIds)
+        {
+            var tag = _tagService.GetTagFromCache(tagId);
+            if (tag != null)
+                doc.TagObjects.Add(tag);
+        }
+
+        // Setter poziva OnDocumentSelected, pa MainWindow prikazuje detalje
+        SelectedDocument = doc;
+        return true;
+    }
+
     public event Action<Document> OnDocumentSelected;
 
     // Filter properties

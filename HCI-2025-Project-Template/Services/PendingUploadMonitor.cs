@@ -13,12 +13,14 @@ public class PendingUploadMonitor
     private readonly DocumentUploadService _uploadService;
     private readonly PendingUploadStore _store = new PendingUploadStore();
     private readonly Action<int?> _showDocument;
+    private readonly Action _refreshDocuments;
     private readonly HashSet<string> _watching = new HashSet<string>();
 
-    public PendingUploadMonitor(DocumentUploadService uploadService, Action<int?> showDocument)
+    public PendingUploadMonitor(DocumentUploadService uploadService, Action<int?> showDocument, Action refreshDocuments)
     {
         _uploadService = uploadService;
         _showDocument = showDocument;
+        _refreshDocuments = refreshDocuments;
     }
 
     // Poziva se pri pokretanju aplikacije: nastavlja praćenje dokumenata koji su ostali u obradi.
@@ -59,9 +61,10 @@ public class PendingUploadMonitor
                 remaining = TimeSpan.FromSeconds(1);
 
             using var timeout = new CancellationTokenSource(remaining);
-            var documentId = await _uploadService.WaitForProcessingAsync(item.TaskId, timeout.Token);
+            var documentId = await _uploadService.WaitForProcessingAsync(item.TaskId, item.Title, item.SentAt, timeout.Token);
 
             _store.Remove(item.TaskId);
+            _refreshDocuments(); // novi dokument mora biti prvi na listi
             NotificationService.ShowWithAction(
                 string.Format(LocalizationService.Get("Str_Upload_NotifyProcessed"), item.Title),
                 LocalizationService.Get("Str_Upload_Show"),

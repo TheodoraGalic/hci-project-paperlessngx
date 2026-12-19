@@ -39,6 +39,21 @@ public class DocumentListService
         return data?.Results ?? new List<Document>();
     }
 
+    // Vraća jedan dokument po ID-ju (koristi se za otvaranje detalja posle uploada)
+    public async Task<Document?> GetDocumentByIdAsync(int documentId)
+    {
+        var response = await _httpClient.GetAsync($"{BaseUrl}{documentId}/");
+
+        if (!response.IsSuccessStatusCode)
+            return null;
+
+        var json = await response.Content.ReadAsStringAsync();
+
+        return JsonSerializer.Deserialize<Document>(
+            json,
+            new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+    }
+
     public async Task<PageResult<Document>> GetPagedDocumentsAsync(
         int page,
         int pageSize,

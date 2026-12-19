@@ -11,6 +11,8 @@ public class DocumentUploadService
     private readonly HttpClient _httpClient = new HttpClient();
     private const string UploadUrl = ApiConfig.BaseUrl + "api/documents/post_document/";
     private const string TasksUrl = ApiConfig.BaseUrl + "api/tasks/";
+    private const string DocumentsUrl = ApiConfig.BaseUrl + "api/documents/";
+    private const int MaxFailedTaskChecks = 3;
 
     public DocumentUploadService()
     {
@@ -48,9 +50,12 @@ public class DocumentUploadService
         return body.Trim().Trim('"');
     }
 
-    // Provjerava zadatak obrade dok se ne završi. Prekida se kad istekne cancellationToken.
-    public async Task<int?> WaitForProcessingAsync(string taskId, CancellationToken cancellationToken = default)
+    // Provjerava zadatak obrade dok se ne završi. Ako zadatak nije dostupan, traži dokument po naslovu.
+    public async Task<int?> WaitForProcessingAsync(string taskId, string title, DateTime sentAt,
+                                                   CancellationToken cancellationToken = default)
     {
+        int failedChecks = 0;
+
         while (true)
         {
             await Task.Delay(TimeSpan.FromSeconds(2), cancellationToken);
@@ -62,7 +67,16 @@ public class DocumentUploadService
                     $"{TasksUrl}?task_id={Uri.EscapeDataString(taskId)}", cancellationToken);
 
                 if (!response.IsSuccessStatusCode)
+                {
+                    failedChecks++;
+                    if (failedChecks >= MaxFailedTaskChecks)
+                    {
+                        var byTitle = await FindNewDocumentIdAsync(title, sentAt, cancellationToken);
+                        if (byTitle.HasValue)
+                            return byTitle;
+                    }
                     continue;
+                }
 
                 body = await response.Content.ReadAsStringAsync(cancellationToken);
             }
@@ -88,6 +102,38 @@ public class DocumentUploadService
                     : LocalizationService.Get("Str_Upload_UnknownError");
                 throw new Exception(string.Format(LocalizationService.Get("Str_Upload_ProcessFailed"), reason));
             }
+        }
+    }
+
+    // Traži najnoviji dokument sa tim naslovom koji je dodat posle slanja.
+    private async Task<int?> FindNewDocumentIdAsync(string title, DateTime sentAt, CancellationToken cancellationToken)
+    {
+        try
+        {
+            var response = await _httpClient.GetAsync(
+                $"{DocumentsUrl}?title__iexact={Uri.EscapeDataString(title)}&ordering=-added&page_size=1",
+                cancellationToken);
+
+            if (!response.IsSuccessStatusCode)
+                return null;
+
+            var body = await response.Content.ReadAsStringAsync(cancellationToken);
+            using var json = JsonDocument.Parse(body);
+
+            if (!json.RootElement.TryGetProperty("results", out var results) || results.GetArrayLength() == 0)
+                return null;
+
+            var doc = results[0];
+            if (!doc.TryGetProperty("added", out var addedProp) ||
+                !DateTime.TryParse(addedProp.GetString(), out var added) ||
+                added < sentAt.AddMinutes(-1)) // dokument mora biti dodat posle slanja (uz malu toleranciju za sat)
+                return null;
+
+            return doc.TryGetProperty("id", out var idProp) ? idProp.GetInt32() : null;
+        }
+        catch (HttpRequestException)
+        {
+            return null;
         }
     }
 

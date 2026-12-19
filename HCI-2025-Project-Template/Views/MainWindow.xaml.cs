@@ -80,7 +80,10 @@ public partial class MainWindow : Window
         Console.WriteLine("");
 
         // Nastavi praćenje dokumenata koji su ostali u obradi (posle ponovnog pokretanja)
-        _uploadMonitor = new PendingUploadMonitor(new DocumentUploadService(), id => ShowDocumentList(id));
+        _uploadMonitor = new PendingUploadMonitor(
+            new DocumentUploadService(),
+            id => _ = OpenUploadedDocumentAsync(id),
+            () => _ = Dispatcher.InvokeAsync(() => _documentListVM.RefreshAsync()));
         _uploadMonitor.ResumePending();
 
         // Automatski selektuj Documents pri pokretanju 
@@ -143,6 +146,22 @@ public partial class MainWindow : Window
             _uploadMonitor);
 
         return new UploadDocumentControl { DataContext = viewModel };
+    }
+
+    // Posle uploada otvara detalje dokumenta; ako to ne uspije, otvara listu
+    private async Task OpenUploadedDocumentAsync(int? documentId)
+    {
+        try
+        {
+            if (documentId is int id && await _documentListVM.OpenDocumentByIdAsync(id))
+                return;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Greška pri otvaranju dokumenta: {ex.Message}");
+        }
+
+        ShowDocumentList(documentId);
     }
 
     // Otvara listu i označava dokument (ako je poznat ID)
