@@ -34,8 +34,6 @@
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
 
             <Grid.ColumnDefinitions>
@@ -44,53 +42,17 @@
             </Grid.ColumnDefinitions>
 
           
-            <!-- Toggle prikaza -->
-            <ToggleButton Grid.Column="1"
-                          Content="{DynamicResource Str_List_CardView}"
-                          IsChecked="{Binding IsCardView}"
-                          Style="{StaticResource MaterialDesignSwitchToggleButton}"
-                          VerticalAlignment="Center"/>
-
-            <!-- SEARCH SCOPE + SEARCH BOX -->
-            <Grid Grid.Row="1" Grid.ColumnSpan="2" Margin="0,8,0,0">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
-
-                <ComboBox Grid.Column="0"
-                          ItemsSource="{Binding SearchScopes}"
-                          SelectedItem="{Binding SelectedSearchScope}"
-                          DisplayMemberPath="Name"
-                          Style="{StaticResource MaterialDesignOutlinedComboBox}"
-                          Foreground="{DynamicResource MaterialDesignBody}"
-                          Padding="8,2"
-                          Margin="0,0,10,0"/>
-
-            <!-- SEARCH BOX -->
-                    <TextBox Grid.Column="1"
-                         Text="{Binding SearchInput, UpdateSourceTrigger=PropertyChanged}"
-                         materialDesign:HintAssist.Hint="{DynamicResource Str_List_SearchHint}"
-                         materialDesign:TextFieldAssist.HasClearButton="True"
-                         Style="{StaticResource MaterialDesignOutlinedTextBox}"
-                         Foreground="{DynamicResource MaterialDesignBody}"
-                         materialDesign:TextFieldAssist.TextBoxViewMargin="0"
-                         Margin="0"
-                         Padding="12,5">
-                    <TextBox.InputBindings>
-                        <KeyBinding Key="Enter" Command="{Binding ApplySearchCommand}"/>
-                        <KeyBinding Key="Escape" Command="{Binding ClearSearchCommand}"/>
-                    </TextBox.InputBindings>
-                </TextBox>
-            </Grid>
-
             <!-- FILTERS -->
-            <materialDesign:Card Grid.Row="2"
+            <materialDesign:Card Grid.Row="0"
                                  Grid.ColumnSpan="2"
-                                 Padding="8"
-                                 Margin="0,8,0,0">
+                                 Padding="8">
             <Grid>
 
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="*"/>
@@ -98,8 +60,42 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
 
+                <!-- SEARCH SCOPE + SEARCH BOX -->
+                <Grid Grid.Row="0" Grid.ColumnSpan="4" Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <ComboBox Grid.Column="0"
+                              ItemsSource="{Binding SearchScopes}"
+                              SelectedItem="{Binding SelectedSearchScope}"
+                              DisplayMemberPath="Name"
+                              Style="{StaticResource MaterialDesignOutlinedComboBox}"
+                              Foreground="{DynamicResource MaterialDesignBody}"
+                              Padding="8,2"
+                              Margin="0,0,10,0"/>
+
+                <!-- SEARCH BOX -->
+                        <TextBox Grid.Column="1"
+                             Text="{Binding SearchInput, UpdateSourceTrigger=PropertyChanged}"
+                             materialDesign:HintAssist.Hint="{DynamicResource Str_List_SearchHint}"
+                             materialDesign:TextFieldAssist.HasClearButton="True"
+                             Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                             Foreground="{DynamicResource MaterialDesignBody}"
+                             materialDesign:TextFieldAssist.TextBoxViewMargin="0"
+                             Margin="0"
+                             Padding="12,5">
+                        <TextBox.InputBindings>
+                            <KeyBinding Key="Enter" Command="{Binding ApplySearchCommand}"/>
+                            <KeyBinding Key="Escape" Command="{Binding ClearSearchCommand}"/>
+                        </TextBox.InputBindings>
+                    </TextBox>
+                </Grid>
+
+
                 <!-- TAG FILTER -->
-                <ComboBox Grid.Column="0"
+                <ComboBox Grid.Row="1" Grid.Column="0"
                           ItemsSource="{Binding FilteredTags}"
                           SelectedItem="{Binding SelectedTag}"
                           materialDesign:HintAssist.Hint="{DynamicResource Str_List_FilterTag}"
@@ -128,7 +124,7 @@
                 </ComboBox>
 
                 <!-- TYPE FILTER -->
-                <ComboBox Grid.Column="1"
+                <ComboBox Grid.Row="1" Grid.Column="1"
                           ItemsSource="{Binding FilteredDocumentTypes}"
                           SelectedItem="{Binding SelectedDocumentType}"
                           DisplayMemberPath="Name"
@@ -145,7 +141,7 @@
                 </ComboBox>
 
                 <!-- CORRESPONDENT FILTER -->
-                <ComboBox Grid.Column="2"
+                <ComboBox Grid.Row="1" Grid.Column="2"
                           ItemsSource="{Binding FilteredCorrespondents}"
                           SelectedItem="{Binding SelectedCorrespondent}"
                           DisplayMemberPath="Name"
@@ -160,9 +156,9 @@
                             Placeholder="{DynamicResource Str_List_FilterCorrespondentPlaceholder}"/>
                     </i:Interaction.Behaviors>
                 </ComboBox>
-
                 <!-- Clear Filters Button -->
-                <Button Grid.Column="3"
+                <Button Grid.Row="1"
+                        Grid.Column="3"
                         Content="{DynamicResource Str_List_ClearFilters}"
                         Command="{Binding ClearFiltersCommand}"
                         IsEnabled="{Binding CanClearFilters}"
@@ -175,8 +171,7 @@
             </materialDesign:Card>
 
             <!-- DEBUG INFO -->
-            <TextBlock Grid.Row="3"
-           Grid.ColumnSpan="2"
+            <TextBlock Grid.Row="1"
            Margin="0,10,0,0"
            FontSize="12"
            Opacity="0.7"
@@ -184,6 +179,17 @@
            >
            <Run Text="{DynamicResource Str_List_TotalDocuments}"/><Run Text=" "/><Run Text="{Binding TotalDocuments}"/>
         </TextBlock>
+
+            <!-- Toggle prikaza -->
+            <ToggleButton Grid.Row="1" Grid.Column="1"
+                          Content="{DynamicResource Str_List_CardView}"
+                          IsChecked="{Binding IsCardView}"
+                          Style="{StaticResource MaterialDesignSwitchToggleButton}"
+                          VerticalAlignment="Center"
+                          HorizontalAlignment="Right"
+                          Margin="0,10,0,0"/>
+
+
 
         </Grid>
 
