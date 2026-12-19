@@ -178,7 +178,7 @@
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <Button Content="{Binding Number}"
+                            <Button x:Name="PageNumberButton" Content="{Binding Number}"
                                     Width="28"
                                     Height="28"
                                     Padding="0"
@@ -191,13 +191,19 @@
                                         <Setter Property="Foreground" Value="{DynamicResource MaterialDesignBody}"/>
                                         <Style.Triggers>
                                             <DataTrigger Binding="{Binding IsSelected}" Value="True">
-                                                <Setter Property="Background" Value="{DynamicResource PrimaryHueMidBrush}"/>
-                                                <Setter Property="Foreground" Value="{DynamicResource PrimaryHueMidForegroundBrush}"/>
+                                                <Setter Property="Background" Value="{DynamicResource MaterialDesignBody}"/>
+                                                <Setter Property="Foreground" Value="{DynamicResource MaterialDesignPaper}"/>
                                             </DataTrigger>
                                         </Style.Triggers>
                                     </Style>
                                 </Button.Style>
                             </Button>
+                            <DataTemplate.Triggers>
+                                <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                    <Setter TargetName="PageNumberButton" Property="Background" Value="{DynamicResource MaterialDesignBody}"/>
+                                    <Setter TargetName="PageNumberButton" Property="Foreground" Value="{DynamicResource MaterialDesignPaper}"/>
+                                </DataTrigger>
+                            </DataTemplate.Triggers>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
@@ -225,8 +231,8 @@
                             <Setter Property="Foreground" Value="{DynamicResource MaterialDesignBody}"/>
                             <Style.Triggers>
                                 <DataTrigger Binding="{Binding IsLastPageSelected}" Value="True">
-                                    <Setter Property="Background" Value="{DynamicResource PrimaryHueMidBrush}"/>
-                                    <Setter Property="Foreground" Value="{DynamicResource PrimaryHueMidForegroundBrush}"/>
+                                    <Setter Property="Background" Value="{DynamicResource MaterialDesignBody}"/>
+                                    <Setter Property="Foreground" Value="{DynamicResource MaterialDesignPaper}"/>
                                 </DataTrigger>
                             </Style.Triggers>
                         </Style>
