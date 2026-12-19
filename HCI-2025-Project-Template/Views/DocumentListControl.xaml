@@ -229,8 +229,8 @@
                     Command="{Binding PreviousPageCommand}"
                     IsEnabled="{Binding CanGoPrevious}"
                     Style="{StaticResource MaterialDesignOutlinedButton}"
-                    Width="28"
-                    Height="28"
+                    Width="24"
+                    Height="24"
                     Padding="0"
                     Margin="1"/>
 
@@ -244,8 +244,8 @@
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
                         <Button x:Name="PageNumberButton" Content="{Binding Label}"
-                                Width="28"
-                                Height="28"
+                                Width="24"
+                                Height="24"
                                 Padding="0"
                                 Margin="1"
                                 Command="{Binding DataContext.GoToPageCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
@@ -285,8 +285,8 @@
 
             <!-- Last Page -->
             <Button Content="{Binding TotalPages}"
-                    Width="28"
-                    Height="28"
+                    Width="24"
+                    Height="24"
                     Padding="0"
                     Margin="1"
                     Command="{Binding GoToPageCommand}"
@@ -311,8 +311,8 @@
                     Command="{Binding NextPageCommand}"
                     IsEnabled="{Binding CanGoNext}"
                     Style="{StaticResource MaterialDesignOutlinedButton}"
-                    Width="28"
-                    Height="28"
+                    Width="24"
+                    Height="24"
                     Padding="0"
                     Margin="1"/>
 
