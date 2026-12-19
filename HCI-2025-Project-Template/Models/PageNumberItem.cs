@@ -4,4 +4,6 @@ public class PageNumberItem
 {
     public int Number { get; set; }
     public bool IsSelected { get; set; }
+    public bool IsEllipsis { get; set; } // "..." bez broja stranice
+    public string Label => IsEllipsis ? "..." : Number.ToString();
 }

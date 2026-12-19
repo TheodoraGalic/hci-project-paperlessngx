@@ -430,8 +430,8 @@ public class DocumentListViewModel : BaseViewModel
 
     public bool ShowEndDots => TotalPages > 5 && CurrentPage < TotalPages - 2;
 
-    // Poslednja stranica uvijek ima dugme, a označena je kad je trenutna
-    public bool ShowLastPage => TotalPages > 5;
+    // Dugme poslednje stranice nije potrebno kad je ona trenutna (tada je u listi brojeva)
+    public bool ShowLastPage => TotalPages > 5 && CurrentPage != TotalPages;
 
     public bool IsLastPageSelected => CurrentPage == TotalPages;
 
@@ -630,7 +630,22 @@ public class DocumentListViewModel : BaseViewModel
         PageNumbers.Clear();
         PageNumbersWithSelection.Clear();
 
-        if (TotalPages <= 5)
+        if (TotalPages > 5 && CurrentPage == TotalPages)
+        {
+            // Na poslednjoj stranici: 1 … pa poslednjih 5 stranica
+            int first = TotalPages - 4;
+            int start = 1;
+            if (first > 2)
+            {
+                AddPageNumber(1);
+                AddEllipsis();
+                start = first;
+            }
+
+            for (int i = start; i <= TotalPages; i++)
+                AddPageNumber(i);
+        }
+        else if (TotalPages <= 5)
         {
             // Prikaži sve stranice ako ih ima 5 ili manje
             for (int i = 1; i <= TotalPages; i++)
@@ -669,6 +684,21 @@ public class DocumentListViewModel : BaseViewModel
         OnPropertyChanged(nameof(ShowEndDots));
         OnPropertyChanged(nameof(ShowLastPage));
         OnPropertyChanged(nameof(IsLastPageSelected));
+    }
+
+    private void AddPageNumber(int number)
+    {
+        PageNumbers.Add(number);
+        PageNumbersWithSelection.Add(new PageNumberItem
+        {
+            Number = number,
+            IsSelected = number == CurrentPage
+        });
+    }
+
+    private void AddEllipsis()
+    {
+        PageNumbersWithSelection.Add(new PageNumberItem { IsEllipsis = true });
     }
 
     private void FilterTags()
