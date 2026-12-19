@@ -148,6 +148,7 @@ public class TagManagementViewModel : INotifyPropertyChanged
             if (_currentPage != value)
             {
                 _currentPage = value;
+                NotificationService.Dismiss();
                 OnPropertyChanged();
                 OnPropertyChanged(nameof(CanGoPrevious));
                 OnPropertyChanged(nameof(CanGoNext));

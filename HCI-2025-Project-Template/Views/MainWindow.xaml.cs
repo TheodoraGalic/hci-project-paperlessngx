@@ -158,6 +158,9 @@ public partial class MainWindow : Window
         {
             string page = item.Tag.ToString();
 
+            // Sklони obavještenje pri sljedećoj akciji
+            NotificationService.Dismiss();
+
             // Zatvori meni nakon izbora opcije
             if (_menuReady && DataContext is MainWindowModel model)
             {

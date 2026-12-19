@@ -356,6 +356,7 @@ public class DocumentListViewModel : BaseViewModel
                 return;
 
             _currentPage = value;
+            NotificationService.Dismiss();
             OnPropertyChanged();
             OnPropertyChanged(nameof(CanGoPrevious));
             OnPropertyChanged(nameof(CanGoNext));

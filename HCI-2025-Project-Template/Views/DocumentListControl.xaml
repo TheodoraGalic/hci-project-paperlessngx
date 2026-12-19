@@ -220,8 +220,8 @@
                 <!-- PAGINATION (inside table frame, like Tags) -->
                 <StackPanel DockPanel.Dock="Bottom"
             Orientation="Horizontal"
-            HorizontalAlignment="Center"
-            Margin="2"
+            HorizontalAlignment="Right"
+            Margin="2,2,12,2"
             VerticalAlignment="Center">
 
             <!-- Previous Button -->
