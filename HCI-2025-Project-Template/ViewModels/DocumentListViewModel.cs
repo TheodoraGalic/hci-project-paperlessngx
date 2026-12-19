@@ -385,6 +385,7 @@ public class DocumentListViewModel : BaseViewModel
                 return;
 
             _currentPage = value;
+            UpdatePageNumbers();
             NotificationService.Dismiss();
             OnPropertyChanged();
             OnPropertyChanged(nameof(CanGoPrevious));
@@ -429,7 +430,8 @@ public class DocumentListViewModel : BaseViewModel
 
     public bool ShowEndDots => TotalPages > 5 && CurrentPage < TotalPages - 2;
 
-    public bool ShowLastPage => TotalPages > 5 && CurrentPage < TotalPages - 1;
+    // Poslednja stranica uvijek ima dugme, a označena je kad je trenutna
+    public bool ShowLastPage => TotalPages > 5;
 
     public bool IsLastPageSelected => CurrentPage == TotalPages;
 
@@ -447,8 +449,7 @@ public class DocumentListViewModel : BaseViewModel
             OnPropertyChanged();
 
             // Broj dokumenata po stranici zavisi od prikaza, pa se lista učitava ponovo od prve stranice
-            _currentPage = 1;
-            OnPropertyChanged(nameof(CurrentPage));
+            CurrentPage = 1;
             _ = LoadDocumentsAsync();
         }
     }
