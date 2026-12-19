@@ -117,4 +117,5 @@ The tag is assigned to {1} documents.</sys:String>
     <sys:String x:Key="Str_Login_ErrorTitle">Sign-in error</sys:String>
     <sys:String x:Key="Str_Auth_NoCsrf">The CSRF token was not received.</sys:String>
     <sys:String x:Key="Str_Auth_ServerUnavailable">The server is not available. ({0} / {1})</sys:String>
+    <sys:String x:Key="Str_Header_SignOut">Sign out</sys:String>
 </ResourceDictionary>

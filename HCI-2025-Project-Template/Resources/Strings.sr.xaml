@@ -117,4 +117,5 @@ Tag je dodijeljen {1} dokumenata.</sys:String>
     <sys:String x:Key="Str_Login_ErrorTitle">Greška pri prijavi</sys:String>
     <sys:String x:Key="Str_Auth_NoCsrf">CSRF token nije dobijen.</sys:String>
     <sys:String x:Key="Str_Auth_ServerUnavailable">Server nije dostupan. ({0} / {1})</sys:String>
+    <sys:String x:Key="Str_Header_SignOut">Odjavi se</sys:String>
 </ResourceDictionary>

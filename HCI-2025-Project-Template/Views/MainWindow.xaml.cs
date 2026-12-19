@@ -3,6 +3,7 @@ using HCI_2025_Project_Template.Services;
 using HCI_2025_Project_Template.ViewModels;
 using System.Windows;
 using System.Windows.Controls;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace HCI_2025_Project_Template.Views;
 
@@ -88,6 +89,26 @@ public partial class MainWindow : Window
 
         // Osvježi naslov stranice kad se promijeni jezik
         LocalizationService.LanguageChanged += (_, _) => UpdatePageTitle();
+
+        // Prikaži ime prijavljenog korisnika gore desno
+        _ = LoadUserNameAsync();
+    }
+
+    private async Task LoadUserNameAsync()
+    {
+        var name = await new CurrentUserService().GetUsernameAsync();
+        UserNameText.Text = name ?? string.Empty;
+    }
+
+    private void SignOut_Click(object sender, RoutedEventArgs e)
+    {
+        // Obriši sesiju i sačuvani token, pa vrati na prijavu
+        new CredentialStorageService().ClearToken();
+        SessionManager.Clear();
+
+        var loginWindow = App.Services.GetRequiredService<LoginWindow>();
+        loginWindow.Show();
+        Close();
     }
 
     private void UpdatePageTitle()
