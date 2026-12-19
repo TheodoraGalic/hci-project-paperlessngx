@@ -120,6 +120,8 @@ public class DocumentListViewModel : BaseViewModel
                 _selectedTag = value;
                 OnPropertyChanged(); OnPropertyChanged(nameof(CanClearFilters));
                 CurrentPage = 1;
+                // Sakrij obavještenje o praznim rezultatima čim se izabere filter
+                NotificationService.Queue.Clear();
                 _ = LoadDocumentsAsync();
             }
         }
@@ -135,6 +137,8 @@ public class DocumentListViewModel : BaseViewModel
                 _selectedDocumentType = value;
                 OnPropertyChanged(); OnPropertyChanged(nameof(CanClearFilters));
                 CurrentPage = 1;
+                // Sakrij obavještenje o praznim rezultatima čim se izabere filter
+                NotificationService.Queue.Clear();
                 _ = LoadDocumentsAsync();
             }
         }
@@ -163,6 +167,8 @@ public class DocumentListViewModel : BaseViewModel
             {
                 _selectedCorrespondent = value;
                 OnPropertyChanged(); OnPropertyChanged(nameof(CanClearFilters));
+                // Sakrij obavještenje o praznim rezultatima čim se izabere filter
+                NotificationService.Queue.Clear();
                 _ = LoadDocumentsAsync();
             }
         }
@@ -491,11 +497,8 @@ public class DocumentListViewModel : BaseViewModel
                 // Prikaži poruku samo ako nema pretraga
                 if (string.IsNullOrWhiteSpace(SearchQuery))
                 {
-                    System.Windows.MessageBox.Show(
-                        LocalizationService.Get("Str_List_NoDocuments"),
-                        LocalizationService.Get("Str_Common_Information"),
-                        System.Windows.MessageBoxButton.OK,
-                        System.Windows.MessageBoxImage.Information);
+                    // Obavještenje u dnu prozora umjesto iskačućeg prozora
+                    NotificationService.Show(LocalizationService.Get("Str_List_NoDocuments"));
                 }
             }
 
