@@ -18,6 +18,8 @@ public class DocumentListViewModel : BaseViewModel
         = new ObservableCollection<Document>();
     public ObservableCollection<Document> PagedDocuments { get; }
         = new ObservableCollection<Document>();
+
+    private readonly DocumentThumbnailService _thumbnailService = new();
     public ICommand LoadDocumentsCommand { get; }
     public ICommand ToggleViewCommand { get; }
 
@@ -433,6 +435,14 @@ public class DocumentListViewModel : BaseViewModel
 
             if (docs.Items != null && docs.Items.Count > 0)
             {
+                // Učitaj prvu stranicu svakog dokumenta paralelno, prije dodavanja u listu
+                var thumbs = await Task.WhenAll(
+                    docs.Items.Select(d => _thumbnailService.GetThumbnailAsync(d.Id)));
+                for (int i = 0; i < docs.Items.Count; i++)
+                {
+                    docs.Items[i].Thumbnail = thumbs[i];
+                }
+
                 foreach (var doc in docs.Items)
                 {
                     Console.WriteLine($"\n=== DOKUMENT: {doc.Name} ===");

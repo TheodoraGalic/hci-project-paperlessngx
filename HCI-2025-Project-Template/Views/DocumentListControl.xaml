@@ -467,6 +467,33 @@
                                         </Button>
 
                                         <StackPanel>
+                                            <Border Height="240"
+                                                    Background="{DynamicResource MaterialDesignDivider}"
+                                                    CornerRadius="4"
+                                                    Margin="0,0,0,10">
+                                                <Grid>
+                                                    <Image Source="{Binding Thumbnail}"
+                                                           Stretch="Uniform"/>
+                                                    <materialDesign:PackIcon Kind="FileDocumentOutline"
+                                                                             Width="48"
+                                                                             Height="48"
+                                                                             HorizontalAlignment="Center"
+                                                                             VerticalAlignment="Center"
+                                                                             Opacity="0.4">
+                                                        <materialDesign:PackIcon.Style>
+                                                            <Style TargetType="materialDesign:PackIcon">
+                                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding Thumbnail}" Value="{x:Null}">
+                                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </materialDesign:PackIcon.Style>
+                                                    </materialDesign:PackIcon>
+                                                </Grid>
+                                            </Border>
+
                                             <TextBlock Text="{Binding Name}"
                                                        FontSize="16"
                                                        FontWeight="Bold"

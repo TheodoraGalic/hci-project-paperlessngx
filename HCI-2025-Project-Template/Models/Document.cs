@@ -1,4 +1,5 @@
 ﻿using System.Text.Json.Serialization;
+using System.Windows.Media.Imaging;
 
 namespace HCI_2025_Project_Template.Models;
 
@@ -40,6 +41,10 @@ public class Document
     // UI properties - NE SMIJU imati [JsonPropertyName] atribut!
     [JsonIgnore]
     public string DocumentTypeName { get; set; }
+
+    // Slika prve stranice, UI svojstvo - NE SMIJE imati [JsonPropertyName]
+    [JsonIgnore]
+    public BitmapImage Thumbnail { get; set; }
 
     [JsonIgnore]
     public bool IsHighlighted { get; set; }
