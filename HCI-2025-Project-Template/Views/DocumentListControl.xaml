@@ -64,7 +64,7 @@
             <!-- SEARCH BOX -->
             <TextBox Grid.Row="1" 
                      Grid.ColumnSpan="2"
-                     Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}"
+                     Text="{Binding SearchInput, UpdateSourceTrigger=PropertyChanged}"
                      materialDesign:HintAssist.Hint="{DynamicResource Str_List_SearchHint}"
                      materialDesign:TextFieldAssist.HasClearButton="True"
                      Style="{StaticResource MaterialDesignOutlinedTextBox}"
@@ -73,6 +73,7 @@
                      Margin="0,8,0,0"
                      Padding="12,5">
                 <TextBox.InputBindings>
+                    <KeyBinding Key="Enter" Command="{Binding ApplySearchCommand}"/>
                     <KeyBinding Key="Escape" Command="{Binding ClearSearchCommand}"/>
                 </TextBox.InputBindings>
             </TextBox>

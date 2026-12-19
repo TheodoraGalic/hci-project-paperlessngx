@@ -29,6 +29,8 @@ public class DocumentListViewModel : BaseViewModel
     private bool _isCardView = true;
     private bool _isLoading;
     private string _searchQuery = string.Empty;
+    private string _searchInput = string.Empty;
+    private ICommand _applySearchCommand;
     private Document _selectedDocument;
 
     public Document SelectedDocument
@@ -167,6 +169,35 @@ public class DocumentListViewModel : BaseViewModel
         }
     }
 
+    /// <summary>
+    /// Tekst koji korisnik kuca u polju za pretragu. Pretraga se pokreće tek na Enter.
+    /// </summary>
+    public string SearchInput
+    {
+        get => _searchInput;
+        set
+        {
+            _searchInput = value;
+            OnPropertyChanged();
+
+            // Brisanje teksta (X ili prazno polje) odmah prikazuje sve dokumente
+            if (string.IsNullOrWhiteSpace(value) && !string.IsNullOrEmpty(_searchQuery))
+            {
+                SearchQuery = string.Empty;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Komanda za Enter u polju za pretragu.
+    /// </summary>
+    public ICommand ApplySearchCommand =>
+        _applySearchCommand ??= new AsyncRelayCommand(() =>
+        {
+            SearchQuery = (SearchInput ?? string.Empty).Trim();
+            return Task.CompletedTask;
+        });
+
     public string SearchQuery
     {
         get => _searchQuery;
@@ -175,6 +206,8 @@ public class DocumentListViewModel : BaseViewModel
             if (_searchQuery != value)
             {
                 _searchQuery = value;
+                _searchInput = value;
+                OnPropertyChanged(nameof(SearchInput));
                 OnPropertyChanged(); OnPropertyChanged(nameof(CanClearFilters));
                 OnPropertyChanged(nameof(HasSearchResults));
 
