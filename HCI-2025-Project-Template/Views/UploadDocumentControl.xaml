@@ -12,6 +12,9 @@
     </UserControl.Resources>
 
     <Grid Background="{DynamicResource MaterialDesignBackground}">
+        <!-- ScrollViewer: kad je prozor nizak, forma se može skrolovati pa dugme Otpremi ostaje dostupno -->
+        <ScrollViewer VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
         <StackPanel Margin="30" Width="420" VerticalAlignment="Top">
 
             <!-- Zona za drag & drop -->
@@ -64,5 +67,6 @@
 
             <Button Content="{DynamicResource Str_Upload_Button}" Command="{Binding UploadCommand}" Margin="0,16,0,0"/>
         </StackPanel>
+        </ScrollViewer>
     </Grid>
 </UserControl>
