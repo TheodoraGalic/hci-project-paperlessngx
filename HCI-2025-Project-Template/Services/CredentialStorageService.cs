@@ -10,7 +10,9 @@ public class CredentialStorageService
 
     public string? LoadToken()
     {
-        return HCI_2025_Project_Template.Properties.Settings.Default.SavedToken;
+        // Token iz trenutne sesije ima prednost (radi i kad "Zapamti me" nije uključeno)
+        return SessionManager.Token
+            ?? HCI_2025_Project_Template.Properties.Settings.Default.SavedToken;
     }
 
     public void ClearToken()

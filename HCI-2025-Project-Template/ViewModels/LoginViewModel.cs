@@ -73,8 +73,15 @@ public class LoginViewModel : BaseViewModel
             _apiClient.SetAuthToken(response.Token);    //da token doda u header svakog request-a
 
             if (RememberMe)
+            {
                 _credentialStorageService.SetRememberMe(RememberMe);
                 _credentialStorageService.SaveToken(response.Token);    //cuva lokalno
+            }
+            else
+            {
+                // Bez "Zapamti me" token se ne čuva, pa pri sljedećem pokretanju treba prijava
+                _credentialStorageService.ClearToken();
+            }
         }
     }
 
