@@ -21,24 +21,27 @@
                     DragOver="DropZone_DragOver"
                     Drop="DropZone_Drop">
                 <StackPanel VerticalAlignment="Center">
-                    <TextBlock Text="{Binding FileName}" HorizontalAlignment="Center" FontWeight="SemiBold"/>
-                    <TextBlock Text="{DynamicResource Str_Upload_DropHint}" HorizontalAlignment="Center" Opacity="0.6"/>
+                    <TextBlock Text="{Binding FileName}" Foreground="{DynamicResource MaterialDesignBody}" HorizontalAlignment="Center" FontWeight="SemiBold"/>
+                    <TextBlock Text="{DynamicResource Str_Upload_DropHint}" Foreground="{DynamicResource MaterialDesignBody}" HorizontalAlignment="Center" Opacity="0.6"/>
                     <Button Content="{DynamicResource Str_Upload_ChooseFile}" Click="ChooseFile_Click"
                             HorizontalAlignment="Center" Margin="0,8,0,0"/>
                 </StackPanel>
             </Border>
 
             <TextBox materialDesign:HintAssist.Hint="{DynamicResource Str_Upload_TitleHint}"
+                     Foreground="{DynamicResource MaterialDesignBody}"
                      Text="{Binding Title, UpdateSourceTrigger=PropertyChanged}"
                      Margin="0,20,0,0"/>
 
             <ComboBox materialDesign:HintAssist.Hint="{DynamicResource Str_Upload_TypeHint}"
+                      Foreground="{DynamicResource MaterialDesignBody}"
                       ItemsSource="{Binding DocumentTypes}"
                       SelectedItem="{Binding SelectedDocumentType}"
                       DisplayMemberPath="Name"
                       Margin="0,12,0,0"/>
 
             <DatePicker materialDesign:HintAssist.Hint="{DynamicResource Str_Upload_DateHint}"
+                        Foreground="{DynamicResource MaterialDesignBody}"
                         SelectedDate="{Binding Created}"
                         Margin="0,12,0,0"/>
 
@@ -50,7 +53,7 @@
                          IsIndeterminate="False"
                          Visibility="{Binding IsUploading, Converter={StaticResource BoolToVisibilityConverter}}"/>
 
-            <TextBlock Text="{Binding StatusMessage}" Opacity="0.7" Margin="0,6,0,0"/>
+            <TextBlock Text="{Binding StatusMessage}" Foreground="{DynamicResource MaterialDesignBody}" Opacity="0.7" Margin="0,6,0,0"/>
 
             <Button Content="{DynamicResource Str_Upload_Button}" Command="{Binding UploadCommand}" Margin="0,16,0,0"/>
         </StackPanel>

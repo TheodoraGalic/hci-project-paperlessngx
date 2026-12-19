@@ -130,6 +130,7 @@
                                        Foreground="{DynamicResource MaterialDesignBody}"
                                        Opacity="0.6"/>
                             <materialDesign:Chip Content="{Binding Document.TypeDisplay}"
+                                                 Foreground="{DynamicResource MaterialDesignBody}"
                                                  Margin="0,4,0,0"
                                                  HorizontalAlignment="Left"/>
                         </StackPanel>

@@ -495,6 +495,7 @@
                                             </Border>
 
                                             <TextBlock Text="{Binding Name}"
+                                                       Foreground="{DynamicResource MaterialDesignBody}"
                                                        FontSize="16"
                                                        FontWeight="Bold"
                                                        TextWrapping="Wrap"
@@ -503,6 +504,7 @@
 
                                             <TextBlock Text="{Binding Date, StringFormat={}{0:dd.MM.yyyy}}"
                                                        FontSize="12"
+                                                       Foreground="{DynamicResource MaterialDesignBody}"
                                                        Opacity="0.7"
                                                        Margin="0,4,0,8"/>
 
@@ -528,6 +530,7 @@
                                             </ItemsControl>
 
                                             <materialDesign:Chip Content="{Binding TypeDisplay}"
+                                                                 Foreground="{DynamicResource MaterialDesignBody}"
                                                                  HorizontalAlignment="Left"
                                                                  Margin="0,8,0,0"/>
                                         </StackPanel>

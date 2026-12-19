@@ -66,7 +66,7 @@
                                 <StackPanel Orientation="Horizontal">
                                     <materialDesign:PackIcon Kind="FileDocumentOutline" Width="24"/>
                                     <TextBlock Text="{DynamicResource Str_Menu_Documents}"
-                                   Foreground="{DynamicResource PrimaryHueMidBrush}"
+                                   Foreground="{DynamicResource MaterialDesignBody}"
                                    Margin="10,0,0,0"
                                    Visibility="{Binding IsMenuExpanded, Converter={StaticResource BoolToVisibilityConverter}}"/>
                                 </StackPanel>
@@ -76,7 +76,7 @@
                                 <StackPanel Orientation="Horizontal">
                                     <materialDesign:PackIcon Kind="TagOutline" Width="24"/>
                                     <TextBlock Text="{DynamicResource Str_Menu_Tags}"
-                                   Foreground="{DynamicResource PrimaryHueMidBrush}"
+                                   Foreground="{DynamicResource MaterialDesignBody}"
                                    Margin="10,0,0,0"
                                    Visibility="{Binding IsMenuExpanded, Converter={StaticResource BoolToVisibilityConverter}}"/>
                                 </StackPanel>
@@ -86,7 +86,7 @@
                                 <StackPanel Orientation="Horizontal">
                                     <materialDesign:PackIcon Kind="FileUploadOutline" Width="24"/>
                                     <TextBlock Text="{DynamicResource Str_Menu_Upload}"
-                                   Foreground="{DynamicResource PrimaryHueMidBrush}"
+                                   Foreground="{DynamicResource MaterialDesignBody}"
                                    Margin="10,0,0,0"
                                    Visibility="{Binding IsMenuExpanded, Converter={StaticResource BoolToVisibilityConverter}}"/>
                                 </StackPanel>
@@ -96,7 +96,7 @@
                                 <StackPanel Orientation="Horizontal">
                                     <materialDesign:PackIcon Kind="CogOutline" Width="24"/>
                                     <TextBlock Text="{DynamicResource Str_Menu_Settings}"
-                                   Foreground="{DynamicResource PrimaryHueMidBrush}"
+                                   Foreground="{DynamicResource MaterialDesignBody}"
                                    Margin="10,0,0,0"
                                    Visibility="{Binding IsMenuExpanded, Converter={StaticResource BoolToVisibilityConverter}}"/>
                                 </StackPanel>

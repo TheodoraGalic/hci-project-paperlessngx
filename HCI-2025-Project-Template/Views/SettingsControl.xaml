@@ -33,6 +33,7 @@
                       DisplayMemberPath="Name"
                       materialDesign:HintAssist.Hint="{DynamicResource Str_Settings_ThemeColor}"
                       Style="{StaticResource MaterialDesignOutlinedComboBox}"
+                      Foreground="{DynamicResource MaterialDesignBody}"
                       Margin="0,0,0,10">
             </ComboBox>
 
@@ -41,6 +42,7 @@
                       DisplayMemberPath="Name"
                       materialDesign:HintAssist.Hint="{DynamicResource Str_Settings_Language}"
                       Style="{StaticResource MaterialDesignOutlinedComboBox}"
+                      Foreground="{DynamicResource MaterialDesignBody}"
                       Margin="0,0,0,10">
             </ComboBox>
 
