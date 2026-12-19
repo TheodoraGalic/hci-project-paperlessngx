@@ -13,6 +13,7 @@
         <converter:HexToBrushConverter x:Key="HexToBrushConverter"/>
     </UserControl.Resources>
 
+    <materialDesign:DialogHost Identifier="TagDialogHost">
     <DockPanel Background="{DynamicResource MaterialDesignPaper}">
 
         <!-- ===================== TOP BAR ===================== -->
@@ -415,5 +416,6 @@
         </Border>
 
     </DockPanel>
+    </materialDesign:DialogHost>
 
 </UserControl>

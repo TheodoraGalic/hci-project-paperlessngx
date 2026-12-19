@@ -81,6 +81,8 @@
     <sys:String x:Key="Str_Tags_Updated">Tag '{0}' was updated successfully!</sys:String>
     <sys:String x:Key="Str_Tags_Deleted">Tag '{0}' was deleted successfully!</sys:String>
     <sys:String x:Key="Str_Tags_DeleteConfirmTitle">Delete confirmation</sys:String>
+    <sys:String x:Key="Str_Tags_DeleteCancel">Cancel</sys:String>
+    <sys:String x:Key="Str_Tags_DeleteYes">Delete</sys:String>
     <sys:String x:Key="Str_Tags_DeleteConfirm">Are you sure you want to delete the tag '{0}'?
 
 The tag is assigned to {1} documents.</sys:String>

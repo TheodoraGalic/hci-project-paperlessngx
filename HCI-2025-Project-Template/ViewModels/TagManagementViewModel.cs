@@ -6,6 +6,8 @@ using System.Windows.Input;
 using HCI_2025_Project_Template.Commands;
 using HCI_2025_Project_Template.Models;
 using HCI_2025_Project_Template.Services;
+using HCI_2025_Project_Template.Views;
+using MaterialDesignThemes.Wpf;
 
 namespace HCI_2025_Project_Template.ViewModels;
 
@@ -420,13 +422,13 @@ public class TagManagementViewModel : INotifyPropertyChanged
     {
         try
         {
-            var result = MessageBox.Show(
-                string.Format(LocalizationService.Get("Str_Tags_DeleteConfirm"), tag.Name, tag.DocumentCount),
+            var dialog = new TagDeleteDialog(
                 LocalizationService.Get("Str_Tags_DeleteConfirmTitle"),
-                MessageBoxButton.YesNo,
-                MessageBoxImage.Warning);
+                string.Format(LocalizationService.Get("Str_Tags_DeleteConfirm"), tag.Name, tag.DocumentCount));
 
-            if (result == MessageBoxResult.Yes)
+            var confirmed = (await DialogHost.Show(dialog, TagDeleteDialog.DialogIdentifier)) is true;
+
+            if (confirmed)
             {
                 IsLoading = true;
                 Console.WriteLine($"=== BRISANJE TAGA: {tag.Name} ===");
