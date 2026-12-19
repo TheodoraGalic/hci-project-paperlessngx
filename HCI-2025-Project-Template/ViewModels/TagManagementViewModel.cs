@@ -297,6 +297,12 @@ public class TagManagementViewModel : INotifyPropertyChanged
         }
     }
 
+    private void RecalculatePages()
+    {
+        TotalPages = Math.Max(1, (int)Math.Ceiling((double)TotalTags / _pageSize));
+        UpdatePageNumbers();
+    }
+
     private void UpdatePageNumbers()
     {
         PageNumbersWithSelection.Clear();
@@ -347,6 +353,14 @@ public class TagManagementViewModel : INotifyPropertyChanged
                 // Novi tag na vrhu tabele, da se odmah vidi
                 Tags.Insert(0, createdTag);
                 LastAddedTag = createdTag;
+
+                // Ukupan broj tagova i broj stranica
+                TotalTags++;
+                RecalculatePages();
+                if (Tags.Count > _pageSize)
+                {
+                    Tags.RemoveAt(Tags.Count - 1); // poslednji ide na sljedeću stranicu
+                }
 
                 // Clear form
                 NewTagName = string.Empty;
@@ -437,7 +451,13 @@ public class TagManagementViewModel : INotifyPropertyChanged
 
                 if (success)
                 {
-                    Tags.Remove(tag);
+                    TotalTags--;
+                    RecalculatePages();
+
+                    if (CurrentPage > TotalPages)
+                        CurrentPage = TotalPages; // setter sam učitava stranicu
+                    else
+                        await LoadTagsAsync();
                     Console.WriteLine($"✓ Tag '{tag.Name}' uspješno obrisan");
 
                     // Obavještenje u dnu prozora umjesto iskačućeg prozora
