@@ -34,6 +34,7 @@
                    Text="{DynamicResource Str_Login_Title}"
                    FontSize="32"
                    FontWeight="Bold"
+                   Foreground="{DynamicResource MaterialDesignBody}"
                    HorizontalAlignment="Center"
                    Margin="0,0,0,20"/>
 
@@ -43,6 +44,7 @@
                     materialDesign:HintAssist.Hint="{DynamicResource Str_Login_Username}"
                     TextChanged="Username_UsernameChanged"
                     Text="{Binding Username}"
+                    Foreground="{DynamicResource MaterialDesignBody}"
                     Style="{StaticResource MaterialDesignOutlinedTextBox}" />
 
                 <!-- Password -->
@@ -50,12 +52,14 @@
                     <PasswordBox x:Name="PasswordHidden"
                                  materialDesign:HintAssist.Hint="{DynamicResource Str_Login_Password}"
                                  PasswordChanged="PasswordHidden_PasswordChanged"
+                                 Foreground="{DynamicResource MaterialDesignBody}"
                                  Style="{StaticResource MaterialDesignOutlinedPasswordBox}" />
 
                     <TextBox x:Name="PasswordVisible"
                                 materialDesign:HintAssist.Hint="{DynamicResource Str_Login_Password}"
                                 TextChanged="PasswordVisible_PasswordChanged"
                                 Visibility="Collapsed"
+                                Foreground="{DynamicResource MaterialDesignBody}"
                                 Style="{StaticResource MaterialDesignOutlinedTextBox}" />
 
                     <ToggleButton HorizontalAlignment="Right"
@@ -70,6 +74,7 @@
 
                 <!-- Remember me -->
                 <CheckBox Content="{DynamicResource Str_Login_RememberMe}"
+                Foreground="{DynamicResource MaterialDesignBody}"
                 IsChecked="{Binding RememberMe}" />
 
                 <!-- Spinner -->

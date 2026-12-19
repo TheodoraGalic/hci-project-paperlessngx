@@ -51,33 +51,37 @@
                        Foreground="#231C3D"/>
 
             <!-- KORISNIK (desno gore) i odjava -->
-            <materialDesign:PopupBox Grid.Column="2"
-                                     Margin="0,0,10,0"
-                                     VerticalAlignment="Center"
-                                     PlacementMode="BottomAndAlignRightEdges"
+            <Border Grid.Column="2"
+                    Background="{DynamicResource MaterialDesignPaper}"
+                    CornerRadius="4"
+                    Margin="0,5,10,5"
+                    Padding="6,0"
+                    VerticalAlignment="Center">
+            <materialDesign:PopupBox PlacementMode="BottomAndAlignRightEdges"
                                      StaysOpen="False"
-                                     Foreground="#231C3D">
+                                     Foreground="{DynamicResource MaterialDesignBody}">
                 <materialDesign:PopupBox.ToggleContent>
                     <StackPanel Orientation="Horizontal">
                         <materialDesign:PackIcon Kind="AccountCircle"
                                                  Width="22"
                                                  Height="22"
                                                  VerticalAlignment="Center"
-                                                 Foreground="#231C3D"/>
+                                                 Foreground="{DynamicResource MaterialDesignBody}"/>
                         <TextBlock x:Name="UserNameText"
                                    Margin="6,0,0,0"
                                    VerticalAlignment="Center"
                                    FontSize="14"
-                                   Foreground="#231C3D"/>
+                                   Foreground="{DynamicResource MaterialDesignBody}"/>
                     </StackPanel>
                 </materialDesign:PopupBox.ToggleContent>
                 <StackPanel Margin="8">
                     <Button Content="{DynamicResource Str_Header_SignOut}"
                             Click="SignOut_Click"
                             Style="{StaticResource MaterialDesignFlatButton}"
-                            Foreground="#231C3D"/>
+                            Foreground="{DynamicResource MaterialDesignBody}"/>
                 </StackPanel>
             </materialDesign:PopupBox>
+            </Border>
 
         </Grid>
 
