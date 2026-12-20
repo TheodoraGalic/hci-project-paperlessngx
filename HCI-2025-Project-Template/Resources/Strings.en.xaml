@@ -147,4 +147,5 @@ The tag is assigned to {1} documents.</sys:String>
     <sys:String x:Key="Str_Help_Key_Search">Run search (in the search field)</sys:String>
     <sys:String x:Key="Str_Help_Key_Clear">Clear search text</sys:String>
     <sys:String x:Key="Str_Help_Key_Help">Open help</sys:String>
+    <sys:String x:Key="Str_List_SearchScopeHint">Search by</sys:String>
 </ResourceDictionary>

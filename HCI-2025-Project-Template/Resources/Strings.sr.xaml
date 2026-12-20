@@ -147,4 +147,5 @@ Tag je dodijeljen {1} dokumenata.</sys:String>
     <sys:String x:Key="Str_Help_Key_Search">Pokreni pretragu (u polju za pretragu)</sys:String>
     <sys:String x:Key="Str_Help_Key_Clear">Obriši tekst pretrage</sys:String>
     <sys:String x:Key="Str_Help_Key_Help">Otvori uputstvo</sys:String>
+    <sys:String x:Key="Str_List_SearchScopeHint">Pretraga po</sys:String>
 </ResourceDictionary>

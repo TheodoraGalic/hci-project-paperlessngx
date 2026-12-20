@@ -135,10 +135,6 @@
                        Opacity="0.7">
                 <Run Text="{DynamicResource Str_Tags_TotalCount}"/>
                 <Run Text="{Binding TotalTags, Mode=OneWay}" FontWeight="Bold"/>
-                <Run Text="{DynamicResource Str_Tags_Page}"/>
-                <Run Text="{Binding CurrentPage, Mode=OneWay}" FontWeight="Bold"/>
-                <Run Text="{DynamicResource Str_Tags_Of}"/>
-                <Run Text="{Binding TotalPages, Mode=OneWay}" FontWeight="Bold"/>
                 </TextBlock>
             </StackPanel>
             
