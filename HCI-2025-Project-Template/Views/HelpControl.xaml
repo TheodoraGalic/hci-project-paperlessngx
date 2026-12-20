@@ -1,0 +1,78 @@
+﻿<UserControl x:Class="HCI_2025_Project_Template.Views.HelpControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="600" d:DesignWidth="900">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24">
+
+            <TextBlock Text="{DynamicResource Str_Help_FunctionsTitle}"
+                       FontSize="18" FontWeight="Medium"
+                       Foreground="{DynamicResource MaterialDesignBody}"
+                       Margin="0,0,0,12"/>
+
+            <TextBlock Text="{DynamicResource Str_Help_Documents}" TextWrapping="Wrap" Margin="0,0,0,6" Foreground="{DynamicResource MaterialDesignBody}"/>
+            <TextBlock Text="{DynamicResource Str_Help_Tags}" TextWrapping="Wrap" Margin="0,0,0,6" Foreground="{DynamicResource MaterialDesignBody}"/>
+            <TextBlock Text="{DynamicResource Str_Help_Upload}" TextWrapping="Wrap" Margin="0,0,0,6" Foreground="{DynamicResource MaterialDesignBody}"/>
+            <TextBlock Text="{DynamicResource Str_Help_Processing}" TextWrapping="Wrap" Margin="0,0,0,6" Foreground="{DynamicResource MaterialDesignBody}"/>
+            <TextBlock Text="{DynamicResource Str_Help_Settings}" TextWrapping="Wrap" Margin="0,0,0,6" Foreground="{DynamicResource MaterialDesignBody}"/>
+
+            <TextBlock Text="{DynamicResource Str_Help_ShortcutsTitle}"
+                       FontSize="18" FontWeight="Medium"
+                       Foreground="{DynamicResource MaterialDesignBody}"
+                       Margin="0,24,0,12"/>
+
+            <Border BorderBrush="{DynamicResource MaterialDesignBodyLight}"
+                    BorderThickness="1" CornerRadius="8" Padding="12" HorizontalAlignment="Left">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" FontWeight="Bold" Margin="0,0,24,6" Text="{DynamicResource Str_Help_ColAction}" Foreground="{DynamicResource MaterialDesignBody}"/>
+                    <TextBlock Grid.Row="0" Grid.Column="1" FontWeight="Bold" Margin="0,0,0,6" Text="{DynamicResource Str_Help_ColShortcut}" Foreground="{DynamicResource MaterialDesignBody}"/>
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Margin="0,0,24,6" Text="{DynamicResource Str_Help_Key_Search}" Foreground="{DynamicResource MaterialDesignBody}"/>
+                    <TextBlock Grid.Row="1" Grid.Column="1" Margin="0,0,0,6" Text="Enter" Foreground="{DynamicResource MaterialDesignBody}"/>
+
+                    <TextBlock Grid.Row="2" Grid.Column="0" Margin="0,0,24,6" Text="{DynamicResource Str_Help_Key_Clear}" Foreground="{DynamicResource MaterialDesignBody}"/>
+                    <TextBlock Grid.Row="2" Grid.Column="1" Margin="0,0,0,6" Text="Escape" Foreground="{DynamicResource MaterialDesignBody}"/>
+
+                    <TextBlock Grid.Row="3" Grid.Column="0" Margin="0,0,24,6" Text="{DynamicResource Str_Menu_Documents}" Foreground="{DynamicResource MaterialDesignBody}"/>
+                    <TextBlock Grid.Row="3" Grid.Column="1" Margin="0,0,0,6" Text="Ctrl+D" Foreground="{DynamicResource MaterialDesignBody}"/>
+
+                    <TextBlock Grid.Row="4" Grid.Column="0" Margin="0,0,24,6" Text="{DynamicResource Str_Menu_Tags}" Foreground="{DynamicResource MaterialDesignBody}"/>
+                    <TextBlock Grid.Row="4" Grid.Column="1" Margin="0,0,0,6" Text="Ctrl+T" Foreground="{DynamicResource MaterialDesignBody}"/>
+
+                    <TextBlock Grid.Row="5" Grid.Column="0" Margin="0,0,24,6" Text="{DynamicResource Str_Menu_Upload}" Foreground="{DynamicResource MaterialDesignBody}"/>
+                    <TextBlock Grid.Row="5" Grid.Column="1" Margin="0,0,0,6" Text="Ctrl+U" Foreground="{DynamicResource MaterialDesignBody}"/>
+
+                    <TextBlock Grid.Row="6" Grid.Column="0" Margin="0,0,24,6" Text="{DynamicResource Str_Menu_Processing}" Foreground="{DynamicResource MaterialDesignBody}"/>
+                    <TextBlock Grid.Row="6" Grid.Column="1" Margin="0,0,0,6" Text="Ctrl+P" Foreground="{DynamicResource MaterialDesignBody}"/>
+
+                    <TextBlock Grid.Row="7" Grid.Column="0" Margin="0,0,24,6" Text="{DynamicResource Str_Menu_Settings}" Foreground="{DynamicResource MaterialDesignBody}"/>
+                    <TextBlock Grid.Row="7" Grid.Column="1" Margin="0,0,0,6" Text="Ctrl+S" Foreground="{DynamicResource MaterialDesignBody}"/>
+
+                    <TextBlock Grid.Row="8" Grid.Column="0" Margin="0,0,24,0" Text="{DynamicResource Str_Help_Key_Help}" Foreground="{DynamicResource MaterialDesignBody}"/>
+                    <TextBlock Grid.Row="8" Grid.Column="1" Text="Ctrl+H" Foreground="{DynamicResource MaterialDesignBody}"/>
+                </Grid>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

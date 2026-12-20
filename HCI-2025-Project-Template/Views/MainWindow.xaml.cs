@@ -135,6 +135,7 @@ public partial class MainWindow : Window
                 "Tagovi" => "Str_Menu_Tags",
                 "Upload" => "Str_Title_Upload",
                 "Pending" => "Str_Menu_Processing",
+                "Help" => "Str_Menu_Help",
                 "Settings" => "Str_Menu_Settings",
                 _ => null
             };
@@ -189,6 +190,7 @@ public partial class MainWindow : Window
             Key.U => "Upload",
             Key.P => "Pending",
             Key.S => "Settings",
+            Key.H => "Help",
             _ => null
         };
 
@@ -240,6 +242,11 @@ public partial class MainWindow : Window
                 case "Pending":
                     PageTitle.Text = LocalizationService.Get("Str_Menu_Processing");
                     MainContent.Content = new PendingUploadsControl(_uploadMonitor, id => _ = OpenUploadedDocumentAsync(id));
+                    break;
+
+                case "Help":
+                    PageTitle.Text = LocalizationService.Get("Str_Menu_Help");
+                    MainContent.Content = new HelpControl();
                     break;
 
                 case "Settings":

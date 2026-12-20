@@ -134,4 +134,17 @@ Tag je dodijeljen {1} dokumenata.</sys:String>
     <sys:String x:Key="Str_Pending_Open">Otvori</sys:String>
     <sys:String x:Key="Str_Pending_Empty">Nema dokumenata u obradi ni obrađenih danas.</sys:String>
     <sys:String x:Key="Str_Pending_Timeout">Obrada je predugo trajala.</sys:String>
+    <sys:String x:Key="Str_Menu_Help">Uputstvo</sys:String>
+    <sys:String x:Key="Str_Help_FunctionsTitle">Pregled funkcija</sys:String>
+    <sys:String x:Key="Str_Help_Documents">Dokumenti: pregled, pretraga po naslovu, sadržaju ili oboje, filtriranje po tagu, tipu i korespondentu, te kartični ili tabelarni prikaz.</sys:String>
+    <sys:String x:Key="Str_Help_Tags">Tagovi: kreiranje, izmjena i brisanje tagova.</sys:String>
+    <sys:String x:Key="Str_Help_Upload">Otpremi: slanje dokumenta u Paperless uz unos naslova i provjeru fajla i naslova.</sys:String>
+    <sys:String x:Key="Str_Help_Processing">U obradi: dokumenti koji se trenutno obrađuju i oni obrađeni danas.</sys:String>
+    <sys:String x:Key="Str_Help_Settings">Podešavanja: svijetla ili tamna tema, boja teme i jezik aplikacije.</sys:String>
+    <sys:String x:Key="Str_Help_ShortcutsTitle">Tastaturne prečice</sys:String>
+    <sys:String x:Key="Str_Help_ColAction">Radnja</sys:String>
+    <sys:String x:Key="Str_Help_ColShortcut">Prečica</sys:String>
+    <sys:String x:Key="Str_Help_Key_Search">Pokreni pretragu (u polju za pretragu)</sys:String>
+    <sys:String x:Key="Str_Help_Key_Clear">Obriši tekst pretrage</sys:String>
+    <sys:String x:Key="Str_Help_Key_Help">Otvori uputstvo</sys:String>
 </ResourceDictionary>

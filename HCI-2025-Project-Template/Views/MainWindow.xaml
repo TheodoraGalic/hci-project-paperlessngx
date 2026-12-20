@@ -145,6 +145,15 @@
                                    Visibility="{Binding IsMenuExpanded, Converter={StaticResource BoolToVisibilityConverter}}"/>
                                 </StackPanel>
                             </ListBoxItem>
+                            <ListBoxItem Tag="Help">
+                                <StackPanel Orientation="Horizontal">
+                                    <materialDesign:PackIcon Kind="HelpCircleOutline" Width="24"/>
+                                    <TextBlock Text="{DynamicResource Str_Menu_Help}"
+                                   Foreground="{DynamicResource MaterialDesignBody}"
+                                   Margin="10,0,0,0"
+                                   Visibility="{Binding IsMenuExpanded, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                </StackPanel>
+                            </ListBoxItem>
                         </ListBox>
                     </StackPanel>
                 </Grid>

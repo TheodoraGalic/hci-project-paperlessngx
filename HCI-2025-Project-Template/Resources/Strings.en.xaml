@@ -134,4 +134,17 @@ The tag is assigned to {1} documents.</sys:String>
     <sys:String x:Key="Str_Pending_Open">Open</sys:String>
     <sys:String x:Key="Str_Pending_Empty">No documents in processing or processed today.</sys:String>
     <sys:String x:Key="Str_Pending_Timeout">Processing took too long.</sys:String>
+    <sys:String x:Key="Str_Menu_Help">Help</sys:String>
+    <sys:String x:Key="Str_Help_FunctionsTitle">Overview of features</sys:String>
+    <sys:String x:Key="Str_Help_Documents">Documents: browsing, search by title, content or both, filtering by tag, type and correspondent, and card or table view.</sys:String>
+    <sys:String x:Key="Str_Help_Tags">Tags: create, edit and delete tags.</sys:String>
+    <sys:String x:Key="Str_Help_Upload">Upload: send a document to Paperless with a title, and check the file and title.</sys:String>
+    <sys:String x:Key="Str_Help_Processing">Processing: documents currently being processed and those processed today.</sys:String>
+    <sys:String x:Key="Str_Help_Settings">Settings: light or dark theme, theme colour and application language.</sys:String>
+    <sys:String x:Key="Str_Help_ShortcutsTitle">Keyboard shortcuts</sys:String>
+    <sys:String x:Key="Str_Help_ColAction">Action</sys:String>
+    <sys:String x:Key="Str_Help_ColShortcut">Shortcut</sys:String>
+    <sys:String x:Key="Str_Help_Key_Search">Run search (in the search field)</sys:String>
+    <sys:String x:Key="Str_Help_Key_Clear">Clear search text</sys:String>
+    <sys:String x:Key="Str_Help_Key_Help">Open help</sys:String>
 </ResourceDictionary>
