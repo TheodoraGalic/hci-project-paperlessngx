@@ -67,8 +67,6 @@
     <sys:String x:Key="Str_Tags_Matching">Matching</sys:String>
     <sys:String x:Key="Str_Tags_Add">Dodaj tag</sys:String>
     <sys:String x:Key="Str_Tags_TotalCount">Ukupno tagova: </sys:String>
-    <sys:String x:Key="Str_Tags_Page"> | Stranica </sys:String>
-    <sys:String x:Key="Str_Tags_Of"> od </sys:String>
     <sys:String x:Key="Str_Tags_DocumentCount">Broj dokumenata</sys:String>
     <sys:String x:Key="Str_Tags_DeleteTooltip">Obriši tag</sys:String>
     <sys:String x:Key="Str_Tags_LoadError">Greška pri učitavanju tagova:

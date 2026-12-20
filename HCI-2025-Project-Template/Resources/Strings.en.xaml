@@ -67,8 +67,6 @@
     <sys:String x:Key="Str_Tags_Matching">Matching</sys:String>
     <sys:String x:Key="Str_Tags_Add">Add tag</sys:String>
     <sys:String x:Key="Str_Tags_TotalCount">Total tags: </sys:String>
-    <sys:String x:Key="Str_Tags_Page"> | Page </sys:String>
-    <sys:String x:Key="Str_Tags_Of"> of </sys:String>
     <sys:String x:Key="Str_Tags_DocumentCount">Document count</sys:String>
     <sys:String x:Key="Str_Tags_DeleteTooltip">Delete tag</sys:String>
     <sys:String x:Key="Str_Tags_LoadError">Error loading tags:
