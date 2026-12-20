@@ -101,6 +101,8 @@ The tag is assigned to {1} documents.</sys:String>
     <sys:String x:Key="Str_Upload_FormatNotSupported">Format '{0}' is not supported. Allowed formats: pdf, png, jpg, tif, txt.</sys:String>
     <sys:String x:Key="Str_Upload_FileTooLarge">The file is larger than 50 MB.</sys:String>
     <sys:String x:Key="Str_Upload_TitleRequired">Enter a document title.</sys:String>
+    <sys:String x:Key="Str_Upload_FileEmpty">The selected file is empty. Choose another file.</sys:String>
+    <sys:String x:Key="Str_Upload_TitleTaken">A document with this title already exists. Change the title.</sys:String>
     <sys:String x:Key="Str_Upload_TitleTooLong">The title can have at most {0} characters.</sys:String>
     <sys:String x:Key="Str_Upload_Sending">Sending file...</sys:String>
     <sys:String x:Key="Str_Upload_SendingPercent">Sending file... {0}%</sys:String>

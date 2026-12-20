@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using System.IO;
+using System.Threading;
 using System.Windows.Input;
 using HCI_2025_Project_Template.Commands;
 using HCI_2025_Project_Template.Models;
@@ -23,6 +24,9 @@ public class UploadDocumentViewModel : BaseViewModel
     private string _statusMessage = string.Empty;
     private double _uploadProgress;
     private bool _isUploading;
+    private string _titleErrorMessage = string.Empty;
+    private bool _titleTaken;
+    private CancellationTokenSource _titleCheckCts;
 
     public UploadDocumentViewModel(DocumentUploadService uploadService,
                                    DocumentTypesService documentTypesService,
@@ -42,7 +46,14 @@ public class UploadDocumentViewModel : BaseViewModel
     public string Title
     {
         get => _title;
-        set { _title = value; OnPropertyChanged(); RaiseCanUpload(); }
+        set { _title = value; OnPropertyChanged(); RaiseCanUpload(); ScheduleTitleCheck(); }
+    }
+
+    // Poruka ispod polja za naslov (npr. naslov već postoji)
+    public string TitleErrorMessage
+    {
+        get => _titleErrorMessage;
+        private set { _titleErrorMessage = value; OnPropertyChanged(); }
     }
 
     public DocumentType SelectedDocumentType
@@ -81,7 +92,7 @@ public class UploadDocumentViewModel : BaseViewModel
         set { _isUploading = value; OnPropertyChanged(); RaiseCanUpload(); }
     }
 
-    public bool CanUpload => _filePath != null && !string.IsNullOrWhiteSpace(Title) && !IsUploading;
+    public bool CanUpload => _filePath != null && !string.IsNullOrWhiteSpace(Title) && !_titleTaken && !IsUploading;
 
     // Poziva View, i iz file pickera i iz drag & drop-a
     public void SetFile(string path)
@@ -96,9 +107,9 @@ public class UploadDocumentViewModel : BaseViewModel
         ErrorMessage = string.Empty;
         _filePath = path;
 
-        // Naslov se popunjava iz imena fajla, ali korisnik ga može promijeniti
-        if (string.IsNullOrWhiteSpace(Title))
-            Title = Path.GetFileNameWithoutExtension(path);
+        // Naslov se odmah postavlja iz imena novog fajla (korisnik ga može promijeniti),
+        // a promjena naslova pokreće provjeru duplikata
+        Title = Path.GetFileNameWithoutExtension(path);
 
         OnPropertyChanged(nameof(FileName));
         RaiseCanUpload();
@@ -109,6 +120,9 @@ public class UploadDocumentViewModel : BaseViewModel
         var extension = Path.GetExtension(path).ToLowerInvariant();
         if (!AllowedExtensions.Contains(extension))
             return string.Format(LocalizationService.Get("Str_Upload_FormatNotSupported"), extension);
+
+        if (new FileInfo(path).Length == 0)
+            return LocalizationService.Get("Str_Upload_FileEmpty");
 
         if (new FileInfo(path).Length > MaxFileSizeBytes)
             return LocalizationService.Get("Str_Upload_FileTooLarge");
@@ -127,6 +141,44 @@ public class UploadDocumentViewModel : BaseViewModel
         return null;
     }
 
+    // Naslov se provjerava dok korisnik kuca, pa se zahtjev ne šalje na svako slovo
+    private void ScheduleTitleCheck()
+    {
+        _titleCheckCts?.Cancel();
+        _titleCheckCts = null;
+
+        if (string.IsNullOrWhiteSpace(Title))
+        {
+            ApplyTitleResult(false);
+            return;
+        }
+
+        var cts = _titleCheckCts = new CancellationTokenSource();
+        _ = CheckTitleAsync(Title.Trim(), cts.Token);
+    }
+
+    private async Task CheckTitleAsync(string title, CancellationToken token)
+    {
+        try
+        {
+            await Task.Delay(500, token);
+            bool exists = await _uploadService.TitleExistsAsync(title, token);
+            if (!token.IsCancellationRequested)
+                ApplyTitleResult(exists);
+        }
+        catch (OperationCanceledException)
+        {
+            // Korisnik je promijenio naslov prije kraja provjere
+        }
+    }
+
+    private void ApplyTitleResult(bool exists)
+    {
+        _titleTaken = exists;
+        TitleErrorMessage = exists ? LocalizationService.Get("Str_Upload_TitleTaken") : string.Empty;
+        RaiseCanUpload();
+    }
+
     private async Task UploadAsync()
     {
         var formError = ValidateForm();
@@ -137,6 +189,13 @@ public class UploadDocumentViewModel : BaseViewModel
         }
 
         var title = Title.Trim();
+
+        // Provjera još jednom prije slanja, jer je između kucanja i klika mogao neko drugi dodati dokument
+        if (await _uploadService.TitleExistsAsync(title))
+        {
+            ApplyTitleResult(true);
+            return;
+        }
 
         try
         {

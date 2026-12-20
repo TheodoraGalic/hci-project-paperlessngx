@@ -101,6 +101,8 @@ Tag je dodijeljen {1} dokumenata.</sys:String>
     <sys:String x:Key="Str_Upload_FormatNotSupported">Format '{0}' nije podržan. Dozvoljeni formati: pdf, png, jpg, tif, txt.</sys:String>
     <sys:String x:Key="Str_Upload_FileTooLarge">Fajl je veći od 50 MB.</sys:String>
     <sys:String x:Key="Str_Upload_TitleRequired">Unesite naslov dokumenta.</sys:String>
+    <sys:String x:Key="Str_Upload_FileEmpty">Izabrani fajl je prazan. Izaberi drugi fajl.</sys:String>
+    <sys:String x:Key="Str_Upload_TitleTaken">Dokument sa ovim naslovom već postoji. Promijeni naslov.</sys:String>
     <sys:String x:Key="Str_Upload_TitleTooLong">Naslov može imati najviše {0} karaktera.</sys:String>
     <sys:String x:Key="Str_Upload_Sending">Slanje fajla...</sys:String>
     <sys:String x:Key="Str_Upload_SendingPercent">Slanje fajla... {0}%</sys:String>

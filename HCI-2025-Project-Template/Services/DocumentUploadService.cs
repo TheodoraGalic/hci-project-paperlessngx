@@ -105,6 +105,29 @@ public class DocumentUploadService
         }
     }
 
+    // Provjerava da li već postoji dokument sa istim naslovom.
+    // Paperless dozvoljava iste naslove, pa se provjera radi u aplikaciji.
+    public async Task<bool> TitleExistsAsync(string title, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            var response = await _httpClient.GetAsync(
+                $"{DocumentsUrl}?title__iexact={Uri.EscapeDataString(title)}&page_size=1", cancellationToken);
+
+            if (!response.IsSuccessStatusCode)
+                return false;
+
+            var body = await response.Content.ReadAsStringAsync(cancellationToken);
+            using var json = JsonDocument.Parse(body);
+
+            return json.RootElement.TryGetProperty("count", out var count) && count.GetInt32() > 0;
+        }
+        catch (HttpRequestException)
+        {
+            return false; // ako provjera ne uspije, slanje i dalje odlučuje server
+        }
+    }
+
     // Traži najnoviji dokument sa tim naslovom koji je dodat posle slanja.
     private async Task<int?> FindNewDocumentIdAsync(string title, DateTime sentAt, CancellationToken cancellationToken)
     {

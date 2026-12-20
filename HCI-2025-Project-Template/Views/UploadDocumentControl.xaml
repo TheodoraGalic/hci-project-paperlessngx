@@ -39,6 +39,11 @@
                      Margin="0,20,0,0"
                      Padding="12,5"/>
 
+            <TextBlock Text="{Binding TitleErrorMessage}"
+                       Foreground="{DynamicResource MaterialDesignValidationErrorBrush}"
+                       TextWrapping="Wrap"
+                       Margin="0,4,0,0"/>
+
             <ComboBox materialDesign:HintAssist.Hint="{DynamicResource Str_Upload_TypeHint}"
                       Style="{StaticResource MaterialDesignOutlinedComboBox}"
                       Foreground="{DynamicResource MaterialDesignBody}"
