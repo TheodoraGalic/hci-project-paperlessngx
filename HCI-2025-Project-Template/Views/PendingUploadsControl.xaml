@@ -12,36 +12,172 @@
         <converter:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
     </UserControl.Resources>
 
-    <Grid Margin="16">
+    <Grid>
+        <!-- ===================== TABELA ===================== -->
+        <Border BorderBrush="{DynamicResource MaterialDesignBodyLight}"
+                BorderThickness="1"
+                CornerRadius="8"
+                Margin="15"
+                ClipToBounds="True">
+            <DockPanel>
+
+                <!-- PAGINACIJA -->
+                <StackPanel DockPanel.Dock="Bottom"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            Margin="2,2,12,2"
+                            VerticalAlignment="Center">
+
+                    <Button Content="«"
+                            Command="{Binding PreviousPageCommand}"
+                            IsEnabled="{Binding CanGoPrevious}"
+                            Style="{StaticResource MaterialDesignOutlinedButton}"
+                            Width="24"
+                            Height="24"
+                            Padding="0"
+                            Margin="2"/>
+
+                    <ItemsControl ItemsSource="{Binding PageNumbersWithSelection}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button x:Name="PageNumberButton"
+                                        Content="{Binding Label}"
+                                        Width="24"
+                                        Height="24"
+                                        Padding="0"
+                                        Margin="2"
+                                        Command="{Binding DataContext.GoToPageCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding Number}">
+                                    <Button.Style>
+                                        <Style TargetType="Button" BasedOn="{StaticResource MaterialDesignOutlinedButton}">
+                                            <Setter Property="Background" Value="Transparent"/>
+                                            <Setter Property="Foreground" Value="{DynamicResource MaterialDesignBody}"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                                    <Setter Property="Background" Value="{DynamicResource MaterialDesignBody}"/>
+                                                    <Setter Property="Foreground" Value="{DynamicResource MaterialDesignPaper}"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding IsEllipsis}" Value="True">
+                                                    <Setter Property="IsHitTestVisible" Value="False"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Button.Style>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <TextBlock Text="..."
+                               VerticalAlignment="Center"
+                               Margin="5,0"
+                               FontSize="16"
+                               Foreground="{DynamicResource MaterialDesignBody}"
+                               Visibility="{Binding ShowEndDots, Converter={StaticResource BoolToVisibilityConverter}}"/>
+
+                    <Button Content="{Binding TotalPages}"
+                            Width="24"
+                            Height="24"
+                            Padding="0"
+                            Margin="2"
+                            Command="{Binding GoToPageCommand}"
+                            CommandParameter="{Binding TotalPages}"
+                            Visibility="{Binding ShowLastPage, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource MaterialDesignOutlinedButton}">
+                                <Setter Property="Background" Value="Transparent"/>
+                                <Setter Property="Foreground" Value="{DynamicResource MaterialDesignBody}"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsLastPageSelected}" Value="True">
+                                        <Setter Property="Background" Value="{DynamicResource MaterialDesignBody}"/>
+                                        <Setter Property="Foreground" Value="{DynamicResource MaterialDesignPaper}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+
+                    <Button Content="»"
+                            Command="{Binding NextPageCommand}"
+                            IsEnabled="{Binding CanGoNext}"
+                            Style="{StaticResource MaterialDesignRaisedButton}"
+                            Width="24"
+                            Height="24"
+                            Padding="0"
+                            Margin="2"/>
+
+                </StackPanel>
+
+                <!-- DATAGRID -->
+                <DataGrid x:Name="PendingGrid"
+                          ItemsSource="{Binding Rows}"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          CanUserAddRows="False"
+                          SelectionMode="Single"
+                          GridLinesVisibility="Horizontal"
+                          HorizontalGridLinesBrush="{DynamicResource MaterialDesignBodyLight}"
+                          RowHeaderWidth="0"
+                          Style="{StaticResource MaterialDesignDataGrid}">
+                    <DataGrid.Resources>
+                        <Style x:Key="CenterCell" TargetType="DataGridCell" BasedOn="{StaticResource {x:Type DataGridCell}}">
+                            <Setter Property="Padding" Value="6,0"/>
+                            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                        </Style>
+                        <Style x:Key="CenterHeader" TargetType="DataGridColumnHeader" BasedOn="{StaticResource {x:Type DataGridColumnHeader}}">
+                            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                        </Style>
+                    </DataGrid.Resources>
+                    <DataGrid.CellStyle>
+                        <Style TargetType="DataGridCell" BasedOn="{StaticResource {x:Type DataGridCell}}">
+                            <Setter Property="Padding" Value="6,0"/>
+                        </Style>
+                    </DataGrid.CellStyle>
+                    <DataGrid.RowStyle>
+                        <Style TargetType="DataGridRow" BasedOn="{StaticResource {x:Type DataGridRow}}">
+                            <Setter Property="MinHeight" Value="22"/>
+                            <Style.Triggers>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter Property="Background" Value="{DynamicResource PrimaryHueMidBrush}"/>
+                                    <Setter Property="Foreground" Value="{DynamicResource PrimaryHueMidForegroundBrush}"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGrid.RowStyle>
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="{DynamicResource Str_Pending_ColTitle}" Binding="{Binding Title}" Width="*"/>
+                        <DataGridTextColumn Header="{DynamicResource Str_Pending_ColSent}" Binding="{Binding SentAt}" Width="Auto"
+                                            CellStyle="{StaticResource CenterCell}" HeaderStyle="{StaticResource CenterHeader}"/>
+                        <DataGridTextColumn Header="{DynamicResource Str_Pending_ColStatus}" Binding="{Binding Status}" Width="Auto"
+                                            CellStyle="{StaticResource CenterCell}" HeaderStyle="{StaticResource CenterHeader}"/>
+                        <DataGridTextColumn Header="{DynamicResource Str_Pending_ColDetails}" Binding="{Binding Details}" Width="2*"/>
+                        <DataGridTemplateColumn Width="Auto" CellStyle="{StaticResource CenterCell}">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Content="{DynamicResource Str_Pending_Open}"
+                                            Style="{StaticResource MaterialDesignFlatButton}"
+                                            Click="OpenButton_Click"
+                                            Tag="{Binding DocumentId}"
+                                            Visibility="{Binding CanOpen, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+            </DockPanel>
+        </Border>
+
         <TextBlock x:Name="EmptyText"
                    Text="{DynamicResource Str_Pending_Empty}"
                    Foreground="{DynamicResource MaterialDesignBody}"
                    HorizontalAlignment="Center"
                    VerticalAlignment="Center"
                    Visibility="Collapsed"/>
-
-        <DataGrid x:Name="PendingGrid"
-                  AutoGenerateColumns="False"
-                  IsReadOnly="True"
-                  CanUserAddRows="False"
-                  HeadersVisibility="Column">
-            <DataGrid.Columns>
-                <DataGridTextColumn Header="{DynamicResource Str_Pending_ColTitle}" Binding="{Binding Title}" Width="*"/>
-                <DataGridTextColumn Header="{DynamicResource Str_Pending_ColSent}" Binding="{Binding SentAt}" Width="Auto"/>
-                <DataGridTextColumn Header="{DynamicResource Str_Pending_ColStatus}" Binding="{Binding Status}" Width="Auto"/>
-                <DataGridTextColumn Header="{DynamicResource Str_Pending_ColDetails}" Binding="{Binding Details}" Width="*"/>
-                <DataGridTemplateColumn Width="Auto">
-                    <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate>
-                            <Button Content="{DynamicResource Str_Pending_Open}"
-                                    Style="{StaticResource MaterialDesignFlatButton}"
-                                    Click="OpenButton_Click"
-                                    Tag="{Binding DocumentId}"
-                                    Visibility="{Binding CanOpen, Converter={StaticResource BoolToVisibilityConverter}}"/>
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                </DataGridTemplateColumn>
-            </DataGrid.Columns>
-        </DataGrid>
     </Grid>
 </UserControl>

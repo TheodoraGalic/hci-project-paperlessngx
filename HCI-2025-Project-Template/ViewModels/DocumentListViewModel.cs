@@ -336,6 +336,8 @@ public class DocumentListViewModel : BaseViewModel
             });
         ClearSearchCommand = new AsyncRelayCommand<object>(_ =>
         {
+            // Prvo prazni tekst u polju (i on može biti neprimijenjen), pa upit
+            SearchInput = string.Empty;
             SearchQuery = string.Empty;
             return Task.CompletedTask;
         });

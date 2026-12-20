@@ -22,7 +22,7 @@ public partial class PendingUploadsControl : UserControl
         _monitor = monitor;
         _openDocument = openDocument;
         _viewModel = new PendingUploadsViewModel(monitor);
-        PendingGrid.ItemsSource = _viewModel.Rows;
+        DataContext = _viewModel;
 
         Refresh();
 
