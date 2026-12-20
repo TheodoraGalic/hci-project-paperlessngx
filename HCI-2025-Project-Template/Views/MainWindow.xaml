@@ -12,6 +12,16 @@
 
     <Window.Resources>
         <local:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+        <Style x:Key="MenuItemStyle" TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="8,8"/>
+            <Style.Triggers>
+                <!-- Prošireni meni: sadržaj poravnat lijevo -->
+                <DataTrigger Binding="{Binding DataContext.IsMenuExpanded, RelativeSource={RelativeSource AncestorType=ListBox}}" Value="True">
+                    <Setter Property="HorizontalContentAlignment" Value="Left"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
     </Window.Resources>
     <Grid Background="{DynamicResource MaterialDesignPrimary}">
 
@@ -96,21 +106,16 @@
 
             <!-- ===== MENU ===== -->
             <Grid Grid.Column="0" Width="{Binding DrawerWidth}" Background="{DynamicResource MaterialDesignPaper}">
-                    <StackPanel>
-                        <ListBox x:Name="MenuList" SelectionChanged="MenuList_SelectionChanged">
-                            <!-- Sklopljen meni: ikonica centrirana. Prošireni meni: sadržaj poravnat lijevo -->
-                            <ListBox.ItemContainerStyle>
-                                <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
-                                    <Setter Property="HorizontalContentAlignment" Value="Center"/>
-                                    <Setter Property="Padding" Value="8,8"/>
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding DataContext.IsMenuExpanded, RelativeSource={RelativeSource AncestorType=ListBox}}" Value="True">
-                                            <Setter Property="HorizontalContentAlignment" Value="Left"/>
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </ListBox.ItemContainerStyle>
-                            <ListBoxItem Tag="Documents">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Glavne stavke na vrhu -->
+                <ListBox x:Name="MenuList" Grid.Row="0"
+                         ItemContainerStyle="{StaticResource MenuItemStyle}"
+                         SelectionChanged="MenuList_SelectionChanged">
+                    <ListBoxItem Tag="Documents">
                                 <StackPanel Orientation="Horizontal">
                                     <materialDesign:PackIcon Kind="FileDocumentOutline" Width="24"/>
                                     <TextBlock Text="{DynamicResource Str_Menu_Documents}"
@@ -119,8 +124,7 @@
                                    Visibility="{Binding IsMenuExpanded, Converter={StaticResource BoolToVisibilityConverter}}"/>
                                 </StackPanel>
                             </ListBoxItem>
-
-                            <ListBoxItem Tag="Tagovi">
+                    <ListBoxItem Tag="Tagovi">
                                 <StackPanel Orientation="Horizontal">
                                     <materialDesign:PackIcon Kind="TagOutline" Width="24"/>
                                     <TextBlock Text="{DynamicResource Str_Menu_Tags}"
@@ -129,8 +133,7 @@
                                    Visibility="{Binding IsMenuExpanded, Converter={StaticResource BoolToVisibilityConverter}}"/>
                                 </StackPanel>
                             </ListBoxItem>
-
-                            <ListBoxItem Tag="Upload">
+                    <ListBoxItem Tag="Upload">
                                 <StackPanel Orientation="Horizontal">
                                     <materialDesign:PackIcon Kind="FileUploadOutline" Width="24"/>
                                     <TextBlock Text="{DynamicResource Str_Menu_Upload}"
@@ -139,8 +142,7 @@
                                    Visibility="{Binding IsMenuExpanded, Converter={StaticResource BoolToVisibilityConverter}}"/>
                                 </StackPanel>
                             </ListBoxItem>
-
-                            <ListBoxItem Tag="Pending">
+                    <ListBoxItem Tag="Pending">
                                 <StackPanel Orientation="Horizontal">
                                     <materialDesign:PackIcon Kind="ProgressUpload" Width="24"/>
                                     <TextBlock Text="{DynamicResource Str_Menu_Processing}"
@@ -149,17 +151,13 @@
                                    Visibility="{Binding IsMenuExpanded, Converter={StaticResource BoolToVisibilityConverter}}"/>
                                 </StackPanel>
                             </ListBoxItem>
+                </ListBox>
 
-                            <ListBoxItem Tag="Settings">
-                                <StackPanel Orientation="Horizontal">
-                                    <materialDesign:PackIcon Kind="CogOutline" Width="24"/>
-                                    <TextBlock Text="{DynamicResource Str_Menu_Settings}"
-                                   Foreground="{DynamicResource MaterialDesignBody}"
-                                   Margin="10,0,0,0"
-                                   Visibility="{Binding IsMenuExpanded, Converter={StaticResource BoolToVisibilityConverter}}"/>
-                                </StackPanel>
-                            </ListBoxItem>
-                            <ListBoxItem Tag="Help">
+                <!-- Uputstvo i Podešavanja na dnu -->
+                <ListBox x:Name="MenuListBottom" Grid.Row="1"
+                         ItemContainerStyle="{StaticResource MenuItemStyle}"
+                         SelectionChanged="MenuList_SelectionChanged">
+                    <ListBoxItem Tag="Help">
                                 <StackPanel Orientation="Horizontal">
                                     <materialDesign:PackIcon Kind="HelpCircleOutline" Width="24"/>
                                     <TextBlock Text="{DynamicResource Str_Menu_Help}"
@@ -168,9 +166,17 @@
                                    Visibility="{Binding IsMenuExpanded, Converter={StaticResource BoolToVisibilityConverter}}"/>
                                 </StackPanel>
                             </ListBoxItem>
-                        </ListBox>
-                    </StackPanel>
-                </Grid>
+                    <ListBoxItem Tag="Settings">
+                                <StackPanel Orientation="Horizontal">
+                                    <materialDesign:PackIcon Kind="CogOutline" Width="24"/>
+                                    <TextBlock Text="{DynamicResource Str_Menu_Settings}"
+                                   Foreground="{DynamicResource MaterialDesignBody}"
+                                   Margin="10,0,0,0"
+                                   Visibility="{Binding IsMenuExpanded, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                </StackPanel>
+                            </ListBoxItem>
+                </ListBox>
+            </Grid>
 
             <!-- ===== CONTENT ===== -->
             <Grid Grid.Column="1" Background="{DynamicResource MaterialDesignBackground}">

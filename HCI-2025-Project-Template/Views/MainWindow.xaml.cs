@@ -127,7 +127,7 @@ public partial class MainWindow : Window
             return;
         }
 
-        if (MenuList.SelectedItem is ListBoxItem item)
+        if (GetSelectedMenuItem() is ListBoxItem item)
         {
             string key = item.Tag?.ToString() switch
             {
@@ -197,63 +197,72 @@ public partial class MainWindow : Window
         if (page == null)
             return;
 
-        var item = MenuList.Items.OfType<ListBoxItem>().FirstOrDefault(i => (string)i.Tag == page);
+        var item = MenuList.Items.OfType<ListBoxItem>()
+            .Concat(MenuListBottom.Items.OfType<ListBoxItem>())
+            .FirstOrDefault(i => (string)i.Tag == page);
         if (item == null)
             return;
 
         // Reset izbora omogućava da se stranica otvori i kad je već izabrana (npr. iz detalja dokumenta)
-        MenuList.SelectedItem = null;
-        MenuList.SelectedItem = item;
+        var owner = (ListBox)ItemsControl.ItemsControlFromItemContainer(item);
+        owner.SelectedItem = null;
+        owner.SelectedItem = item;
         e.Handled = true;
     }
 
+    private ListBoxItem GetSelectedMenuItem() => (MenuList.SelectedItem ?? MenuListBottom.SelectedItem) as ListBoxItem;
+
     private void MenuList_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (MenuList.SelectedItem is ListBoxItem item)
+        if (sender is not ListBox list || list.SelectedItem is not ListBoxItem item)
+            return;
+
+        // Izabrana stavka je samo u jednoj listi, pa se u drugoj poništava
+        var other = list == MenuList ? MenuListBottom : MenuList;
+        other.SelectedItem = null;
+
+        string page = item.Tag.ToString();
+
+        // Sklони obavještenje pri sljedećoj akciji
+        NotificationService.Dismiss();
+
+        // Zatvori meni nakon izbora opcije
+        if (_menuReady && DataContext is MainWindowModel model)
         {
-            string page = item.Tag.ToString();
+            model.IsMenuExpanded = false;
+        }
 
-            // Sklони obavještenje pri sljedećoj akciji
-            NotificationService.Dismiss();
+        switch (page)
+        {
+            case "Documents":
+                PageTitle.Text = LocalizationService.Get("Str_Menu_Documents");
+                MainContent.Content = _documentListControl;
+                break;
 
-            // Zatvori meni nakon izbora opcije
-            if (_menuReady && DataContext is MainWindowModel model)
-            {
-                model.IsMenuExpanded = false;
-            }
+            case "Tagovi":
+                PageTitle.Text = LocalizationService.Get("Str_Menu_Tags");
+                MainContent.Content = new TagManagementControl();
+                break;
 
-            switch (page)
-            {
-                case "Documents":
-                    PageTitle.Text = LocalizationService.Get("Str_Menu_Documents");
-                    MainContent.Content = _documentListControl;
-                    break;
+            case "Upload":
+                PageTitle.Text = LocalizationService.Get("Str_Title_Upload");
+                MainContent.Content = CreateUploadControl();
+                break;
 
-                case "Tagovi":
-                    PageTitle.Text = LocalizationService.Get("Str_Menu_Tags");
-                    MainContent.Content = new TagManagementControl();
-                    break;
+            case "Pending":
+                PageTitle.Text = LocalizationService.Get("Str_Menu_Processing");
+                MainContent.Content = new PendingUploadsControl(_uploadMonitor, id => _ = OpenUploadedDocumentAsync(id));
+                break;
 
-                case "Upload":
-                    PageTitle.Text = LocalizationService.Get("Str_Title_Upload");
-                    MainContent.Content = CreateUploadControl();
-                    break;
+            case "Help":
+                PageTitle.Text = LocalizationService.Get("Str_Menu_Help");
+                MainContent.Content = new HelpControl();
+                break;
 
-                case "Pending":
-                    PageTitle.Text = LocalizationService.Get("Str_Menu_Processing");
-                    MainContent.Content = new PendingUploadsControl(_uploadMonitor, id => _ = OpenUploadedDocumentAsync(id));
-                    break;
-
-                case "Help":
-                    PageTitle.Text = LocalizationService.Get("Str_Menu_Help");
-                    MainContent.Content = new HelpControl();
-                    break;
-
-                case "Settings":
-                    PageTitle.Text = LocalizationService.Get("Str_Menu_Settings");
-                    MainContent.Content = new SettingsControl();
-                    break;
-            }
+            case "Settings":
+                PageTitle.Text = LocalizationService.Get("Str_Menu_Settings");
+                MainContent.Content = new SettingsControl();
+                break;
         }
     }
 }

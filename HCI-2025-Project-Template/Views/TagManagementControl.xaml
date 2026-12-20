@@ -14,7 +14,7 @@
     </UserControl.Resources>
 
     <materialDesign:DialogHost Identifier="TagDialogHost">
-    <DockPanel Background="{DynamicResource MaterialDesignPaper}">
+    <DockPanel Background="{DynamicResource MaterialDesignBackground}">
 
         <!-- ===================== TOP BAR ===================== -->
         <Grid DockPanel.Dock="Top" Margin="15">

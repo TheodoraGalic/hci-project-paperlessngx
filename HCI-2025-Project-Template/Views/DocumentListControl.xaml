@@ -19,7 +19,7 @@
 
     </UserControl.Resources>
 
-    <DockPanel Background="{DynamicResource MaterialDesignPaper}">
+    <DockPanel Background="{DynamicResource MaterialDesignBackground}">
 
         <!-- ===================== TOP BAR ===================== -->
 
