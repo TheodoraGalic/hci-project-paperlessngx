@@ -2,7 +2,9 @@
 using HCI_2025_Project_Template.Services;
 using HCI_2025_Project_Template.ViewModels;
 using System.Windows;
+using System.Linq;
 using System.Windows.Controls;
+using System.Windows.Input;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace HCI_2025_Project_Template.Views;
@@ -23,6 +25,9 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         DataContext = new MainWindowModel();
+
+        // Prečice: Ctrl+D, Ctrl+T, Ctrl+U, Ctrl+P, Ctrl+S
+        PreviewKeyDown += Window_PreviewKeyDown;
 
         Console.WriteLine("=== MAINWINDOW INICIJALIZACIJA ===");
 
@@ -170,6 +175,34 @@ public partial class MainWindow : Window
     {
         MenuList.SelectedIndex = 0; // vodi na Documents i sinhronizuje meni
         await _documentListVM.RefreshAsync(highlightId);
+    }
+
+    private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (Keyboard.Modifiers != ModifierKeys.Control)
+            return;
+
+        string page = e.Key switch
+        {
+            Key.D => "Documents",
+            Key.T => "Tagovi",
+            Key.U => "Upload",
+            Key.P => "Pending",
+            Key.S => "Settings",
+            _ => null
+        };
+
+        if (page == null)
+            return;
+
+        var item = MenuList.Items.OfType<ListBoxItem>().FirstOrDefault(i => (string)i.Tag == page);
+        if (item == null)
+            return;
+
+        // Reset izbora omogućava da se stranica otvori i kad je već izabrana (npr. iz detalja dokumenta)
+        MenuList.SelectedItem = null;
+        MenuList.SelectedItem = item;
+        e.Handled = true;
     }
 
     private void MenuList_SelectionChanged(object sender, SelectionChangedEventArgs e)
