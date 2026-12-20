@@ -129,6 +129,7 @@ public partial class MainWindow : Window
                 "Documents" => "Str_Menu_Documents",
                 "Tagovi" => "Str_Menu_Tags",
                 "Upload" => "Str_Title_Upload",
+                "Pending" => "Str_Menu_Processing",
                 "Settings" => "Str_Menu_Settings",
                 _ => null
             };
@@ -201,6 +202,11 @@ public partial class MainWindow : Window
                 case "Upload":
                     PageTitle.Text = LocalizationService.Get("Str_Title_Upload");
                     MainContent.Content = CreateUploadControl();
+                    break;
+
+                case "Pending":
+                    PageTitle.Text = LocalizationService.Get("Str_Menu_Processing");
+                    MainContent.Content = new PendingUploadsControl(_uploadMonitor, id => _ = OpenUploadedDocumentAsync(id));
                     break;
 
                 case "Settings":

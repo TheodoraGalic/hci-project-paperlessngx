@@ -126,6 +126,16 @@
                                 </StackPanel>
                             </ListBoxItem>
 
+                            <ListBoxItem Tag="Pending">
+                                <StackPanel Orientation="Horizontal">
+                                    <materialDesign:PackIcon Kind="ProgressUpload" Width="24"/>
+                                    <TextBlock Text="{DynamicResource Str_Menu_Processing}"
+                                   Foreground="{DynamicResource MaterialDesignBody}"
+                                   Margin="10,0,0,0"
+                                   Visibility="{Binding IsMenuExpanded, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                </StackPanel>
+                            </ListBoxItem>
+
                             <ListBoxItem Tag="Settings">
                                 <StackPanel Orientation="Horizontal">
                                     <materialDesign:PackIcon Kind="CogOutline" Width="24"/>

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -16,6 +17,9 @@ public class PendingUploadMonitor
     private readonly Action _refreshDocuments;
     private readonly HashSet<string> _watching = new HashSet<string>();
 
+    // Javlja se kad se promijeni stanje obrada (koristi tabela „U obradi”). Može doći sa pozadinske niti.
+    public event Action StateChanged;
+
     public PendingUploadMonitor(DocumentUploadService uploadService, Action<int?> showDocument, Action refreshDocuments)
     {
         _uploadService = uploadService;
@@ -23,16 +27,23 @@ public class PendingUploadMonitor
         _refreshDocuments = refreshDocuments;
     }
 
+    // Stavke za tabelu: u obradi, pa završene danas.
+    public List<PendingUpload> GetVisibleItems() => _store.GetVisible(DateTime.Now);
+
     // Poziva se pri pokretanju aplikacije: nastavlja praćenje dokumenata koji su ostali u obradi.
     public void ResumePending()
     {
-        foreach (var item in _store.Load())
+        _store.RemoveFinishedBefore(DateTime.Now.Date);
+
+        foreach (var item in _store.Load().Where(x => x.Status == PendingUploadStatus.Pending))
         {
             if (DateTime.Now - item.SentAt > MaxWaitTime)
-                _store.Remove(item.TaskId);
+                _store.MarkFailed(item.TaskId, LocalizationService.Get("Str_Pending_Timeout"));
             else
                 Watch(item);
         }
+
+        StateChanged?.Invoke();
     }
 
     // Poziva se odmah posle slanja fajla.
@@ -41,6 +52,7 @@ public class PendingUploadMonitor
         var item = new PendingUpload { TaskId = taskId, Title = title, SentAt = DateTime.Now };
         _store.Add(item);
         NotificationService.Show(string.Format(LocalizationService.Get("Str_Upload_NotifySent"), title));
+        StateChanged?.Invoke();
         Watch(item);
     }
 
@@ -63,7 +75,7 @@ public class PendingUploadMonitor
             using var timeout = new CancellationTokenSource(remaining);
             var documentId = await _uploadService.WaitForProcessingAsync(item.TaskId, item.Title, item.SentAt, timeout.Token);
 
-            _store.Remove(item.TaskId);
+            _store.MarkProcessed(item.TaskId, documentId);
             _refreshDocuments(); // novi dokument mora biti prvi na listi
             NotificationService.ShowWithAction(
                 string.Format(LocalizationService.Get("Str_Upload_NotifyProcessed"), item.Title),
@@ -72,17 +84,18 @@ public class PendingUploadMonitor
         }
         catch (OperationCanceledException)
         {
-            _store.Remove(item.TaskId);
+            _store.MarkFailed(item.TaskId, LocalizationService.Get("Str_Pending_Timeout"));
             NotificationService.Show(string.Format(LocalizationService.Get("Str_Upload_NotifyTooLong"), item.Title));
         }
         catch (Exception ex)
         {
-            _store.Remove(item.TaskId);
+            _store.MarkFailed(item.TaskId, ex.Message);
             NotificationService.Show(string.Format(LocalizationService.Get("Str_Upload_NotifyFailed"), item.Title, ex.Message));
         }
         finally
         {
             _watching.Remove(item.TaskId);
+            StateChanged?.Invoke();
         }
     }
 }

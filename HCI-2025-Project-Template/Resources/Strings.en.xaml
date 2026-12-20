@@ -101,8 +101,6 @@ The tag is assigned to {1} documents.</sys:String>
     <sys:String x:Key="Str_Upload_FormatNotSupported">Format '{0}' is not supported. Allowed formats: pdf, png, jpg, tif, txt.</sys:String>
     <sys:String x:Key="Str_Upload_FileTooLarge">The file is larger than 50 MB.</sys:String>
     <sys:String x:Key="Str_Upload_TitleRequired">Enter a document title.</sys:String>
-    <sys:String x:Key="Str_Upload_FileEmpty">The selected file is empty. Choose another file.</sys:String>
-    <sys:String x:Key="Str_Upload_TitleTaken">A document with this title already exists. Change the title.</sys:String>
     <sys:String x:Key="Str_Upload_TitleTooLong">The title can have at most {0} characters.</sys:String>
     <sys:String x:Key="Str_Upload_Sending">Sending file...</sys:String>
     <sys:String x:Key="Str_Upload_SendingPercent">Sending file... {0}%</sys:String>
@@ -125,4 +123,15 @@ The tag is assigned to {1} documents.</sys:String>
     <sys:String x:Key="Str_Auth_NoCsrf">The CSRF token was not received.</sys:String>
     <sys:String x:Key="Str_Auth_ServerUnavailable">The server is not available. ({0} / {1})</sys:String>
     <sys:String x:Key="Str_Header_SignOut">Sign out</sys:String>
+    <sys:String x:Key="Str_Menu_Processing">Processing</sys:String>
+    <sys:String x:Key="Str_Pending_ColTitle">Title</sys:String>
+    <sys:String x:Key="Str_Pending_ColSent">Sent</sys:String>
+    <sys:String x:Key="Str_Pending_ColStatus">Status</sys:String>
+    <sys:String x:Key="Str_Pending_ColDetails">Details</sys:String>
+    <sys:String x:Key="Str_Pending_InProgress">In progress</sys:String>
+    <sys:String x:Key="Str_Pending_Done">Processed</sys:String>
+    <sys:String x:Key="Str_Pending_Failed">Failed</sys:String>
+    <sys:String x:Key="Str_Pending_Open">Open</sys:String>
+    <sys:String x:Key="Str_Pending_Empty">No documents in processing or processed today.</sys:String>
+    <sys:String x:Key="Str_Pending_Timeout">Processing took too long.</sys:String>
 </ResourceDictionary>
