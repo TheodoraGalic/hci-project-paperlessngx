@@ -28,7 +28,7 @@ public class MainWindowModel : BaseViewModel
         set
         {
             _isMenuExpanded = value;
-            DrawerWidth = value ? 120 : 60;
+            DrawerWidth = value ? 120 : 40; // 40 = ikonica (24) + po 8 px razmaka sa obje strane
             OnPropertyChanged(nameof(IsMenuExpanded));
         }
     }

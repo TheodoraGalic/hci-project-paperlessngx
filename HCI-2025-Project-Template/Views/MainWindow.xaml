@@ -87,15 +87,29 @@
 
         
         <!-- ================= BODY ================= -->
-        <materialDesign:DrawerHost x:Name="DrawerHost"
-                                   IsLeftDrawerOpen="{Binding IsMenuExpanded}"
-                                   Grid.Row="1">
+        <!-- Meni je uvijek vidljiv (uska traka sa ikonicama ili prošireni), a sadržaj počinje pored njega -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
 
             <!-- ===== MENU ===== -->
-            <materialDesign:DrawerHost.LeftDrawerContent>
-                <Grid Width="{Binding DrawerWidth}" Background="{DynamicResource MaterialDesignPaper}">
+            <Grid Grid.Column="0" Width="{Binding DrawerWidth}" Background="{DynamicResource MaterialDesignPaper}">
                     <StackPanel>
                         <ListBox x:Name="MenuList" SelectionChanged="MenuList_SelectionChanged">
+                            <!-- Sklopljen meni: ikonica centrirana. Prošireni meni: sadržaj poravnat lijevo -->
+                            <ListBox.ItemContainerStyle>
+                                <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+                                    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                                    <Setter Property="Padding" Value="8,8"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding DataContext.IsMenuExpanded, RelativeSource={RelativeSource AncestorType=ListBox}}" Value="True">
+                                            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ListBox.ItemContainerStyle>
                             <ListBoxItem Tag="Documents">
                                 <StackPanel Orientation="Horizontal">
                                     <materialDesign:PackIcon Kind="FileDocumentOutline" Width="24"/>
@@ -157,14 +171,13 @@
                         </ListBox>
                     </StackPanel>
                 </Grid>
-            </materialDesign:DrawerHost.LeftDrawerContent>
 
             <!-- ===== CONTENT ===== -->
-            <Grid Background="{DynamicResource MaterialDesignBackground}">
+            <Grid Grid.Column="1" Background="{DynamicResource MaterialDesignBackground}">
                 <ContentControl x:Name="MainContent"/>
             </Grid>
 
-        </materialDesign:DrawerHost>
+        </Grid>
 
         <!-- ================= SNACKBAR ================= -->
         <materialDesign:Snackbar x:Name="MainSnackbar"
